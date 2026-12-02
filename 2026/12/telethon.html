@@ -349,7 +349,18 @@ fieldset.acc{border:0;padding:0;margin:0 0 12px;min-width:0}fieldset.acc legend{
 .contact p{margin:0;line-height:1.7;max-width:46ch}
 .cbtns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.cbtns #msg{width:100%;font-weight:600;color:var(--ink)}
 /* kit de communication : en-tête avec le ZIP, 4 supports identiques, 3 cartes pratiques identiques */
-.khead{margin-bottom:24px}.khead .lead{margin:0 0 18px}
+.khead{margin-bottom:24px}
+.vds{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.vd{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;overflow:hidden;border:0;border-radius:18px;background:#1d1610;cursor:pointer;box-shadow:0 10px 24px rgba(47,36,24,.16)}
+.vd img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}.vd:hover img{transform:scale(1.04)}
+.vd::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.45))}
+.vdp{position:absolute;left:50%;top:50%;z-index:1;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s}
+.vdp::before{content:"";position:absolute;left:23px;top:18px;border-style:solid;border-width:11px 0 11px 18px;border-color:transparent transparent transparent var(--brand-dark)}
+.vd:hover .vdp,.vd:focus-visible .vdp{transform:scale(1.1)}
+.vds iframe{display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:18px;background:#000}
+@media(max-width:1000px){.vds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.vds{display:flex;gap:12px;margin:0 -24px;padding:0 24px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.vds::-webkit-scrollbar{display:none}.vds li{flex:0 0 62%;scroll-snap-align:center}}
+.khead .lead{margin:0 0 18px}
 .kzip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;max-width:820px;padding:18px 22px;border-radius:24px;background:var(--ink);color:#fff;box-shadow:var(--shadow)}.kzip>div{flex:1 1 320px}
 .kzip b{display:block;font-size:1.15rem}.kzip small{display:block;margin-top:4px;opacity:.8;line-height:1.45}.kzip .btn{flex:none}.kzm{display:block;margin-top:6px;font-size:.88rem;opacity:.85}.kzm:empty{display:none}
 .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
@@ -665,6 +676,11 @@ html.fin main>section:not(#merci),html.fin .fab,html.fin .sw,html.fin nav,html.f
  </div>
 </div></section>
 
+<section class="sec" id="videos"><div class="container">
+ <h2>Vidéothèque</h2><p class="lead">Le Téléthon de Luynes en vidéos, à regarder ici ou à partager autour de vous.</p>
+ <ul class="vds"><li><button class="vd" type="button" data-yt="hrLdf9n2jzY" aria-label="Lire la vidéo 1 sur 6"><img src="https://i.ytimg.com/vi/hrLdf9n2jzY/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="vdp" aria-hidden="true"></span></button></li><li><button class="vd" type="button" data-yt="6rcYDZ8XF5s" aria-label="Lire la vidéo 2 sur 6"><img src="https://i.ytimg.com/vi/6rcYDZ8XF5s/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="vdp" aria-hidden="true"></span></button></li><li><button class="vd" type="button" data-yt="ABS7qkq7QuA" aria-label="Lire la vidéo 3 sur 6"><img src="https://i.ytimg.com/vi/ABS7qkq7QuA/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="vdp" aria-hidden="true"></span></button></li><li><button class="vd" type="button" data-yt="CWgWqyEe06M" aria-label="Lire la vidéo 4 sur 6"><img src="https://i.ytimg.com/vi/CWgWqyEe06M/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="vdp" aria-hidden="true"></span></button></li><li><button class="vd" type="button" data-yt="05QkSFKObdI" aria-label="Lire la vidéo 5 sur 6"><img src="https://i.ytimg.com/vi/05QkSFKObdI/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="vdp" aria-hidden="true"></span></button></li><li><button class="vd" type="button" data-yt="QHqZ6VdjM7M" aria-label="Lire la vidéo 6 sur 6"><img src="https://i.ytimg.com/vi/QHqZ6VdjM7M/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="vdp" aria-hidden="true"></span></button></li></ul>
+</div></section>
+
 <section class="sec" id="contact"><div class="container">
  <div class="contact">
   <div><h2>Une question ?</h2><p>Écrivez au comité des fêtes pour un renseignement ou pour donner un coup de main.</p></div>
@@ -701,7 +717,7 @@ html.fin main>section:not(#merci),html.fin .fab,html.fin .sw,html.fin nav,html.f
   </div>
   <div>
    <h3>Sur cette page</h3>
-   <ul><li><a href="#programme">Programme</a></li><li><a href="#billetterie">Tarifs et billetterie</a></li><li><a href="#tombola">Tombola</a></li><li><a href="#lieu">Lieu et plan</a></li><li><a href="#organisations">Organisations</a></li><li><a href="#ressources">Kit de communication</a></li><li><a href="#contact">Contact</a></li></ul>
+   <ul><li><a href="#programme">Programme</a></li><li><a href="#billetterie">Tarifs et billetterie</a></li><li><a href="#tombola">Tombola</a></li><li><a href="#lieu">Lieu et plan</a></li><li><a href="#organisations">Organisations</a></li><li><a href="#ressources">Kit de communication</a></li><li><a href="#videos">Vidéothèque</a></li><li><a href="#contact">Contact</a></li></ul>
   </div>
   <div>
    <h3>Infos pratiques</h3>
@@ -1250,6 +1266,15 @@ document.querySelectorAll("dialog").forEach(d=>new MutationObserver(lock).observ
   im.onload=()=>{try{const c=document.createElement("canvas");c.width=c.height=40;const x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,40,40);
    const d=x.getImageData(0,0,40,40).data;let n=0,l=0,tr=0;for(let i=0;i<d.length;i+=4){if(d[i+3]<40){tr++;continue}n++;l+=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2]}
    if(tr>80&&n>20&&l/n>205)fonce(k)}catch(_){}};im.src=o.src});
+})();
+</script>
+<script>
+/* Vidéothèque : vignette d’abord, le lecteur YouTube (sans cookies) ne se charge qu’au clic ; une seule vidéo à la fois */
+(()=>{let cur=null;const remet=()=>{if(cur){cur.li.replaceChildren(cur.btn);cur=null}};
+ document.querySelectorAll(".vd[data-yt]").forEach(b=>b.addEventListener("click",()=>{remet();const id=b.dataset.yt,li=b.parentNode,f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/"+id+"?autoplay=1&playsinline=1&rel=0&modestbranding=1";f.title="Vidéo du Téléthon de Luynes";
+  f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;li.replaceChildren(f);cur={li,btn:b};
+  try{window.clarity&&window.clarity("event","video_lecture")}catch(_){}}));
 })();
 </script>
 </body>
