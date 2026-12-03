@@ -1,224 +1,364 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="Caisse Téléthon" />
-<meta name="theme-color" content="#fff9f2" />
-<link rel="apple-touch-icon" href="/files/logos/favicon.png" />
-<meta name="robots" content="noindex, nofollow" />
-<title>Caisse centrale | Téléthon 2026 à Luynes</title>
-<link rel="icon" type="image/png" href="/files/logos/favicon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Caisse Téléthon">
+<meta name="theme-color" content="#1c1917">
+<title>Caisse centrale · Téléthon 2026 à Luynes</title>
+<link rel="icon" type="image/png" href="/files/logos/favicon.png">
+<link rel="apple-touch-icon" href="/files/logos/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* =====================================================================
-   Caisse centrale — pensée pour l'iPad (paysage et portrait), utilisable sur téléphone
-   Deux volets : articles en grandes tuiles à gauche, ticket à droite (total et « Encaisser » toujours visibles)
-   ===================================================================== */
-:root{--brand-dark:#c2792a;--brand:#ffb763;--brand-soft:#f8e0c2;--ink:#2f2418;--text:#4b3a29;--muted:rgba(75,58,41,.72);--line:rgba(95,68,37,.16);--shadow:0 14px 36px rgba(63,40,16,.09);
---c-jeton:#9a5b26;--c-pass:#5d6b7a;--c-fort:#8a6500;--c-tombola:#8e5ea2;--ok:#2e7d32;--ko:#b3261e;--hh:64px}
-.t-jeton,.t-pass,.t-fort,.t-free,.t-tombola{--tc:#fff}
-.t-jeton{--t:var(--c-jeton)}.t-pass{--t:var(--c-pass)}.t-fort{--t:var(--c-fort)}.t-free{--t:var(--ok)}.t-tombola{--t:var(--c-tombola)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overscroll-behavior:none}html.lk{overflow:hidden}
-body{margin:0;font-family:"Outfit",sans-serif;color:var(--text);background:#fff6eb;overflow-x:hidden}
-a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-/* tactile : pas de zoom au double toucher, pas de surbrillance grise, pas de sélection de texte sur les boutons */
-button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-input,textarea,select{font:inherit;font-size:17px}
-:focus-visible{outline:3px solid var(--brand-dark);outline-offset:2px}
-[hidden]{display:none!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;border:0;transition:transform .15s}
-.btn:active{transform:scale(.97)}.btn-p{background:var(--brand-dark);color:#fff;box-shadow:0 10px 22px rgba(194,121,42,.3)}.btn-s{background:var(--brand-soft);color:var(--ink)}
-.lnk{border:0;background:none;color:var(--brand-dark);font-weight:700;text-decoration:underline;padding:8px}
-.tn{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--t);color:var(--tc);font-weight:800;font-size:.85rem;letter-spacing:.04em}
-
-/* ---------- En-tête ---------- */
-header{position:sticky;top:0;z-index:60;height:var(--hh);padding-top:env(safe-area-inset-top,0px);background:rgba(255,249,242,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hbar{display:flex;align-items:center;gap:14px;height:100%;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
-.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:800;font-size:1.2rem;letter-spacing:-.02em}
-.logo{width:44px;height:44px;border-radius:12px;object-fit:contain;background:var(--brand-dark);padding:4px}
-.clk{padding:6px 14px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:1.15rem;font-variant-numeric:tabular-nums}
-.hact{display:flex;gap:8px;margin-left:auto}
-.hb{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:.98rem}
-.hb:active{background:var(--brand-soft)}.hb.warn{background:#fff3e0;border-color:#f2d3a6}
-.off{position:sticky;top:var(--hh);z-index:59;padding:12px 16px;background:var(--ko);color:#fff;text-align:center;line-height:1.4}
-
-/* ---------- Deux volets ---------- */
-.pos{display:grid;grid-template-columns:1fr clamp(360px,38vw,460px);height:calc(100dvh - var(--hh));overflow:hidden}
-.cat{overflow:auto;overscroll-behavior:contain;padding:18px 18px 28px;-webkit-overflow-scrolling:touch}
-.cg{margin-bottom:22px}
-.cg h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 10px;font-size:1rem;font-weight:400}.cg h2 small{color:var(--muted);font-size:.9rem}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
-/* tuile article : grande zone de toucher, pastille de quantité, contour quand l'article est au ticket */
-.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:124px;padding:20px 16px 14px;border:2px solid transparent;border-radius:22px;background:#fff;box-shadow:inset 0 7px 0 var(--t),0 4px 14px rgba(63,40,16,.07);color:var(--ink);text-align:left;transition:transform .12s,box-shadow .2s,border-color .2s}
-.tile b{font-size:1.2rem;line-height:1.15;letter-spacing:-.02em}.tile small{color:var(--muted);font-size:.86rem;line-height:1.3}
-.tile .px{margin-top:auto;padding-top:6px;color:var(--brand-dark);font-weight:800;font-size:1.05rem}
-.tile:active{transform:scale(.96)}.tile.on{border-color:var(--t);box-shadow:inset 0 7px 0 var(--t),0 8px 22px rgba(63,40,16,.14)}
-.tile.pop .qb{animation:pop .35s ease-out}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
-.qb{position:absolute;top:10px;right:10px;min-width:34px;height:34px;padding:0 8px;border-radius:99px;background:var(--t,var(--brand-dark));color:#fff;font-weight:800;font-size:1.05rem;line-height:34px;text-align:center}
-.qb:empty{display:none}
-
-/* ---------- Ticket ---------- */
-.tk{display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 30px rgba(63,40,16,.06)}
-.tkb{flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 18px 18px;-webkit-overflow-scrolling:touch}
-.tkh{display:flex;align-items:baseline;gap:10px}.tkh h2{margin:0;color:var(--ink);font-size:1.5rem;letter-spacing:-.03em}.nart{color:var(--muted);font-weight:600}.tkh .lnk{margin-left:auto}
-.tk h3{margin:18px 0 8px;color:var(--ink);font-size:1.05rem}
-.lines{list-style:none;margin:10px 0 0;padding:0}
-.lines li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.lines li:first-child{border-top:0}
-.ld b{display:block;color:var(--ink);line-height:1.2}.ld small{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
-.lt{min-width:62px;text-align:right;color:var(--ink);font-weight:800}
-.lines .vide{display:block;padding:18px;border:2px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center}
-.st{display:flex;align-items:center;gap:6px}.st button{width:44px;height:44px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.4rem;line-height:1}
-.st button:active{background:var(--brand-soft)}.st button:disabled{opacity:.3}.st output{min-width:26px;text-align:center;font-weight:800;color:var(--ink);font-size:1.15rem}
-.tk label{display:block;margin-bottom:10px;font-weight:600;color:var(--ink)}.tk label small{font-weight:400;color:var(--muted)}
-.tk input,.tk textarea{display:block;width:100%;margin-top:5px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fffdfa;color:var(--ink)}
-.dbl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ntd summary{cursor:pointer;color:var(--brand-dark);font-weight:700;padding:6px 0}.ntd textarea{min-height:84px;resize:vertical}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border:2px solid var(--line);border-radius:18px;background:#fff;color:var(--ink);font-weight:700}
-.seg button span{font-size:1.6rem;line-height:1}.seg button.on{border-color:var(--brand-dark);background:var(--brand-soft)}
-/* espèces */
-.esp{margin-top:12px}
-.rendu{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px;border-radius:18px;background:var(--ink);color:#fff;font-weight:600}
-.rendu b{font-size:1.4rem}.rendu.ok{background:var(--ok)}.rendu.ko{background:var(--ko)}
-.rb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 0;color:var(--ink);font-weight:700;font-size:1.05rem}.rb:empty{display:none}
-.ch{display:inline-flex;align-items:baseline;gap:5px;padding:8px 14px;border:1px solid #b8d4b0;border-radius:8px;background:#e8f3e5;font-weight:800;font-size:1.1rem}.ch.pc{border-color:#ecd3a8;border-radius:99px;background:#fbf3e4}.ch i{font-style:normal;font-size:.9rem;font-weight:700;color:var(--muted)}
-.rbw{flex-basis:100%;margin:0;color:var(--ko);font-size:.92rem;font-weight:600}.rbs{flex-basis:100%;margin:0;color:var(--muted);font-size:.85rem;font-weight:600}
-.clmo{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;margin:0 0 6px;border-radius:999px;background:var(--brand-soft)}.clmo button{padding:9px 8px;border:0;border-radius:999px;background:transparent;font-weight:700;color:var(--ink)}.clmo button.on{background:var(--brand-dark);color:#fff}.clhint{margin:0 0 8px;color:var(--muted);font-size:.88rem}
-.dens{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.dens.pcs{grid-template-columns:repeat(4,1fr)}
-.dn{position:relative;min-height:56px;border:1px solid var(--line);border-radius:14px;background:#f3f7ef;color:var(--ink);font-weight:800;font-size:1.1rem}
-.dn.pc{min-height:50px;border-radius:99px;background:#fbf3e4;font-size:1rem}.dn:active{transform:scale(.95)}.dn.on{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
-.dn .qb{top:-8px;right:-6px;min-width:30px;height:26px;line-height:26px;font-size:.82rem;background:var(--ok)}
-.eact{display:flex;gap:8px;margin-top:10px}
-/* pied du ticket : total et bouton, toujours visibles */
-.tkf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:#fffaf4}
-.tot{color:var(--ink);font-weight:600}.tot b{display:block;font-size:2rem;letter-spacing:-.03em;line-height:1}
-.tkf .btn{flex:1 1 180px;min-height:60px;font-size:1.15rem}.tkf .btn:disabled{opacity:.5}
-#bm{flex:1 0 100%;margin:0;font-weight:700;color:var(--ko)}#bm:empty{display:none}
-
-/* ---------- Fenêtres (confirmation, code, historique, retrouver) ---------- */
-dialog.pg{width:min(600px,calc(100% - 24px));max-height:88dvh;padding:0;border:0;border-radius:28px;background:#fffaf4;color:var(--text);box-shadow:0 30px 80px rgba(47,36,24,.4);overflow:hidden}
-dialog.pg[open]{display:flex;flex-direction:column}dialog.pg::backdrop{background:rgba(47,36,24,.6);backdrop-filter:blur(3px)}
-.pgh{padding:18px 24px;background:var(--brand-dark);color:#fff}.pgh h3{margin:0;font-size:1.5rem;letter-spacing:-.03em}
-.pgb{padding:20px 24px;line-height:1.6;overflow:auto}.pgb p{margin:0 0 10px}
-.pgf{display:flex;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--line);background:#fff}
-#cdf .pgf{margin:16px -24px -20px}#code{display:block;width:100%;padding:16px;border:2px solid var(--brand-dark);border-radius:14px;font-size:1.4rem;letter-spacing:.2em;text-align:center}
-.ref{display:inline-block;margin:4px 0 12px;padding:8px 16px;border-radius:14px;background:var(--brand-soft);color:var(--ink);font-size:1.4rem;font-weight:800}
-.rcf{display:flex;gap:8px;margin:0 0 12px}.rcf input{flex:1;min-width:0;padding:14px;border:2px solid var(--brand-dark);border-radius:14px;font-size:2rem;font-weight:800;letter-spacing:.3em;text-align:center}.rcf .btn{padding:14px 22px}
-.rr{margin:0 0 14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}.rr small{display:block;padding:8px 12px;background:var(--brand-soft);color:var(--ink);font-weight:600}.rr iframe{display:block;width:100%;border:0;min-height:200px}
-.cm{margin:0 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:#fff}.cm h4{margin:0 0 2px;color:var(--ink);font-size:1.2rem}.cm .pp{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fffaf4;border:1px solid var(--line)}.cm .pp b{color:var(--ink)}.cm ul{margin:6px 0 0;padding-left:20px}.cm .tot2{margin:10px 0;font-size:1.3rem;font-weight:800;color:var(--ink)}.cm label{display:block;margin:6px 0 10px;font-weight:600;color:var(--ink)}.cm input{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px}.cm .ok{color:var(--ok);font-weight:700}
-.hs{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:14px 0 6px;color:var(--ink);font-weight:700}.hl{list-style:none;margin:0;padding:0}.hl li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
-.hl button.o{flex:1;text-align:left;border:0;background:none;color:var(--ink);padding:4px 0}.hl button.o b{font-size:1.15rem;letter-spacing:.1em;margin-right:8px}.hl small{color:var(--muted)}.hl button.x{border:1px solid var(--line);background:#fff;border-radius:99px;width:40px;height:40px}
-.vsum{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}.vsum p{margin:0 0 6px}.vsum ul{margin:4px 0 0;padding-left:20px}
-.vtools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.vtools .seg{flex:1 1 220px;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--brand-soft);gap:6px}
-.vtools .seg button{flex-direction:row;padding:10px 8px;border:0;border-radius:999px;background:transparent}.vtools .seg button.on{background:var(--brand-dark);color:#fff}
-.vtools .btn{padding:10px 16px;font-size:.92rem}
-
-dialog.cld{width:min(980px,calc(100% - 24px))}
-.clg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-.clb{padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#fff}.clb h4{margin:0 0 8px;color:var(--ink);font-size:1.1rem}
-.clr{display:grid;grid-template-columns:4.2em 44px 4.4em 44px 1fr;align-items:center;gap:6px;padding:4px 0}.clr span{font-weight:800;color:var(--ink)}
-.clr button{height:44px;border:1px solid var(--line);border-radius:12px;background:var(--brand-soft);font-size:1.3rem;font-weight:800;color:var(--ink)}
-.clr input,.clm input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;text-align:center;font:inherit;font-size:1.1rem;font-weight:700}
-.clr output{text-align:right;color:var(--muted);font-weight:600}.clr.on output{color:var(--ink)}
-.clt{display:flex;justify-content:space-between;margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-weight:800;color:var(--ink);font-size:1.15rem}
-.clm{display:grid;grid-template-columns:1fr 7em;align-items:center;gap:6px 10px;margin:0 0 10px}.clm label{font-weight:600;color:var(--ink)}.clm small{grid-column:1/-1;margin-top:-4px;color:var(--muted)}
-.cll{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.cll b{color:var(--ink);white-space:nowrap}
-.cle{margin:10px 0;padding:14px 16px;border-radius:16px;background:#eef6ee;color:var(--ok);font-weight:800;font-size:1.2rem;text-align:center}.cle small{display:block;font-size:.85rem;font-weight:600}.cle.ko{background:#fdecea;color:var(--ko)}.cle.vide{background:var(--brand-soft);color:var(--ink)}
-.clrem{padding:12px 14px;border-radius:14px;background:var(--brand-dark);color:#fff;font-weight:700;display:flex;justify-content:space-between;gap:10px}
-.clb ul{margin:4px 0 0;padding-left:18px}.cln{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.cln input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit}
-#clprint{display:none}
-@media print{body{background:#fff!important}body>*:not(#clprint){display:none!important}#clprint{display:block;color:#000;font:11pt/1.45 Outfit,Arial,sans-serif}#clprint h1{font-size:16pt;margin:0 0 2pt}#clprint h2{font-size:12pt;margin:12pt 0 4pt;border-bottom:1px solid #999}#clprint table{width:100%;border-collapse:collapse}#clprint td,#clprint th{padding:2pt 4pt;border-bottom:1px solid #ddd;text-align:left}#clprint td.n,#clprint th.n{text-align:right}#clprint .sig{display:grid;grid-template-columns:1fr 1fr;gap:20pt;margin-top:24pt}#clprint .sig div{border-top:1px solid #000;padding-top:3pt;min-height:40pt}@page{margin:14mm}}
-/* ---------- Terminal de paiement SumUp ---------- */
-.hb.tpok{background:#e8f5e9;border-color:#b9dcbb}.hb.tpko{background:#fdecea;border-color:#f3c2bd}
-.tpm{margin:0 0 14px;text-align:center;font-size:3rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
-.tps{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;margin:0 0 10px!important;padding:14px 16px;border-radius:18px;background:var(--brand-soft);color:var(--ink);font-size:1.25rem;font-weight:700;text-align:center}
-.tps.ok{background:var(--ok);color:#fff}.tps.ko{background:var(--ko);color:#fff}
-.tps .sp{flex:none;width:24px;height:24px;border:3px solid rgba(47,36,24,.25);border-top-color:var(--ink);border-radius:50%;animation:tpr 0.9s linear infinite}
-@keyframes tpr{to{transform:rotate(360deg)}}
-.tpdt{color:var(--muted);text-align:center}.tpdt:empty{display:none}
-#tpman{display:block;margin:6px auto 0}
-.btn-k{background:#fff;color:var(--ko);border:2px solid var(--ko)}
-.carte-ok{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#e8f5e9;color:var(--ok);font-weight:700}
-/* ---------- Ordinateur (MacBook Air…) : application en 4 étapes — Articles › Acheteur › Paiement › Encaisser ---------- */
-body.app{--sh:76px;--bh:92px;background:#f6efe6}
-body.app .tk{display:none}
-.apx{display:none}
-body.app .ap-main.apx{display:block}body.app .ap-steps.apx,body.app .ap-bar.apx,body.app .ap-side.apx{display:flex}
-.ap-steps{display:flex;align-items:stretch;gap:10px;height:var(--sh);padding:12px 24px;background:#fff;border-bottom:1px solid var(--line)}
-.ap-steps button{flex:1;display:flex;align-items:center;gap:12px;min-width:0;padding:0 16px;border:0;border-radius:16px;background:transparent;color:var(--muted);text-align:left;cursor:pointer}
-.ap-steps button:disabled{cursor:default;opacity:.45}
-.ap-steps .n{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid currentColor;font-weight:800}
-.ap-steps b{display:block;font-size:1.05rem;color:inherit;line-height:1.15}.ap-steps small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:.85rem;font-weight:600}
-.ap-steps button.ok{color:var(--ok)}.ap-steps button.ok .n{background:var(--ok);border-color:var(--ok);color:#fff}
-.ap-steps button.cur{background:var(--ink);color:#fff}.ap-steps button.cur .n{background:#fff;border-color:#fff;color:var(--ink)}
-.ap-steps button:not(.cur):not(:disabled):hover{background:var(--brand-soft)}
-body.app .pos{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100dvh - var(--hh) - var(--sh) - var(--bh));overflow:hidden}
-.ap-main{min-height:0;overflow:auto;padding:28px 40px 32px}
-.ap-p{display:none;max-width:980px;margin:0 auto}
-body[data-step="1"] #ap1,body[data-step="2"] #ap2,body[data-step="3"] #ap3,body[data-step="4"] #ap4{display:block;animation:apin .22s ease-out}
-@keyframes apin{from{opacity:0;transform:translateY(8px)}}
-.ap-p h1{margin:0 0 6px;color:var(--ink);font-size:2.3rem;letter-spacing:-.04em}.ap-p>p.sub{margin:0 0 26px;color:var(--muted);font-size:1.1rem}
-body.app .cat{overflow:visible;padding:0}
-body.app .tiles{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-body.app .tile{min-height:128px;cursor:pointer}
-body.app .tile b{padding-right:36px;font-size:1.25rem}
-body.app .tile:hover{transform:translateY(-2px);box-shadow:inset 0 7px 0 var(--t),0 12px 26px rgba(63,40,16,.14)}
-.ap-card{max-width:620px;padding:28px;border-radius:24px;background:#fff;box-shadow:var(--shadow)}
-.ap-card label{display:block;margin:0 0 16px;color:var(--ink);font-weight:700;font-size:1.05rem}.ap-card label small{font-weight:400;color:var(--muted)}
-.ap-card input,.ap-card textarea{display:block;width:100%;margin-top:6px;padding:16px 18px;border:2px solid var(--line);border-radius:16px;background:#fffdfa;color:var(--ink);font-size:1.25rem}
-.ap-card input:focus,.ap-card textarea:focus{border-color:var(--brand-dark);outline:0}
-.ap-card .dbl{gap:14px}
-body.app #seg{grid-template-columns:repeat(3,1fr);gap:18px;max-width:900px}
-body.app #seg button{position:relative;gap:10px;min-height:220px;justify-content:center;border-width:3px;border-radius:28px;font-size:1.6rem;cursor:pointer;box-shadow:var(--shadow)}
-body.app #seg button span{font-size:4rem}
-body.app #seg button:hover{border-color:var(--brand-dark);transform:translateY(-3px)}
-body.app #seg button::after{position:absolute;top:14px;left:18px;color:var(--muted);font-size:1rem;font-weight:700}
-body.app #seg button[data-m="cb"]::after{content:"1"}body.app #seg button[data-m="especes"]::after{content:"2"}body.app #seg button[data-m="cheque"]::after{content:"3"}
-.ap-due{display:flex;align-items:baseline;gap:18px;margin:0 0 18px;padding:18px 24px;border-radius:24px;background:var(--ink);color:#fff}
-.ap-due span{font-size:1.2rem;font-weight:600;opacity:.85}.ap-due b{font-size:3.4rem;letter-spacing:-.04em;line-height:1}.ap-due em{margin-left:auto;font-style:normal;font-size:1.2rem;font-weight:700}
-.ap-msg{max-width:760px;margin:0 0 18px;font-size:1.25rem;line-height:1.5;color:var(--ink)}
-body.app .esp:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto auto 1fr;gap:0 22px;max-width:980px;margin:0}
-body.app .esp>.rendu{grid-column:1;grid-row:1;align-self:start}body.app .esp>.rb{grid-column:1;grid-row:2;align-self:start}body.app .esp>.eact{grid-column:1;grid-row:3;align-self:start}
-body.app .esp>#bil{grid-column:2;grid-row:1/3;margin-top:0}body.app .esp>#pie{grid-column:2;grid-row:3;align-self:start}
-body.app .rendu{flex-direction:column;align-items:flex-start;gap:6px}
-body[data-m="especes"] #ap4m{display:none}
-body.app .rendu{padding:18px 22px;font-size:1.2rem}body.app .rendu b{font-size:2rem}
-body.app .dens{gap:10px;margin-top:12px}body.app .dn{min-height:66px;font-size:1.3rem;cursor:pointer}body.app .dn.pc{min-height:56px;font-size:1.1rem}body.app .dn:hover{border-color:var(--ok)}
-body.app .rb{font-size:1.2rem}
-.ap-side{display:flex;flex-direction:column;min-height:0;background:#fff;border-left:1px solid var(--line)}
-.ap-side .tkh{padding:22px 22px 4px}
-.ap-side .lines{flex:1;overflow:auto;margin:8px 0 0;padding:0 22px}
-.ap-who{padding:14px 22px;border-top:1px solid var(--line);color:var(--ink);line-height:1.5}.ap-who:empty{display:none}.ap-who small{color:var(--muted)}
-body.app .st button{width:38px;height:38px;cursor:pointer}body.app .st button:hover{background:var(--brand-soft)}
-.ap-bar{display:flex;align-items:center;gap:16px;height:var(--bh);padding:0 24px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(63,40,16,.06)}
-.ap-bar #bm{flex:1;margin:0;font-weight:700;color:var(--ko);font-size:1.05rem}
-.ap-bar .tot{margin-left:auto;text-align:right}.ap-bar .tot b{font-size:2.2rem}
-.ap-bar .btn{flex:none;min-width:260px;min-height:62px;font-size:1.2rem;cursor:pointer}
-.ap-bar .btn-s{min-width:0}
-.ap-bar .btn:hover{filter:brightness(1.06)}
-.ap-bar #bm:empty{display:block;visibility:hidden}
-.kb{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font:600 .85rem/1 system-ui,sans-serif}.kb[hidden]{display:none}
-body.app .hb,body.app .lnk,body.app .ntd summary,body.app .x{cursor:pointer}body.app .hb:hover{background:var(--brand-soft)}
-body.app :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-body.app .ap-main,body.app .lines,body.app .pgb{scrollbar-width:thin;scrollbar-color:rgba(95,68,37,.25) transparent}
-@media(max-width:860px){.clg{grid-template-columns:1fr}}
-@media(max-width:1000px){.hbx{display:none}.brand span{display:none}}
-/* ---------- Écrans étroits (iPad mini en portrait, téléphone) : un seul volet, pied du ticket fixé en bas ---------- */
-@media(max-width:760px){
- .pos{display:block;height:auto;overflow:visible}.cat{overflow:visible;padding:14px 14px 8px}
- .tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile{min-height:112px}
- .tk{border-left:0;border-top:1px solid var(--line);box-shadow:none}.tkb{overflow:visible;padding-bottom:140px}
- .tkf{position:fixed;left:0;right:0;bottom:0;z-index:50;box-shadow:0 -10px 30px rgba(63,40,16,.12)}
- .hb{padding:0 13px;font-size:1.15rem}.hbt{display:none}.brand span{display:none}
+/* ==========================================================================
+   Caisse centrale du Téléthon 2026 à Luynes
+   Application en écrans : Ouverture › Accueil › Vente · Commande en ligne · Clôture
+   ========================================================================== */
+:root{
+ --bg:#f4f3f1;--pn:#fff;--ink:#1c1917;--ink2:#44403c;--mut:#78716c;--mut2:#a8a29e;--line:#e7e5e4;--line2:#d6d3d1;
+ --a:#c2702a;--a-d:#9a531b;--a-s:#fbf0e5;--ok:#15803d;--ok-s:#eaf7ef;--ko:#b42318;--ko-s:#fdf0ef;--wa:#b45309;--wa-s:#fff7e8;
+ --top:58px;--r:14px;--sh:0 1px 2px rgba(28,25,23,.06),0 4px 16px rgba(28,25,23,.06);--sh2:0 12px 40px rgba(28,25,23,.16);
+ --g-jeton:#a16207;--g-pass:#475569;--g-fort:#7c3aed;--g-tombola:#be185d
 }
-@media(max-width:420px){.dbl{grid-template-columns:1fr;gap:0}.clk{font-size:1rem}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1,"cv11" 1;overflow:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid rgba(194,112,42,.55);outline-offset:2px}
+[hidden]{display:none!important}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:6px;background:#fff;color:var(--mut);font:600 11px/1 Inter,system-ui,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- Barre du haut ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:18px;height:var(--top);padding:0 20px;background:var(--ink);color:#fff}
+.top .lg{display:flex;align-items:center;gap:12px;min-width:0;border:0;background:none;color:#fff;padding:0;text-align:left}
+.top .lg img{width:32px;height:32px;border-radius:8px;background:#fff}
+.top .lg b{display:block;font-size:15px;letter-spacing:-.01em}.top .lg small{display:block;color:#a8a29e;font-size:12px}
+.top .sp{flex:1}
+.chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid #3a3532;border-radius:99px;background:#26221f;color:#e7e5e4;font-size:13px;font-weight:600;white-space:nowrap}
+.chip i{width:8px;height:8px;border-radius:50%;background:#78716c}
+.chip.ok i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}.chip.ko i{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}.chip.wa i{background:#f59e0b}
+button.chip:hover{background:#322d2a}
+.clock{font-size:20px;font-weight:700;letter-spacing:-.02em;min-width:92px;text-align:right}
+
+/* ---------- Écrans ---------- */
+.scr{position:fixed;inset:var(--top) 0 0 0;display:none;overflow:auto}
+.scr.on{display:block;animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.wrap{max-width:1360px;margin:0 auto;padding:28px 32px 40px}
+.h1{margin:0;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.03em}
+.lead{margin:6px 0 0;color:var(--mut);font-size:15px}
+.card{background:var(--pn);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.eyebrow{margin:0 0 10px;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+
+/* boutons */
+.b{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 18px;border:1px solid var(--line2);border-radius:11px;background:#fff;color:var(--ink);font-weight:600;white-space:nowrap;transition:background .15s,border-color .15s,filter .15s}
+.b:hover:not(:disabled){background:#fafaf9;border-color:var(--mut2)}
+.b:disabled{opacity:.45}
+.b-p{border-color:var(--ink);background:var(--ink);color:#fff}.b-p:hover:not(:disabled){background:#2c2724;border-color:#2c2724}
+.b-a{border-color:var(--a);background:var(--a);color:#fff}.b-a:hover:not(:disabled){background:var(--a-d);border-color:var(--a-d)}
+.b-ok{border-color:var(--ok);background:var(--ok);color:#fff}.b-ok:hover:not(:disabled){background:#126b33;border-color:#126b33}
+.b-ko{border-color:#f1c4bf;background:#fff;color:var(--ko)}.b-ko:hover:not(:disabled){background:var(--ko-s)}
+.b-g{border-color:transparent;background:transparent;color:var(--ink2)}.b-g:hover:not(:disabled){background:#ebe9e6}
+.b-lg{height:56px;padding:0 26px;font-size:16px;border-radius:13px}
+.b kbd{background:transparent;border-color:currentColor;color:inherit;opacity:.6}
+.lnk{border:0;background:none;padding:0;color:var(--a-d);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* champs */
+.f{display:block;margin:0 0 18px}
+.f>span{display:block;margin:0 0 7px;font-size:13px;font-weight:600;color:var(--ink2)}.f>span small{font-weight:400;color:var(--mut)}
+.in{display:block;width:100%;height:52px;padding:0 16px;border:1px solid var(--line2);border-radius:12px;background:#fff;font-size:17px;transition:border-color .15s,box-shadow .15s}
+textarea.in{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-size:15px}
+.in:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 4px rgba(194,112,42,.15)}
+.in.bad{border-color:var(--ko);box-shadow:0 0 0 4px rgba(180,35,24,.1)}
+.err{min-height:20px;margin:8px 0 0;color:var(--ko);font-size:14px;font-weight:600}
+
+/* indicateur d'étapes */
+.steps{display:flex;align-items:center;gap:6px}
+.steps .st{display:flex;align-items:center;gap:9px;height:36px;padding:0 14px 0 8px;border:0;border-radius:99px;background:transparent;color:var(--mut);font-weight:600;font-size:14px}
+.steps .st .n{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;border:1.5px solid currentColor;font-size:12px;font-weight:700}
+.steps .st.cur{background:var(--ink);color:#fff}.steps .st.cur .n{border-color:#fff;background:#fff;color:var(--ink)}
+.steps .st.done{color:var(--ok)}.steps .st.done .n{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps .st.done:hover{background:#e9e7e4}
+.steps .sep{width:18px;height:1.5px;background:var(--line2)}
+
+/* ---------- Ouverture ---------- */
+.ouv{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);min-height:100%}
+.ouv-l{display:flex;flex-direction:column;padding:48px 44px;background:#26221f;color:#e7e5e4}
+.ouv-l img{width:64px;height:64px;border-radius:16px;background:#fff}
+.ouv-l h1{margin:24px 0 6px;color:#fff;font-size:34px;line-height:1.1;letter-spacing:-.03em}
+.ouv-l p{margin:0;color:#a8a29e}
+.ouv-l ol{list-style:none;margin:44px 0 0;padding:0}
+.ouv-l li{display:flex;align-items:center;gap:14px;padding:12px 0;color:#78716c;font-weight:600}
+.ouv-l li .n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;font-size:13px}
+.ouv-l li.cur{color:#fff}.ouv-l li.cur .n{background:var(--a);border-color:var(--a)}
+.ouv-l li.done{color:#86efac}.ouv-l li.done .n{background:#15803d;border-color:#15803d;color:#fff}
+.ouv-l .foot{margin-top:auto;color:#78716c;font-size:13px}
+.ouv-r{display:flex;align-items:center;justify-content:center;padding:40px}
+.pane{width:100%;max-width:640px}
+.pane .h1{margin-bottom:6px}
+.pane .lead{margin-bottom:28px}
+.pane .act{display:flex;align-items:center;gap:12px;margin-top:26px}
+.pane .act .sp{flex:1}
+.code-in{height:72px;font-size:34px;letter-spacing:.4em;text-align:center;font-weight:700}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 18px}
+.names button{height:34px;padding:0 14px;border:1px solid var(--line2);border-radius:99px;background:#fff;font-weight:600;font-size:14px}
+.names button:hover{border-color:var(--a);background:var(--a-s)}
+
+/* compteur de billets et pièces (fond de caisse, clôture) */
+.cpt{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.cpt h4{margin:0 0 6px;color:var(--mut);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.cr{display:grid;grid-template-columns:70px 36px 64px 36px 1fr;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid var(--line)}
+.cr b{font-weight:700}
+.cr button{width:36px;height:36px;border:1px solid var(--line2);border-radius:9px;background:#fff;font-size:18px;line-height:1}
+.cr button:hover{background:var(--bg)}
+.cr input{width:64px;height:36px;border:1px solid var(--line2);border-radius:9px;text-align:center;font-weight:700;font-size:16px}
+.cr input:focus{outline:0;border-color:var(--a)}
+.cr output{text-align:right;color:var(--mut);font-weight:600}
+.cr.on output{color:var(--ink)}
+.cpt-t{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding:14px 18px;border-radius:12px;background:var(--bg);font-weight:700}
+.cpt-t b{font-size:26px;letter-spacing:-.02em}
+
+/* ---------- Accueil ---------- */
+.acc{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px}
+.hello .date{color:var(--mut);font-weight:600;text-transform:capitalize}
+.acts{display:grid;gap:16px}
+.ax{position:relative;display:grid;grid-template-columns:76px minmax(0,1fr) auto;align-items:center;gap:22px;width:100%;padding:26px 28px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--sh);text-align:left;transition:transform .15s,box-shadow .15s,border-color .15s}
+.ax:hover{transform:translateY(-2px);border-color:var(--line2);box-shadow:var(--sh2)}
+.ax .ic{display:grid;place-items:center;width:76px;height:76px;border-radius:18px;background:var(--a-s);color:var(--a-d)}
+.ax .ic svg{width:36px;height:36px}
+.ax.main{padding:34px 28px;border-color:var(--ink);background:var(--ink);color:#fff}
+.ax.main .ic{background:var(--a);color:#fff}
+.ax.main p{color:#d6d3d1}
+.ax h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}
+.ax p{margin:0;color:var(--mut)}
+.ax .go{display:flex;align-items:center;gap:10px;color:var(--mut2)}
+.ax.main .go{color:#a8a29e}
+.ax.main kbd{background:#2c2724;border-color:#57534e;color:#e7e5e4}
+.side{display:grid;gap:16px}
+.box{padding:20px 22px}
+.box h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:15px}
+.big{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.kpi{padding:10px 12px;border-radius:10px;background:var(--bg)}
+.kpi small{display:block;color:var(--mut);font-size:12px;font-weight:600}.kpi b{font-size:16px}
+.jl{list-style:none;margin:0;padding:0}
+.jl li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.jl li:first-child{border-top:0}
+.jl time{color:var(--mut);font-weight:600;font-size:13px}
+.jl .who{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}.jl .who small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+.jl .amt{text-align:right;font-weight:700}.jl .amt small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.empty{padding:18px;border:1.5px dashed var(--line2);border-radius:12px;color:var(--mut);text-align:center}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--bg);color:var(--ink2);font-size:12px;font-weight:600}
+.tag.cb{background:#eef2ff;color:#3730a3}.tag.especes{background:var(--ok-s);color:var(--ok)}.tag.cheque{background:var(--wa-s);color:var(--wa)}
+
+/* ---------- En-tête d'un écran de travail ---------- */
+.wh{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;height:68px;padding:0 24px;background:rgba(244,243,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.wh h1{margin:0;font-size:19px;letter-spacing:-.02em}
+.wh .sp{flex:1}
+
+/* ---------- Vente ---------- */
+.ven{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:calc(100% - 68px)}
+.vm{display:flex;flex-direction:column;min-height:0}
+.vb{flex:1;min-height:0;overflow:auto;padding:26px 32px 30px}
+.vf{display:flex;align-items:center;gap:14px;padding:14px 32px;border-top:1px solid var(--line);background:#fff}
+.vf .msg{flex:1;color:var(--ko);font-weight:600}
+.vs{display:flex;flex-direction:column;min-height:0;border-left:1px solid var(--line);background:#fff}
+.vs-h{display:flex;align-items:baseline;justify-content:space-between;padding:22px 24px 10px}
+.vs-h h2{margin:0;font-size:17px}
+.vs-l{flex:1;min-height:0;overflow:auto;list-style:none;margin:0;padding:0 24px}
+.vs-l li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.vs-l li:first-child{border-top:0}
+.vs-l b{font-weight:600}.vs-l small{grid-column:1;color:var(--mut);font-size:13px}.vs-l .p{font-weight:700;text-align:right}
+.vs-info{padding:14px 24px;border-top:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.vs-info div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}.vs-info span{color:var(--mut)}
+.vs-t{display:flex;align-items:baseline;justify-content:space-between;padding:18px 24px 22px;border-top:1px solid var(--line);background:#fafaf9}
+.vs-t span{font-weight:700;color:var(--ink2)}.vs-t b{font-size:36px;letter-spacing:-.04em}
+
+/* panier : liste d'articles avec quantités */
+.grp{margin:0 0 26px}
+.grp h3{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.grp h3 i{width:10px;height:10px;border-radius:3px;background:var(--g)}
+.grp h3 small{color:var(--mut);font-weight:500;letter-spacing:0;text-transform:none;font-size:13px}
+.rows{border:1px solid var(--line);border-radius:var(--r);background:#fff;overflow:hidden;box-shadow:var(--sh)}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) 90px 150px 90px;align-items:center;gap:16px;padding:14px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .12s}
+.row:first-child{border-top:0}
+.row:hover{background:#fcfbfa}
+.row.on{background:var(--a-s)}
+.row .k{display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:7px;color:var(--mut);font-size:12px;font-weight:700;background:#fff}
+.row .nm b{display:block;font-size:16px;font-weight:600}.row .nm small{display:block;color:var(--mut);font-size:13px}
+.row .pu{color:var(--ink2);font-weight:600;text-align:right}
+.row .pu small{display:block;color:var(--mut);font-weight:500;font-size:12px}
+.qty{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;height:40px;border:1px solid var(--line2);border-radius:11px;background:#fff;overflow:hidden}
+.qty button{height:100%;border:0;background:transparent;font-size:20px;line-height:1;color:var(--ink2)}
+.qty button:hover:not(:disabled){background:var(--bg)}.qty button:disabled{color:var(--line2)}
+.qty output{text-align:center;font-weight:700;font-size:16px}
+.row.on .qty{border-color:var(--a)}
+.row .lt{text-align:right;font-weight:700;font-size:16px}
+.row .lt:empty::before{content:"—";color:var(--line2);font-weight:400}
+
+/* client */
+.frm{max-width:680px}
+.frm .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.frm details summary{cursor:pointer;color:var(--a-d);font-weight:600;margin:4px 0 12px}
+
+/* règlement */
+.meth{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px}
+.meth button{position:relative;display:flex;align-items:center;gap:16px;height:84px;padding:0 20px;border:1.5px solid var(--line2);border-radius:16px;background:#fff;text-align:left;font-size:18px;font-weight:700;transition:border-color .15s,background .15s,box-shadow .15s}
+.meth button svg{width:30px;height:30px;color:var(--mut)}
+.meth button kbd{position:absolute;top:10px;right:10px}
+.meth button:hover{border-color:var(--mut2)}
+.meth button.on{border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:var(--sh2)}.meth button.on svg{color:var(--a)}
+.meth button.on kbd{background:transparent;color:#a8a29e;border-color:#57534e}
+.pay{max-width:900px;margin-top:22px}
+.due{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-radius:16px;background:var(--ink);color:#fff}
+.due span{color:#a8a29e;font-weight:600}.due b{font-size:44px;letter-spacing:-.04em;line-height:1}
+/* espèces */
+.cash{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;margin-top:18px}
+.cash-s{display:flex;flex-direction:column;gap:12px}
+.ln{display:flex;justify-content:space-between;align-items:baseline;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.ln span{color:var(--mut);font-weight:600}.ln b{font-size:28px;letter-spacing:-.03em}
+.ln.give{border-color:#a7d7b8;background:var(--ok-s)}.ln.give span,.ln.give b{color:var(--ok)}
+.ln.short{border-color:#f1c4bf;background:var(--ko-s)}.ln.short span,.ln.short b{color:var(--ko)}
+.chg{display:flex;flex-wrap:wrap;gap:8px}.chg:empty{display:none}
+.coin{display:inline-flex;align-items:baseline;gap:4px;height:36px;padding:0 12px;align-items:center;border:1px solid #b9dcc4;border-radius:8px;background:#fff;color:var(--ink);font-weight:700}
+.coin.pc{border-radius:99px;border-color:#ead6bd}
+.coin i{font-style:normal;color:var(--mut);font-size:13px}
+.hint{margin:0;color:var(--mut);font-size:13px}.hint.w{color:var(--wa);font-weight:600}
+.dens{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.dens.pcs{grid-template-columns:repeat(4,1fr);margin-top:10px}
+.dn{position:relative;height:62px;border:1px solid var(--line2);border-radius:12px;background:#fff;font-size:18px;font-weight:700;transition:border-color .12s,background .12s}
+.dn:hover{border-color:var(--ok)}
+.dn.pc{height:52px;border-radius:99px;font-size:16px}
+.dn.on{border-color:var(--ok);background:var(--ok-s)}
+.dn em{position:absolute;top:-9px;right:-6px;min-width:26px;height:22px;padding:0 7px;border-radius:99px;background:var(--ok);color:#fff;font:700 12px/22px Inter,sans-serif;font-style:normal}
+.dn em:empty{display:none}
+.cash-a{display:flex;gap:8px}
+/* carte */
+.term{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:18px;padding:26px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.term h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}.term p{margin:0;color:var(--mut)}
+.term .sig{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600;color:var(--ink2)}
+.term .sig i{width:10px;height:10px;border-radius:50%;background:var(--mut2)}
+.term .sig.ok i{background:#22c55e}.term .sig.ko i{background:#ef4444}
+.trk{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px;grid-column:1/-1}
+.trk div{position:relative;padding:14px 0 0;border-top:4px solid var(--line);color:var(--mut);font-weight:600;font-size:14px}
+.trk div.cur{border-color:var(--a);color:var(--ink)}.trk div.done{border-color:var(--ok);color:var(--ok)}.trk div.bad{border-color:var(--ko);color:var(--ko)}
+.trk div+div{margin-left:8px}
+.spin{display:inline-block;width:18px;height:18px;border:2.5px solid rgba(0,0,0,.15);border-top-color:currentColor;border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.alert{display:flex;gap:14px;align-items:flex-start;margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid #f1c4bf;background:var(--ko-s);color:var(--ko);font-weight:600}
+.alert.ok{border-color:#a7d7b8;background:var(--ok-s);color:var(--ok)}.alert.wa{border-color:#f5d9a8;background:var(--wa-s);color:var(--wa)}
+.alert p{margin:4px 0 0;font-weight:500;color:var(--ink2)}
+/* chèque */
+.chk{margin-top:18px;padding:22px 26px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.chk label{display:flex;align-items:center;gap:14px;padding:10px 0;font-size:16px;font-weight:500;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--ink)}
+
+/* fin de vente */
+.fin{max-width:720px;margin:6vh auto 0;padding:0 24px;text-align:center}
+.fin .ck{display:grid;place-items:center;width:92px;height:92px;margin:0 auto 22px;border-radius:50%;background:var(--ok);color:#fff}
+.fin .ck svg{width:48px;height:48px}
+.fin .ref{display:inline-block;margin:14px 0 0;padding:6px 14px;border-radius:8px;background:#fff;border:1px solid var(--line);font-weight:700;letter-spacing:.04em}
+.fin .rendre{margin:26px auto 0;padding:22px;border-radius:16px;background:var(--ok-s);border:1px solid #a7d7b8}
+.fin .rendre b{display:block;font-size:44px;color:var(--ok);letter-spacing:-.04em}
+.fin .rendre .chg{justify-content:center;margin-top:12px}
+.fin ul{list-style:none;margin:24px auto 0;padding:0;max-width:520px;text-align:left}
+.fin li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);color:var(--ink2)}
+.fin li:first-child{border-top:0}
+.fin li i{flex:none;width:20px;text-align:center;font-style:normal}
+.fin .act2{display:flex;justify-content:center;gap:12px;margin-top:30px}
+
+/* ---------- Commande en ligne ---------- */
+.cmd{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.srch{display:flex;gap:12px;align-items:stretch;max-width:560px;margin-top:22px}
+.srch .in{height:72px;font-size:36px;font-weight:800;letter-spacing:.5em;text-align:center}
+.srch .b{height:72px;padding:0 28px}
+.oc{margin-top:22px;padding:24px 26px}
+.oc-h{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.oc-h h2{margin:0;font-size:22px;letter-spacing:-.02em}.oc-h p{margin:4px 0 0;color:var(--mut)}
+.oc-h .tt{text-align:right}.oc-h .tt b{display:block;font-size:26px;letter-spacing:-.03em}.oc-h .tt small{color:var(--mut)}
+.pp{margin-top:16px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
+.pp-h{display:flex;gap:10px;align-items:baseline}.pp-h b{font-size:16px}.pp-h small{color:var(--mut)}
+.pp ul{margin:8px 0 0;padding-left:18px;color:var(--ink2)}.pp li{padding:2px 0}
+.oc-f{display:flex;gap:12px;align-items:flex-end;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+.oc-f .f{flex:1;margin:0}
+.done-b{display:flex;align-items:center;gap:10px;margin-top:20px;padding:14px 16px;border-radius:12px;background:var(--ok-s);color:var(--ok);font-weight:700}
+.raw iframe{display:block;width:100%;min-height:240px;border:0}
+
+/* ---------- Clôture ---------- */
+.clo{max-width:1100px}
+.clo .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tb{width:100%;border-collapse:collapse}
+.tb td,.tb th{padding:11px 0;border-top:1px solid var(--line);text-align:left}
+.tb tr:first-child td,.tb tr:first-child th{border-top:0}
+.tb .r{text-align:right;font-weight:700}
+.tb .t td{border-top:2px solid var(--ink);font-weight:800;font-size:17px}
+.res{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:16px}
+.res.ok{background:var(--ok-s);color:var(--ok)}.res.ko{background:var(--ko-s);color:var(--ko)}
+.res b{font-size:30px;letter-spacing:-.03em}.res p{margin:2px 0 0;color:var(--ink2)}
+.rem{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding:20px 24px;border-radius:16px;background:var(--ink);color:#fff}
+.rem b{font-size:36px;letter-spacing:-.04em}
+
+/* ---------- Fenêtres ---------- */
+dialog{padding:0;border:0;border-radius:18px;box-shadow:var(--sh2);color:var(--ink)}
+dialog::backdrop{background:rgba(28,25,23,.5);backdrop-filter:blur(3px)}
+.dl{width:min(860px,calc(100vw - 40px));max-height:calc(100vh - 80px)}.dl[open]{display:flex;flex-direction:column}
+.dl-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dl-h h2{margin:0;font-size:19px}
+.dl-b{overflow:auto;padding:16px 24px 20px}
+.dl-f{display:flex;justify-content:flex-end;gap:10px;padding:14px 24px;border-top:1px solid var(--line);background:#fafaf9}
+.cf{width:min(480px,calc(100vw - 40px));padding:26px 26px 22px}
+.cf h2{margin:0 0 8px;font-size:20px}.cf p{margin:0;color:var(--ink2);white-space:pre-line}
+.cf .act{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+.jt{width:100%;border-collapse:collapse;font-size:14px}
+.jt th{position:sticky;top:-16px;padding:10px 8px;background:#fff;border-bottom:1px solid var(--line);color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em;text-align:left}
+.jt td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.jt .r{text-align:right;font-weight:700;white-space:nowrap}
+.jt small{color:var(--mut)}
+.jt button{border:0;background:none;color:var(--mut);font-size:18px;padding:0 4px}.jt button:hover{color:var(--ko)}
+
+/* notifications */
+.toasts{position:fixed;right:20px;top:calc(var(--top) + 14px);z-index:90;display:grid;gap:8px;max-width:420px}
+.toast{padding:12px 16px;border-radius:12px;background:var(--ink);color:#fff;font-weight:600;box-shadow:var(--sh2);animation:in .2s ease-out}
+.toast.ko{background:var(--ko)}.toast.ok{background:var(--ok)}
+.offline{position:fixed;left:50%;top:calc(var(--top) + 10px);z-index:80;transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:var(--ko);color:#fff;font-weight:700;box-shadow:var(--sh2)}
+
+/* impression du rapport de clôture */
+#print{display:none}
+@media print{
+ body{overflow:visible;background:#fff}body>*:not(#print){display:none!important}
+ #print{display:block;color:#000;font:10.5pt/1.45 Inter,Arial,sans-serif}
+ #print h1{font-size:16pt;margin:0 0 2pt}#print h2{font-size:11.5pt;margin:14pt 0 4pt;padding-bottom:2pt;border-bottom:1px solid #999}
+ #print table{width:100%;border-collapse:collapse}#print td,#print th{padding:2.5pt 4pt;border-bottom:1px solid #ddd;text-align:left}#print .r{text-align:right}
+ #print .sig{display:grid;grid-template-columns:1fr 1fr;gap:24pt;margin-top:26pt}#print .sig div{min-height:46pt;padding-top:4pt;border-top:1px solid #000}
+ @page{margin:14mm}
+}
+
+/* ---------- Écrans plus petits (iPad, fenêtre réduite) ---------- */
+@media(max-width:1100px){
+ .acc,.cmd{grid-template-columns:1fr}.ven{grid-template-columns:minmax(0,1fr) 320px}
+ .row{grid-template-columns:minmax(0,1fr) 70px 140px 76px}.row .k{display:none}
+ .ouv{grid-template-columns:1fr}.ouv-l{padding:28px}.ouv-l ol{display:flex;gap:18px;margin-top:22px}.ouv-l .foot{display:none}
+ .cash{grid-template-columns:1fr}
+ .top .lg small,.chip span.l{display:none}
+}
+@media(max-width:820px){
+ body{overflow:auto}.scr{position:static;min-height:calc(100vh - var(--top));margin-top:var(--top)}
+ .ven{display:block;height:auto}.vs{border-left:0;border-top:1px solid var(--line)}
+ .wrap{padding:20px 16px 32px}.vb{padding:18px 16px}.vf{position:sticky;bottom:0;padding:12px 16px}
+ .meth{grid-template-columns:1fr}.clo .grid2,.cpt{grid-template-columns:1fr}.steps .st span{display:none}
+ kbd{display:none}
+}
+@media(hover:none){kbd{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- Matomo -->
 <script>
@@ -243,441 +383,513 @@ body.app .ap-main,body.app .lines,body.app .pgb{scrollbar-width:thin;scrollbar-c
 </script>
 </head>
 <body>
-<header><div class="hbar">
- <a class="brand" href="/2026/12/telethon"><img class="logo" src="/files/logos/favicon.png" alt="Logo Luynes en Fêtes" /><span>Caisse centrale</span></a>
- <time class="clk" id="clk" aria-label="Heure actuelle"></time>
- <nav class="hact" aria-label="Outils de la caisse"><button class="hb" type="button" id="rc0" aria-label="Retrouver une commande"><span aria-hidden="true">🔎</span><span class="hbt">Retrouver<span class="hbx"> une commande</span></span></button><button class="hb" type="button" id="vh0" aria-label="Historique des ventes"><span aria-hidden="true">🧾</span><span class="hbt">Historique</span></button><button class="hb" type="button" id="cl0" aria-label="Clôture de caisse"><span aria-hidden="true">🧮</span><span class="hbt">Clôture</span></button><button class="hb" type="button" id="tp0" hidden aria-label="État du terminal de paiement"><span aria-hidden="true">💳</span><span class="hbt" id="tp0t">Terminal</span></button><button class="hb" type="button" id="cdp" aria-label="Code caisse"><span aria-hidden="true">🔒</span><span class="hbt" id="cdpt">Code caisse</span></button></nav>
-</div></header>
-<div class="off" id="off" hidden role="status">📡 <b>Pas de connexion internet.</b> Les ventes ne peuvent pas être enregistrées pour l’instant : notez-les sur papier, ou attendez le retour du réseau.</div>
 
-<main class="pos" data-clarity-mask="True">
- <section class="cat" id="cat" aria-label="Articles"></section>
+<!-- ======================= Barre du haut ======================= -->
+<header class="top">
+ <button class="lg" type="button" id="toHome" title="Accueil de la caisse"><img src="/files/logos/favicon.png" alt=""><span><b>Caisse centrale</b><small>Téléthon 2026 · Luynes</small></span></button>
+ <div class="sp"></div>
+ <span class="chip" id="cNet" title="Connexion internet"><i></i><span class="l">En ligne</span></span>
+ <button class="chip" type="button" id="cTerm" hidden title="Terminal de paiement SumUp (cliquer pour actualiser)"><i></i><span id="cTermT">Terminal</span></button>
+ <span class="chip" id="cWho" hidden data-clarity-mask="True"><span id="cWhoT"></span></span>
+ <span class="clock num" id="clock"></span>
+</header>
+<div class="offline" id="offline" hidden>Pas de connexion internet : les ventes ne peuvent pas être enregistrées</div>
 
- <aside class="tk" aria-label="Ticket en cours">
-  <div class="tkb">
-   <div class="tkc tkc1">
-   <div class="tkh"><h2>Ticket</h2><span class="nart" id="nart"></span><button class="lnk" type="button" id="rz" hidden>Tout effacer</button></div>
-   <ul class="lines" id="lines"></ul>
-
-   <h3>Acheteur</h3>
-   <div class="dbl"><label>Prénom<input id="pre" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label><label>Nom<input id="nom" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label></div>
-   <label>E-mail <small>(facultatif : sans adresse, seule la boîte du Téléthon reçoit le mail)</small><input id="mel" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
-   <details class="ntd" id="ntd"><summary>Ajouter une note</summary><textarea id="nt" maxlength="1000" placeholder="Par exemple : gratuité famille, remarque sur le paiement…"></textarea></details>
-   </div>
-   <div class="tkc tkc2">
-   <h3>Paiement</h3>
-   <div class="seg" role="group" aria-label="Moyen de paiement" id="seg"><button type="button" data-m="cb" aria-pressed="false"><span aria-hidden="true">💳</span>Carte</button><button type="button" data-m="especes" aria-pressed="false"><span aria-hidden="true">💶</span>Espèces</button><button type="button" data-m="cheque" aria-pressed="false"><span aria-hidden="true">🧾</span>Chèque</button></div>
-   <div class="esp" id="esp" hidden>
-    <div class="rendu" id="rendu"><span>Remis <b id="remis"></b></span><span id="rl"></span></div>
-    <p class="rb" id="rb"></p>
-    <div class="dens" id="bil"></div>
-    <div class="dens pcs" id="pie"></div>
-    <div class="eact"><button class="hb" type="button" id="ejuste">Compte juste</button><button class="hb" type="button" id="eclr" hidden>Recommencer</button></div>
-   </div>
-   </div>
-  </div>
-  <div class="tkf" data-clarity-mask="True"><p id="bm" role="alert"></p><div class="tot">Total <b id="bt">0 €</b></div><button class="btn btn-p" type="button" id="bn">Encaisser</button><kbd class="kb" id="kb" hidden aria-hidden="true">⌘ ↩</kbd></div>
- </aside>
-</main>
-
-<dialog class="pg" id="cdlg" aria-labelledby="cdt"><div class="pgh"><h3 id="cdt">Code caisse</h3></div><form class="pgb" id="cdf"><p>Le mot de passe de la caisse, donné par le comité. Il reste enregistré sur cet appareil jusqu’à la fermeture de l’onglet.</p><input id="code" type="password" autocomplete="off" enterkeyhint="done" aria-label="Code caisse" /><div class="pgf"><button class="btn btn-p" type="submit">Valider</button></div></form></dialog>
-
-<dialog class="pg" id="tp" aria-labelledby="tpt"><div class="pgh"><h3 id="tpt">Paiement par carte</h3></div><div class="pgb"><div class="tpm" id="tpm"></div><p class="tps" id="tps" role="status" aria-live="polite"></p><p class="tpdt" id="tpdt"></p><button class="lnk" type="button" id="tpman" hidden>Le client a payé autrement : enregistrer en carte sans le terminal</button></div><div class="pgf"><button class="btn btn-k" type="button" id="tpx">Annuler le paiement</button><button class="btn btn-s" type="button" id="tpf" hidden>Fermer</button><button class="btn btn-p" type="button" id="tpr" hidden>Relancer sur le terminal</button></div></dialog>
-
-<dialog class="pg" id="dg" data-clarity-mask="True" aria-labelledby="dgt"><div class="pgh"><h3 id="dgt"></h3></div><div class="pgb" id="dgb"></div><div class="pgf"><button class="btn btn-p" type="button" id="dgx">Nouvel achat</button></div></dialog>
-
-
-<dialog class="pg" id="rc" aria-labelledby="rct"><div class="pgh"><h3 id="rct">Retrouver une commande en ligne</h3></div><div class="pgb"><p>Tapez les 4 derniers chiffres du numéro de commande HelloAsso (indiqués en gros dans le mail du client).</p><form class="rcf" id="rcfm"><input id="rci" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4 derniers chiffres" /><button class="btn btn-p" type="submit" id="rcb">Chercher</button></form><p id="rcm" role="alert" style="color:#b3261e;font-weight:600"></p><div id="rcr"></div><div class="hs"><span id="hn"></span><button class="lnk" type="button" id="hall">Tout supprimer</button></div><ul class="hl" id="hl"></ul></div><div class="pgf"><button class="btn btn-s" type="button" id="rcx">Fermer</button></div></dialog>
-
-<dialog class="pg" id="vh" aria-labelledby="vht"><div class="pgh"><h3 id="vht">Historique des ventes en caisse</h3></div><div class="pgb"><div class="vtools"><div class="seg" id="vper" role="group" aria-label="Période"><button type="button" data-per="jour" class="on">Aujourd’hui</button><button type="button" data-per="tout">Tout</button></div><button class="btn btn-s" type="button" id="vcsv">Exporter (CSV)</button></div><div id="vs"></div><ul class="hl" id="vl"></ul><button class="lnk" type="button" id="vall">Tout supprimer</button></div><div class="pgf"><button class="btn btn-s" type="button" id="vx">Fermer</button></div></dialog>
-<dialog class="pg cld" id="cl" aria-labelledby="clh"><div class="pgh"><h3 id="clh">Clôture de caisse</h3></div><div class="pgb">
- <div class="vtools"><div class="seg" id="clj" role="group" aria-label="Journée"></div></div>
- <div class="clg">
-  <div class="clb"><div class="clmo" id="clmo" role="group" aria-label="Comptage"><button type="button" data-mo="fond">Fond du matin</button><button type="button" data-mo="fin">Fin de journée</button></div><p class="clhint" id="clhint"></p><div id="clq"></div><div class="clt"><span id="clct">Total compté</span><span id="clc">0 €</span></div></div>
-  <div>
-   <div class="clb">
-    <div class="clm"><label for="clf">Fond de caisse au départ</label><input id="clf" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><small>Monnaie mise dans le tiroir à l’ouverture</small></div>
-    <div class="cll"><span>Ventes en espèces (cet iPad)</span><b id="cle0">0 €</b></div>
-    <div class="cll"><span>Attendu dans le tiroir</span><b id="cla">0 €</b></div>
-    <div class="cle vide" id="cle">Comptez les espèces pour voir l’écart</div>
-    <div class="clm"><label for="cll">Fond laissé pour le lendemain</label><input id="cll" type="text" inputmode="decimal" placeholder="0" autocomplete="off"></div>
-    <div class="clrem"><span>À remettre au trésorier</span><span id="clrem">0 €</span></div>
-   </div>
-   <div class="clb" style="margin-top:12px"><h4>Récapitulatif des ventes</h4><div id="clv"></div></div>
-   <div class="clb" style="margin-top:12px"><h4>Signatures</h4><div class="cln"><input id="clp1" placeholder="Compté par" autocomplete="off"><input id="clp2" placeholder="Vérifié par" autocomplete="off"></div></div>
+<!-- ======================= Ouverture ======================= -->
+<section class="scr" id="s-ouv">
+ <div class="ouv">
+  <aside class="ouv-l">
+   <img src="/files/logos/favicon.png" alt="">
+   <h1>Ouverture de la caisse</h1>
+   <p id="ouvDate"></p>
+   <ol id="ouvSteps"><li data-k="1"><span class="n">1</span>Code de la caisse</li><li data-k="2"><span class="n">2</span>Personne à la caisse</li><li data-k="3"><span class="n">3</span>Fond de caisse</li></ol>
+   <p class="foot">Comité des fêtes Luynes en Fêtes · au profit de l’AFM-Téléthon</p>
+  </aside>
+  <div class="ouv-r">
+   <form class="pane" id="o1" autocomplete="off">
+    <p class="eyebrow">Étape 1 sur 3</p>
+    <h2 class="h1">Code de la caisse</h2>
+    <p class="lead">Le code donné par le comité. Il est vérifié auprès du serveur.</p>
+    <input class="in code-in" id="oCode" type="password" inputmode="numeric" aria-label="Code de la caisse">
+    <p class="err" id="oCodeE"></p>
+    <div class="act"><span class="sp"></span><button class="b b-p b-lg" type="submit" id="oCodeB">Continuer <kbd>↩</kbd></button></div>
+   </form>
+   <form class="pane" id="o2" autocomplete="off" hidden>
+    <p class="eyebrow">Étape 2 sur 3</p>
+    <h2 class="h1">Qui tient la caisse ?</h2>
+    <p class="lead">Ce nom figure sur le rapport de clôture.</p>
+    <div class="names" id="oNames"></div>
+    <label class="f"><span>Prénom et nom</span><input class="in" id="oWho" autocapitalize="words" data-clarity-mask="True"></label>
+    <p class="err" id="oWhoE"></p>
+    <div class="act"><button class="b b-g" type="button" data-back="1">← Retour</button><span class="sp"></span><button class="b b-p b-lg" type="submit">Continuer <kbd>↩</kbd></button></div>
+   </form>
+   <form class="pane" id="o3" autocomplete="off" hidden>
+    <p class="eyebrow">Étape 3 sur 3</p>
+    <h2 class="h1">Fond de caisse</h2>
+    <p class="lead">Comptez la monnaie mise dans le tiroir : la caisse s’en sert pour savoir quoi rendre et pour la clôture. Entrée passe à la ligne suivante.</p>
+    <div id="oFond"></div>
+    <div class="act"><button class="b b-g" type="button" data-back="2">← Retour</button><span class="sp"></span><button class="b" type="button" id="oSans">Pas de fond</button><button class="b b-a b-lg" type="submit">Ouvrir la caisse <kbd>⌘↩</kbd></button></div>
+   </form>
   </div>
  </div>
- <button class="lnk" type="button" id="clz">Remettre le comptage à zéro</button>
-</div><div class="pgf"><button class="btn btn-s" type="button" id="clx">Fermer</button><button class="btn btn-p" type="button" id="clpr">Imprimer ou PDF</button></div></dialog>
+</section>
+
+<!-- ======================= Accueil ======================= -->
+<section class="scr" id="s-acc">
+ <div class="wrap">
+  <div class="hello"><div><p class="date" id="aDate"></p><h1 class="h1" id="aHello">Caisse ouverte</h1></div></div>
+  <div class="acc">
+   <div class="acts">
+    <button class="ax main" type="button" data-go="vente"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></span><span><h2>Encaisser sur place</h2><p>Jetons, pass, temps forts, tombola · espèces, carte ou chèque</p></span><span class="go"><kbd>E</kbd></span></button>
+    <button class="ax" type="button" data-go="commande"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span><h2>Retrouver une commande en ligne</h2><p>Avec les 4 derniers chiffres du numéro HelloAsso · remise au client</p></span><span class="go"><kbd>R</kbd></span></button>
+    <button class="ax" type="button" data-go="cloture"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6M8 4H6a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m8.5 13 2.5 2.5 4.5-5"/></svg></span><span><h2>Clôturer la caisse</h2><p>Bilan du jour, comptage du tiroir, remise au trésorier</p></span><span class="go"><kbd>C</kbd></span></button>
+   </div>
+   <div class="side">
+    <div class="card box"><h3>Aujourd’hui <button class="lnk" type="button" id="aJour">Journal des ventes</button></h3><div class="big num" id="aTot">0 €</div><p class="lead" id="aNb">Aucune vente</p><div class="kpis" id="aKpi"></div></div>
+    <div class="card box"><h3>Dernières ventes</h3><ul class="jl" id="aLast"></ul></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= Vente ======================= -->
+<section class="scr" id="s-ven">
+ <div class="wh">
+  <h1>Vente sur place</h1>
+  <nav class="steps" id="vSteps" aria-label="Étapes de la vente"></nav>
+  <span class="sp"></span>
+  <button class="b b-g" type="button" id="vQuit">Annuler la vente <kbd>Échap</kbd></button>
+ </div>
+ <div class="ven" id="vGrid">
+  <div class="vm">
+   <div class="vb" id="vBody" data-clarity-mask="True"></div>
+   <div class="vf"><button class="b b-g" type="button" id="vBack">← Retour</button><span class="msg" id="vMsg" role="alert"></span><button class="b b-p b-lg" type="button" id="vNext"></button></div>
+  </div>
+  <aside class="vs" aria-label="Récapitulatif" data-clarity-mask="True">
+   <div class="vs-h"><h2>Récapitulatif</h2><button class="lnk" type="button" id="vClear">Vider</button></div>
+   <ul class="vs-l" id="vLines"></ul>
+   <div class="vs-info" id="vInfo"></div>
+   <div class="vs-t"><span>Total</span><b class="num" id="vTot">0 €</b></div>
+  </aside>
+ </div>
+ <div id="vFin" hidden data-clarity-mask="True"></div>
+</section>
+
+<!-- ======================= Commande en ligne ======================= -->
+<section class="scr" id="s-cmd">
+ <div class="wh"><h1>Commande en ligne</h1><span class="sp"></span><button class="b b-g" type="button" data-home>← Accueil <kbd>Échap</kbd></button></div>
+ <div class="wrap">
+  <div class="cmd">
+   <div>
+    <h2 class="h1">Retrouver une commande</h2>
+    <p class="lead">Tapez les 4 derniers chiffres du numéro de commande HelloAsso, écrits en gros dans le mail du client.</p>
+    <form class="srch" id="kForm" autocomplete="off"><input class="in" id="kIn" inputmode="numeric" maxlength="4" placeholder="····" aria-label="4 derniers chiffres"><button class="b b-p" type="submit" id="kBtn">Rechercher</button></form>
+    <p class="err" id="kErr"></p>
+    <div id="kRes" data-clarity-mask="True"></div>
+   </div>
+   <div class="card box"><h3>Retrouvées sur cet appareil <button class="lnk" type="button" id="kClr" hidden>Effacer</button></h3><ul class="jl" id="kHist" data-clarity-mask="True"></ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ======================= Clôture ======================= -->
+<section class="scr" id="s-clo">
+ <div class="wh"><h1>Clôture de caisse</h1><nav class="steps" id="zSteps" aria-label="Étapes de la clôture"></nav><span class="sp"></span><button class="b b-g" type="button" data-home>← Accueil <kbd>Échap</kbd></button></div>
+ <div class="wrap clo" id="zBody" data-clarity-mask="True"></div>
+</section>
+
+<!-- ======================= Fenêtres ======================= -->
+<dialog class="dl" id="dJour" aria-labelledby="dJourT">
+ <div class="dl-h"><h2 id="dJourT">Journal des ventes</h2><div><button class="b" type="button" id="jCsv">Exporter (CSV)</button> <button class="b b-g" type="button" data-close>Fermer</button></div></div>
+ <div class="dl-b" data-clarity-mask="True"><table class="jt"><thead><tr><th>Heure</th><th>Acheteur</th><th>Articles</th><th>Paiement</th><th class="r">Montant</th><th></th></tr></thead><tbody id="jBody"></tbody></table><p class="empty" id="jEmpty">Aucune vente aujourd’hui sur cet appareil.</p></div>
+</dialog>
+<dialog class="cf" id="dCf"><h2 id="cfT"></h2><p id="cfP"></p><div class="act"><button class="b" type="button" id="cfN">Annuler</button><button class="b b-p" type="button" id="cfY">Confirmer</button></div></dialog>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="print"></div>
 
 <script>
-const $=i=>document.getElementById(i);
-/* Adresse du flux « Caisse centrale » : à coller ici après l’import dans Power Automate (déclencheur HTTP, URL complète). */
+/* ==========================================================================
+   Configuration
+   ========================================================================== */
+/* flux Power Automate « Caisse centrale » : enregistre la vente et envoie le mail de confirmation */
 const API_URL="https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/479b49d7b0264fcf8a5e57d787ea1ab8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9R3upH13uaE-hoYwTkGswvgtUGUqNEcE5vdwoBhky-Q";
-/* Adresse du flux « Terminal SumUp » (déclencheur HTTP, URL complète). Vide : la carte s’encaisse sans le terminal, comme avant. */
+/* flux « Terminal SumUp » : état du terminal, paiement, suivi, annulation, reçu de carte */
 const SUMUP_URL="https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/5fd73872b442458a9fca41b9d1f0db51/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=cK63Da82gjQjJ_kNc5fj8CuavNr9XA8HzAafg0bY9Ns";
+/* flux HelloAsso : retrouver une commande en ligne, signaler sa remise */
+const API_CMD="https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/07/workflows/9cd451be8db54573bfd8199d474255f2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=bKay8rC9da6iQXNhUXjylN9sOkI-9PxD0ikvq8_hjjs";
+
+/* catalogue (identifiants et jours attendus par le flux de la caisse) */
+const GRP={jeton:["Jetons","1 jeton = 1 €, valables les deux jours"],pass:["Pass multi-activités","Par participant et par jour"],fort:["Temps forts","Un ticket par participant et par animation"],tombola:["Tombola","Tirage dimanche 6 décembre à 16h45"]};
 const PR=[
-{id:"jeton",j:"tous",g:"jeton",n:"Jetons",d:"1 jeton = 1 €. Cafés, ballons sculptés (1 jeton), porte-clés (5 jetons). Valables les deux jours.",p:1,u:""},
-{id:"pass",j:"sam",g:"pass",n:"Samedi 5 décembre",d:"",p:10,u:" par participant"},
-{id:"pass",j:"dim",g:"pass",n:"Dimanche 6 décembre",d:"",p:10,u:" par participant"},
-{id:"massage",j:"sam",g:"fort",n:"Massage de 20 minutes, samedi 5 décembre",d:"Tête ou pieds, de 10h à 12h et de 14h à 16h, salle Ughetti",p:10,u:" par participant"},
-{id:"concert",j:"dim",g:"fort",n:"Concert Free Son, dimanche 6 décembre",d:"Jazz vocal, 17h – 18h",p:10,u:" par participant"},
-{id:"cookies",j:"sam",g:"fort",n:"Atelier cookies, samedi 5 décembre",d:"Samedi après-midi. Inscription obligatoire, places limitées",p:3,u:" par participant"},
-{id:"pizza",j:"sam",g:"fort",n:"Atelier pizza, samedi 5 décembre",d:"Samedi matin. Inscription obligatoire, places limitées",p:3,u:" par participant"},
-{id:"tombola",j:"tombola",g:"tombola",n:"Tickets de tombola",d:"Tirage au sort pour gagner l’un des lots, le dimanche 6 décembre à 16h45.",p:2,u:" le ticket"}];
-/* intitulé complet d’un article (le pass n’affiche que le jour dans la liste d’achats) */
-const nomLong=p=>p.g==="pass"?"Pass multi-activités, "+p.n.charAt(0).toLowerCase()+p.n.slice(1):p.n;
-const GR=[["jeton","Jetons","1 jeton = 1 €"],["pass","Pass multi-activités","10 € par participant et par jour : karts, Planet’Jeunes, maquillage et activités du programme"],["fort","Ticket temps fort","Un ticket par participant et par animation"],["tombola","Tombola","Tirage dimanche 6 décembre à 16h45"]];
-const BIL=[[500,"5 €"],[1000,"10 €"],[2000,"20 €"],[5000,"50 €"],[10000,"100 €"],[20000,"200 €"]];
-const PIE=[[200,"2 €"],[100,"1 €"],[50,"50 c"],[20,"20 c"],[10,"10 c"],[5,"5 c"],[2,"2 c"],[1,"1 c"]];
+ {id:"jeton",j:"tous",g:"jeton",n:"Jeton",d:"Cafés, ballons sculptés (1), porte-clés (5)",p:1},
+ {id:"pass",j:"sam",g:"pass",n:"Pass samedi",d:"Samedi 5 décembre",p:10,u:"pers."},
+ {id:"pass",j:"dim",g:"pass",n:"Pass dimanche",d:"Dimanche 6 décembre",p:10,u:"pers."},
+ {id:"massage",j:"sam",g:"fort",n:"Massage de 20 minutes",d:"Samedi · 10h-12h et 14h-16h, salle Ughetti",p:10,u:"pers."},
+ {id:"concert",j:"dim",g:"fort",n:"Concert Free Son",d:"Dimanche · jazz vocal, 17h-18h",p:10,u:"pers."},
+ {id:"cookies",j:"sam",g:"fort",n:"Atelier cookies",d:"Samedi après-midi · places limitées",p:3,u:"pers."},
+ {id:"pizza",j:"sam",g:"fort",n:"Atelier pizza",d:"Samedi matin · places limitées",p:3,u:"pers."},
+ {id:"tombola",j:"tombola",g:"tombola",n:"Ticket de tombola",d:"Tirage dimanche à 16h45",p:2}];
+PR.forEach((p,i)=>{p.k=K(p);p.key=String(i+1)});
+function K(p){return p.id+":"+p.j}
+/* libellé long envoyé dans l'historique (identique à celui des mails) */
+const nomLong=p=>p.g==="pass"?"Pass multi-activités, "+p.d.charAt(0).toLowerCase()+p.d.slice(1):p.g==="fort"?p.n+", "+(p.j==="sam"?"samedi 5 décembre":"dimanche 6 décembre"):p.g==="jeton"?"Jetons":"Tickets de tombola";
+const DEN=[20000,10000,5000,2000,1000,500,200,100,50,20,10,5,2,1];
+const BIL=DEN.filter(v=>v>=500),PIE=DEN.filter(v=>v<500);
+const DL=v=>v>=100?(v/100)+" €":v+" c";
 const ML={cb:"Carte bancaire",especes:"Espèces",cheque:"Chèque"};
-/* appel au flux avec un délai maximal : au-delà, on rend la main au lieu de laisser le bouton bloqué */
-const poste=(url,obj,ms=25000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
- return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj),signal:c.signal}).finally(()=>clearTimeout(t))};
-const reseau=()=>{$("off").hidden=navigator.onLine!==false};addEventListener("online",reseau);addEventListener("offline",reseau);
-let Q={},E={},M="",busy=false;
-/* paiement carte accepté sur le terminal mais vente pas encore enregistrée : le ticket est figé jusqu’à l’enregistrement */
-let CARTE=null;try{CARTE=JSON.parse(sessionStorage.getItem("caisse-carte")||"null")}catch(_){}
-const fige=()=>!!CARTE&&M==="cb"&&total()===CARTE.c;
-const carteSet=c=>{CARTE=c;try{c?sessionStorage.setItem("caisse-carte",JSON.stringify(c)):sessionStorage.removeItem("caisse-carte")}catch(_){}};
+
+/* ==========================================================================
+   Outils
+   ========================================================================== */
+const $=i=>document.getElementById(i);
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const eur=c=>(c/100).toLocaleString("fr-FR",c%100?{minimumFractionDigits:2,maximumFractionDigits:2}:{})+" €";
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const cap=t=>t?t.charAt(0).toUpperCase()+t.slice(1):"",K=p=>p.id+":"+p.j;
-/* intitulé court (tuile, ligne du ticket) : [titre, précision] */
-const tuile=p=>p.g==="pass"?["Pass "+p.n.split(" ")[0].toLowerCase(),"Multi-activités · "+p.n.split(" ").slice(1).join(" ")]:p.g==="jeton"?["Jetons","1 jeton = 1 €"]:p.g==="tombola"?["Tombola","Ticket · tirage dimanche 16h45"]:[p.n.split(",")[0],cap((p.n.split(",")[1]||"").trim())];
-/* catalogue : une grande tuile par article, un toucher = +1 */
-$("cat").innerHTML=GR.map(g=>`<section class="cg t-${g[0]}"><h2><span class="tn">${g[1]}</span><small>${g[2]}</small></h2><div class="tiles">${PR.filter(p=>p.g===g[0]).map(p=>{const[t,st]=tuile(p);return `<button type="button" class="tile t-${p.g}" data-add="${K(p)}" aria-label="Ajouter : ${esc(nomLong(p))}"><b>${esc(t)}</b><small>${esc(st)}</small><span class="px">${eur(p.p*100)}${p.g==="pass"||p.g==="fort"?" / pers.":""}</span><span class="qb" data-qb="${K(p)}" aria-hidden="true"></span></button>`}).join("")}</div></section>`).join("");
-/* espèces : un toucher sur un billet ou une pièce = +1 */
-const den=(a,z)=>$(z).innerHTML=a.map(d=>`<button type="button" class="dn${z==="pie"?" pc":""}" data-e="${d[0]}" aria-label="${z==="bil"?"Billet":"Pièce"} de ${d[1]}">${d[1]}<span class="qb" data-eb="${d[0]}" aria-hidden="true"></span></button>`).join("");
-den(BIL,"bil");den(PIE,"pie");
-const DEN=[20000,10000,5000,2000,1000,500,200,100,50,20,10,5,2,1],DL=Object.fromEntries(BIL.concat(PIE));
-const total=()=>sum(PR.map(p=>p.p*100*(Q[p.id+":"+p.j]||0)));
-const remis=()=>sum(Object.entries(E).map(([v,n])=>v*n));
-function upd(){const T=total(),R=remis(),L=PR.filter(p=>Q[K(p)]),nb=sum(L.map(p=>Q[K(p)]));
- document.querySelectorAll("[data-qb]").forEach(b=>{const n=Q[b.dataset.qb]||0;b.textContent=n||"";b.parentNode.classList.toggle("on",n>0)});
- document.querySelectorAll("[data-eb]").forEach(b=>{const n=E[b.dataset.eb]||0;b.textContent=n?"×"+n:"";b.parentNode.classList.toggle("on",n>0)});
- $("lines").innerHTML=L.length?L.map(p=>{const k=K(p),n=Q[k],[t,st]=tuile(p);return `<li><div class="ld"><b>${esc(t)}</b><small>${esc(st)} · ${eur(p.p*100)}</small></div><div class="st"><button type="button" data-k="q${k}|-1" aria-label="Retirer : ${esc(nomLong(p))}">−</button><output>${n}</output><button type="button" data-k="q${k}|1" aria-label="Ajouter : ${esc(nomLong(p))}"${n>=99?" disabled":""}>+</button></div><span class="lt">${eur(p.p*100*n)}</span></li>`}).join(""):`<li class="vide">Touchez un article pour l’ajouter au ticket.</li>`;
- $("nart").textContent=nb?nb+" article"+(nb>1?"s":""):"";$("rz").hidden=!nb&&!$("pre").value&&!$("nom").value;
- $("bt").textContent=eur(T);$("seg").querySelectorAll("button").forEach(b=>{b.classList.toggle("on",b.dataset.m===M);b.setAttribute("aria-pressed",b.dataset.m===M)});
- $("esp").hidden=M!=="especes";$("remis").textContent=eur(R);const short=R<T;$("rendu").classList.toggle("ko",short&&R>0);$("rendu").classList.toggle("ok",!short&&T>0);
- $("rb").innerHTML=!short&&R-T>0?aRendre(R-T):"";$("eclr").hidden=!R;
- $("rl").innerHTML=!R?"Touchez les billets et pièces reçus":short?"Il manque <b>"+eur(T-R)+"</b>":R===T?"<b>Compte juste</b>":"À rendre <b>"+eur(R-T)+"</b>";
- $("bn").textContent=fige()?"Enregistrer la vente (carte payée)":M==="cb"&&SUMUP_URL&&T?"Envoyer "+eur(T)+" au terminal":T?"Encaisser "+eur(T):"Encaisser";
- if(typeof apMaj==="function")apMaj()}
-document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||busy)return;
- if(fige()&&(b.dataset.add||b.dataset.e||b.dataset.k||b.dataset.m||b.id==="ejuste"||b.id==="eclr")){$("bm").textContent="La carte est déjà débitée de "+eur(CARTE.c)+" : enregistrez la vente avant de modifier le ticket.";return}
- if(b.dataset.add){Q[b.dataset.add]=Math.min(99,(Q[b.dataset.add]||0)+1);$("bm").textContent="";b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");upd()}
- else if(b.dataset.e){E[b.dataset.e]=Math.min(999,(E[b.dataset.e]||0)+1);$("bm").textContent="";upd()}
- else if(b.id==="ejuste"){E={};let c=total();DEN.forEach(v=>{const n=Math.floor(c/v);if(n){E[v]=n;c-=n*v}});upd()}
- else if(b.id==="eclr"){E={};upd()}
- else if(b.dataset.k){const[k,v]=b.dataset.k.split("|"),s=k.slice(1),o=k[0]==="q"?Q:E;o[s]=Math.max(0,Math.min(k[0]==="q"?99:999,(o[s]||0)+ +v));$("bm").textContent="";upd()}
- else if(b.dataset.m){M=b.dataset.m;$("bm").textContent="";upd()}});
-const propre=v=>v.trim().replace(/\s+/g," ").replace(/’/g,"'");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const jourDe=t=>new Date(t).toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});
+const auj=()=>jourDe(Date.now());
+const heure=t=>new Date(t).toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"});
+const propre=v=>String(v||"").trim().replace(/\s+/g," ").replace(/’/g,"'");
 const nomOK=v=>/^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]*$/.test(v);
-function err(){const a=propre($("pre").value),n=propre($("nom").value);
- if(!$("code").value.trim()){codeOuvre();return "Saisissez le code caisse."}
- if(!nomOK(a)||!nomOK(n))return "Acheteur : indiquez le prénom et le nom (lettres uniquement).";
- if($("mel").value.trim()&&!/^[^\s@;,]+@[^\s@;,]+\.[^\s@;,]+$/.test($("mel").value.trim()))return "Acheteur : adresse e-mail invalide.";
- if(!total())return "Ajoutez au moins un achat.";
- if(!M)return "Choisissez le moyen de paiement.";
- if(M==="especes"&&remis()<total())return "Le montant remis ("+eur(remis())+") est inférieur au total ("+eur(total())+").";return ""}
-function fin(t,h){$("dgt").textContent=t;$("dgb").innerHTML=h;if(!$("dg").open)$("dg").showModal()}
-function raz(){Q={};E={};M="";["pre","nom","mel","nt"].forEach(i=>$(i).value="");$("ntd").open=false;$("bm").textContent="";upd()}
-$("rz").onclick=()=>{if(busy)return;
- if(CARTE){if(confirm("Attention : la carte a déjà été débitée de "+eur(CARTE.c)+" sur le terminal"+(CARTE.code?" (transaction "+CARTE.code+")":"")+", et la vente n’est pas enregistrée.\n\nEffacer quand même ? Il faudra prévenir le comité.")){carteSet(null);raz()}return}
- if(confirm("Effacer la saisie en cours ?"))raz()};
-$("dgx").onclick=()=>{$("dg").close();raz();window.scrollTo(0,0);$("cat").scrollTop=0};
-$("dg").addEventListener("cancel",e=>e.preventDefault());
-$("bn").onclick=()=>{const m=t=>$("bm").textContent=t,e=err();if(e)return m(e);m("");
- if(!API_URL)return m("Le flux de la caisse n’est pas encore branché (voir API_URL dans la page).");
- try{sessionStorage.setItem("caisse-code",$("code").value.trim())}catch(_){}
- if(CARTE&&(M!=="cb"||CARTE.c!==total()))return m("Une carte a déjà été débitée de "+eur(CARTE.c)+(CARTE.code?" (transaction "+CARTE.code+")":"")+" : le ticket doit faire exactement ce montant, en paiement « Carte ».");
- if(M==="cb"&&SUMUP_URL&&!CARTE)return carte();
- enregistrer()};
-/* envoi de la vente au flux « Caisse centrale » (mail de confirmation) */
-async function enregistrer(){const m=t=>$("bm").textContent=t,code=$("code").value.trim();
- const tx=CARTE?["Payé par carte sur le terminal SumUp",CARTE.code?"transaction "+CARTE.code:"",CARTE.carte?"carte se terminant par "+CARTE.carte:""].filter(Boolean).join(", ")+".":"";
- const nt=$("nt").value.trim(),note=tx?(nt?nt+"\n"+tx:tx):nt;
- const body={code,prenom:propre($("pre").value),nom:propre($("nom").value),mail:$("mel").value.trim(),note,paiement:M,
-  lignes:PR.filter(p=>Q[p.id+":"+p.j]).map(p=>({id:p.id,jour:p.j,qte:Q[p.id+":"+p.j]})),
-  especes:M==="especes"?Object.entries(E).filter(x=>x[1]).map(([v,n])=>({v:+v,qte:n})):[]};
- const deja=CARTE?" La carte est déjà débitée : touchez « Enregistrer la vente » pour réessayer, sans repasser la carte.":"";
- busy=true;$("bn").disabled=true;$("bn").textContent="Envoi en cours…";
- try{const r=await poste(API_URL,body);
-  let d={};try{d=await r.json()}catch(_){}
-  if(r.status===403)m("Code caisse incorrect."+deja);
-  else if(r.status===400)m("Achat refusé par le flux : vérifiez les quantités, l’e-mail et les espèces."+deja);
-  else if(r.status===502)m("Le mail n’a pas pu partir, l’achat n’est pas enregistré dans la boîte. "+(CARTE?deja.trim()+" Si ça ne passe toujours pas, notez la vente sur papier avec le n° de transaction "+(CARTE.code||"")+" et prévenez le comité.":"Notez-le sur papier et prévenez le comité."));
-  else if(!r.ok||!d.envoye)m("Réponse inattendue. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja);
-  else{const ct=CARTE;vadd(d.ref,body,ct);carteSet(null);fin("Achat enregistré",`<p><span class="ref">${esc(d.ref||"")}</span></p>${ct?`<p class="carte-ok">✔ Carte débitée sur le terminal${ct.code?` · transaction ${esc(ct.code)}`:""}${ct.carte?` · •••• ${esc(ct.carte)}`:""}</p>`:""}${ct&&ct.code&&body.mail?`<p id="rcu">⏳ Envoi du reçu de carte bancaire à <b>${esc(body.mail)}</b>…</p>`:""}<p>${body.mail?`Confirmation envoyée à <b>${esc(body.mail)}</b>, avec copie à la boîte du Téléthon.`:"Pas d’e-mail pour l’acheteur : le mail est parti uniquement dans la boîte du Téléthon."}</p><p>${esc(ML[M])} · <b>${eur(total())}</b>${M==="especes"?` · remis ${eur(remis())}, à rendre <b>${eur(remis()-total())}</b>`:""}</p>${M==="especes"&&remis()>total()?`<div class="rb">${puces(vget()[0].g)}</div>`:""}`);if(ct&&ct.code&&body.mail)recuCB(ct,body.mail,d.ref)}}
- catch(_){m("Pas de réponse du serveur. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja)}
- busy=false;$("bn").disabled=false;upd()}
-
-/* ---- Terminal de paiement SumUp Solo (via le flux « Terminal SumUp ») ----
-   1. payer : le montant part sur le terminal ; 2. suivre : la page demande le résultat toutes les 2,5 s ;
-   3. carte acceptée : la vente part au flux de la caisse avec le n° de transaction dans la note.
-   La vente n’est jamais considérée comme payée sans la réponse « acceptée » de SumUp. */
-const tpPoste=(o,ms)=>poste(SUMUP_URL,{code:$("code").value.trim(),...o},ms||25000).then(async r=>{let d={};try{d=await r.json()}catch(_){}return{s:r.status,d}});
+const mailOK=v=>/^[^\s@;,]+@[^\s@;,]+\.[^\s@;,]+$/.test(v);
+const lget=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}};
+const lset=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(_){}};
 const dodo=ms=>new Promise(r=>setTimeout(r,ms));
-let TP=null;
-/* reçu de carte bancaire SumUp envoyé par mail à l’acheteur (copie cachée à la boîte du Téléthon) */
-async function recuCB(ct,mail,ref){const z=t=>{const e=$("rcu");if(e)e.innerHTML=t};
- try{const r=await tpPoste({action:"recu",tx:ct.code,mail,ref:ref||ct.ref},100000);
-  z(r.d&&r.d.ok?`✔ Reçu de carte bancaire envoyé à <b>${esc(mail)}</b>.`:`⚠️ Le reçu de carte bancaire n’a pas pu être envoyé. Le paiement et la vente sont bien enregistrés ; le client peut demander son reçu au comité (transaction ${esc(ct.code)}).`)}
- catch(_){z(`⚠️ Pas de réponse pour l’envoi du reçu de carte bancaire. Le paiement et la vente sont bien enregistrés (transaction ${esc(ct.code)}).`)}}
-function tpVue(cls,txt,det,bt){const s=$("tps");s.className="tps"+(cls?" "+cls:"");s.innerHTML=(cls==="att"?`<span class="sp" aria-hidden="true"></span>`:"")+esc(txt);
- $("tpdt").textContent=det||"";bt=bt||{};$("tpx").hidden=!bt.x;$("tpf").hidden=!bt.f;$("tpr").hidden=!bt.r;$("tpman").hidden=!bt.man;$("tpx").disabled=false}
-async function carte(){const T=total();
- busy=true;$("bn").disabled=true;$("bn").textContent="Paiement sur le terminal…";
- const ref="TL"+new Date().toLocaleString("sv-SE",{timeZone:"Europe/Paris"}).replace(/\D/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6);
- TP={ref,c:T,stop:false,annule:false};const me=TP;
- $("tpm").textContent=eur(T);if(!$("tp").open)$("tp").showModal();
- tpVue("att","Envoi du montant au terminal…","",{});
- let r;try{r=await tpPoste({action:"payer",montant:T,ref})}catch(_){return tpFin("ko","Pas de réponse du flux du terminal.","Vérifiez la connexion internet, puis relancez. Rien n’a été débité.",true)}
- if(r.s===403)return tpFin("ko","Code caisse incorrect.","",false);
- if(!r.d.ok){const h=r.d.http,det=r.d.detail&&(r.d.detail.detail||r.d.detail.title||(r.d.detail.errors&&JSON.stringify(r.d.detail.errors)))||"";
-  return tpFin("ko",h===422||h===400?"Le terminal n’a pas pris le paiement.":"SumUp a refusé la demande"+(h?" ("+h+")":"")+".",
-   (h===422||h===400?"Le terminal est peut-être éteint, hors réseau ou déjà occupé par un autre paiement (attendre une minute). ":"")+"Rien n’a été débité."+(det?" Détail : "+det:""),true)}
- me.ctid=r.d.ctid||"";me.chk=r.d.checkout||"";
- tpVue("att","Présentez la carte sur le terminal","Le client paie sur le terminal SumUp. Cette fenêtre se met à jour toute seule.",{x:true});
- const t0=Date.now();let rat=0,ok=null;
- while(!me.stop){await dodo(2500);if(me.stop)return;
-  let s;try{s=await tpPoste({action:"suivre",checkout:me.chk,ctid:me.ctid});rat=0}catch(_){if(++rat===3)$("tpdt").textContent="Connexion instable, on réessaie… Ne repassez pas la carte.";continue}
-  if(s.s===403)return tpFin("ko","Code caisse incorrect.","",false);
-  const d=s.d||{},ck=(d.checkout||"").toLowerCase(),tr=(d.transaction||"").toUpperCase();
-  if(ck==="successful"||tr==="SUCCESSFUL"){
-   if(!d.code&&!ok){ok=Date.now();continue} /* on attend le n° de transaction quelques secondes */
-   if(!d.code&&Date.now()-ok<8000)continue;
-   if(d.montant!=null&&Math.round(d.montant*100)!==me.c){carteSet({c:me.c,code:d.code||"",carte:d.carte||"",ref:me.ref});return tpFin("ko","Montant débité différent du ticket !","Le terminal a débité "+eur(Math.round(d.montant*100))+" au lieu de "+eur(me.c)+". Prévenez le comité avant d’aller plus loin.",false)}
-   carteSet({c:me.c,code:d.code||"",carte:d.carte||"",ref:me.ref});
-   tpVue("ok","✔ Paiement accepté"+(d.carte?" · •••• "+d.carte:""),"Enregistrement de la vente…",{});
-   await dodo(900);if($("tp").open)$("tp").close();TP=null;return enregistrer()}
-  if(["failed","cancelled"].includes(ck)||["FAILED","CANCELLED"].includes(tr))
-   return tpFin("ko",me.annule?"Paiement annulé.":"Paiement refusé ou abandonné.","Rien n’a été débité. Vous pouvez relancer sur le terminal ou choisir un autre moyen de paiement.",true);
-  const min=(Date.now()-t0)/60000;
-  if(min>3&&!me.lent){me.lent=1;tpVue("att","Toujours en attente du terminal…","Regardez l’écran du terminal. Si le paiement y est accepté, cette fenêtre le verra. Ne repassez pas la carte.",{x:true})}}}
-function tpFin(cls,txt,det,relance){busy=false;$("bn").disabled=false;upd();if(TP)TP.stop=true;
- tpVue(cls,txt,det,{f:true,r:relance,man:relance});return false}
-$("tp").addEventListener("cancel",e=>e.preventDefault());
-$("tpf").onclick=()=>{$("tp").close();TP=null};
-$("tpr").onclick=()=>{$("tp").close();TP=null;carte()};
-$("tpman").onclick=()=>{if(!confirm("Le client a vraiment payé "+eur(total())+" par carte autrement (sans ce terminal) ?\n\nLa vente sera enregistrée en « Carte bancaire » sans n° de transaction."))return;$("tp").close();TP=null;enregistrer()};
-$("tpx").onclick=async()=>{const me=TP;if(!me)return;if(!confirm("Annuler le paiement en cours sur le terminal ?"))return;
- me.annule=true;$("tpx").disabled=true;tpVue("att","Annulation en cours…","L’annulation n’est possible que tant que le client n’a pas validé sa carte. Si le terminal accepte quand même le paiement, la vente sera enregistrée.",{});
- try{await tpPoste({action:"annuler"})}catch(_){}
- setTimeout(()=>{if(TP===me&&!me.stop){me.annule=true;tpVue("att","Annulation demandée…","Le terminal n’a pas encore confirmé. Regardez son écran ; si le client a déjà payé, la vente sera enregistrée.",{})}},20000)};
-/* pastille « Terminal » dans l’en-tête : prêt, occupé, hors ligne, batterie */
-async function tpEtat(){if(!SUMUP_URL||!$("code").value.trim()||document.visibilityState!=="visible")return;const b=$("tp0"),t=$("tp0t");
- try{const r=await tpPoste({action:"etat"}),d=(r.d&&r.d.data)||{},on=d.status==="ONLINE",bat=d.battery_level!=null?Math.round(d.battery_level):null;
-  if(r.s===403){t.textContent="Terminal : code ?";b.className="hb tpko";return}
-  const occ=on&&d.state&&d.state!=="IDLE";
-  t.textContent=!r.d.ok?"Terminal ?":!on?"Terminal hors ligne":occ?"Terminal occupé":"Terminal prêt"+(bat!=null&&bat<25?" · "+bat+" %":"");
-  b.className="hb "+(!r.d.ok||!on?"tpko":bat!=null&&bat<25?"warn":"tpok");
-  b.title=[d.connection_type?"Réseau : "+d.connection_type:"",bat!=null?"Batterie : "+bat+" %":"",d.last_activity?"Dernière activité : "+new Date(d.last_activity).toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris"}):""].filter(Boolean).join(" · ")}
- catch(_){t.textContent="Terminal ?";b.className="hb tpko"}}
-if(SUMUP_URL){$("tp0").hidden=false;$("tp0").onclick=tpEtat;setInterval(tpEtat,120000);document.addEventListener("visibilitychange",tpEtat);setTimeout(tpEtat,500);
- $("seg").addEventListener("click",e=>{if(e.target.closest("[data-m='cb']"))tpEtat()});$("cdf").addEventListener("submit",()=>setTimeout(tpEtat,50))}
-try{$("code").value=sessionStorage.getItem("caisse-code")||""}catch(_){}
-/* ---- Ordinateur : application en 4 étapes (Articles › Acheteur › Paiement › Encaisser) ----
-   Mêmes éléments et même logique que la caisse tablette, réorganisés : une seule question à l’écran à la fois. */
-const ORDI=matchMedia("(min-width:1180px) and (hover:hover) and (pointer:fine)");
-let S=1;const MAC=/Mac/.test(navigator.platform);
-function appInit(){if(!ORDI.matches)return;document.body.classList.add("app");
- const el=(t,a,h)=>{const e=document.createElement(t);Object.assign(e,a||{});if(h!=null)e.innerHTML=h;return e};
- const steps=el("nav",{className:"ap-steps apx",ariaLabel:"Étapes de la vente"},[["Articles","Que prend le client ?"],["Acheteur","Qui paie ?"],["Paiement","Comment ?"],["Encaisser","Dernière étape"]].map((x,i)=>`<button type="button" data-go="${i+1}"><span class="n">${i+1}</span><span style="min-width:0"><b>${x[0]}</b><small id="aps${i+1}">${x[1]}</small></span></button>`).join(""));
- steps.dataset.clarityMask="True";document.querySelector("header").after(steps);
- const pos=document.querySelector(".pos"),main=el("section",{className:"ap-main apx"}),side=el("aside",{className:"ap-side apx",ariaLabel:"Ticket en cours"});
- const p1=el("div",{className:"ap-p",id:"ap1"},`<h1>Que prend le client ?</h1><p class="sub">Cliquez sur un article pour l’ajouter. Ajustez les quantités dans le ticket, à droite.</p>`);p1.append($("cat"));
- const p2=el("div",{className:"ap-p",id:"ap2"},`<h1>Qui paie ?</h1><p class="sub">Prénom et nom pour le reçu. L’e-mail est facultatif : sans adresse, seule la boîte du Téléthon reçoit le mail.</p>`);
- const card=el("div",{className:"ap-card"});card.append(document.querySelector(".dbl"),$("mel").closest("label"),$("ntd"));p2.append(card);
- const p3=el("div",{className:"ap-p",id:"ap3"},`<h1>Comment paie-t-il ?</h1><p class="sub">Un clic suffit (ou les touches 1, 2, 3).</p>`);p3.append($("seg"));
- const p4=el("div",{className:"ap-p",id:"ap4"},`<h1 id="ap4t">Encaisser</h1><div class="ap-due"><span>À encaisser</span><b id="apdue"></b><em id="apm"></em></div><p class="ap-msg" id="ap4m"></p>`);p4.append($("esp"));
- main.append(p1,p2,p3,p4);
- side.append(document.querySelector(".tkh"),$("lines"),el("div",{className:"ap-who",id:"apwho"}));
- pos.prepend(main);pos.insertBefore(side,document.querySelector(".tk"));
- const bar=el("footer",{className:"ap-bar apx"});bar.dataset.clarityMask="True";
- const prev=el("button",{type:"button",className:"btn btn-s",id:"apprev"},"← Retour");
- const next=el("button",{type:"button",className:"btn btn-p",id:"apnext"},"Continuer →");
- bar.append(prev,$("bm"),document.querySelector(".tot"),next,$("bn"),$("kb"));pos.after(bar);
- prev.onclick=()=>go(S-1);next.onclick=()=>go(S+1);
- steps.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled)go(+b.dataset.go)});
- $("seg").addEventListener("click",e=>{if(e.target.closest("[data-m]"))setTimeout(()=>{if(M)go(4)},0)});
- const vieuxRaz=raz;raz=function(){vieuxRaz();go(1,true)};
- addEventListener("keydown",clavier);go(1,true)}
-/* conditions pour passer à l’étape n ; renvoie un message si ce n’est pas possible */
-function bloque(n){if(n>1&&!total())return "Ajoutez au moins un article.";
- if(n>2){const a=propre($("pre").value),b=propre($("nom").value);if(!nomOK(a)||!nomOK(b))return "Indiquez le prénom et le nom de l’acheteur (lettres uniquement).";
-  if($("mel").value.trim()&&!/^[^\s@;,]+@[^\s@;,]+\.[^\s@;,]+$/.test($("mel").value.trim()))return "L’adresse e-mail n’est pas valide."}
- if(n>3&&!M)return "Choisissez le moyen de paiement.";return ""}
-function go(n,force){if(busy)return;n=Math.max(1,Math.min(4,n));
- if(!force&&n>S){for(let k=S+1;k<=n;k++){const m=bloque(k);if(m){$("bm").textContent=m;if(k-1!==S){S=k-1;apMaj()}return}}}
- S=n;$("bm").textContent="";apMaj();
- if(S===2)$(["pre","nom","mel"].find(i=>!$(i).value.trim())||"pre").focus();
- else if(S===4&&M!=="especes")$("bn").focus();else if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
- document.querySelector(".ap-main").scrollTop=0}
-function apMaj(){if(!document.body.classList.contains("app"))return;document.body.dataset.step=S;document.body.dataset.m=M;
- const T=total(),nb=sum(Object.values(Q)),nm=(propre($("pre").value)+" "+propre($("nom").value)).trim();
- document.querySelectorAll(".ap-steps [data-go]").forEach(b=>{const k=+b.dataset.go;b.classList.toggle("cur",k===S);b.classList.toggle("ok",k<S&&!bloque(k+1));b.disabled=k>S&&!!bloque(k)});
- $("aps1").textContent=nb?nb+" article"+(nb>1?"s":"")+" · "+eur(T):"Que prend le client ?";
- $("aps2").textContent=nm||"Qui paie ?";$("aps3").textContent=M?ML[M]:"Comment ?";
- $("aps4").textContent=CARTE?"Carte déjà débitée":"Dernière étape";
- $("apwho").innerHTML=S>1&&(nm||M)?`${nm?`<b>${esc(nm)}</b>`:""}${$("mel").value.trim()?`<br><small>${esc($("mel").value.trim())}</small>`:""}${M?`<br>${esc(ML[M])}`:""}`:"";
- $("apprev").hidden=S===1;$("apnext").hidden=S>=3;$("bn").hidden=S!==4;$("kb").hidden=S!==4;$("kb").textContent=MAC?"⌘ ↩":"Ctrl ↩";
- $("apdue").textContent=eur(T);$("apm").textContent=M?ML[M]:"";
- $("ap4t").textContent=M==="especes"?"Encaisser les espèces":M==="cb"?"Paiement par carte":M==="cheque"?"Paiement par chèque":"Encaisser";
- $("ap4m").innerHTML=CARTE&&fige()?`La carte a déjà été débitée${CARTE.code?` (transaction <b>${esc(CARTE.code)}</b>)`:""}. Cliquez sur <b>Enregistrer la vente</b> : elle ne sera pas redébitée.`
-  :M==="cb"?(SUMUP_URL?"Cliquez sur le bouton en bas : le montant part sur le terminal SumUp, le client présente sa carte. Vous suivez le paiement ici.":"Faites payer le client sur le terminal, puis cliquez sur le bouton en bas pour enregistrer la vente.")
-  :M==="cheque"?"Vérifiez le montant, la date et la signature du chèque, puis enregistrez la vente."
-  :M==="especes"?"Cliquez sur les billets et les pièces que le client vous donne. La monnaie à rendre s’affiche.":""}
-function clavier(e){if(!document.body.classList.contains("app")||document.querySelector("dialog[open]")||busy)return;const t=e.target,tag=t.tagName;
- if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();if(S===4)$("bn").click();else go(S+1);return}
- if(e.key==="Escape"&&S>1){e.preventDefault();go(S-1);return}
- /* Entrée sur une tuile, un billet ou un mode de paiement déjà cliqué ne doit pas l’ajouter une seconde fois */
- if(e.key==="Enter"&&tag==="BUTTON"&&t.closest("#cat,#seg,#esp,#lines")){e.preventDefault();t.blur();if(S<3)go(S+1);return}
- if(e.key==="Enter"&&!e.shiftKey&&tag!=="TEXTAREA"&&tag!=="BUTTON"&&tag!=="SUMMARY"){
-  if(S===2&&tag==="INPUT"){e.preventDefault();const o=["pre","nom","mel"],i=o.indexOf(t.id);if(i>-1&&i<2&&!$(o[i+1]).value.trim()){$(o[i+1]).focus();return}go(3);return}
-  if(S===1||S===2){e.preventDefault();go(S+1)}return}
- if(S===3&&!e.metaKey&&!e.ctrlKey&&["1","2","3"].includes(e.key)){const b=$("seg").querySelectorAll("button")[+e.key-1];if(b){e.preventDefault();b.click()}}}
-appInit();
-/* passage tablette ↔ ordinateur (fenêtre redimensionnée) : on recharge si aucune vente n’est en cours */
-ORDI.addEventListener?.("change",()=>{if(!busy&&!total()&&!CARTE)location.reload()});
-/* code caisse : demandé à l’ouverture, modifiable depuis l’en-tête (pastille 🔒) */
-const codeEtat=()=>{const ok=!!$("code").value.trim();$("cdpt").textContent=ok?"Code saisi":"Code caisse";$("cdp").classList.toggle("warn",!ok)};
-function codeOuvre(){if(!$("cdlg").open)$("cdlg").showModal();setTimeout(()=>$("code").focus(),50)}
-$("cdp").onclick=codeOuvre;
-$("cdf").onsubmit=e=>{e.preventDefault();const v=$("code").value.trim();if(!v)return;try{sessionStorage.setItem("caisse-code",v)}catch(_){}codeEtat();$("cdlg").close()};
-$("code").addEventListener("input",codeEtat);codeEtat();setTimeout(()=>{if(!$("code").value.trim())codeOuvre()},0);
-["pre","nom"].forEach(i=>$(i).addEventListener("input",()=>{$("rz").hidden=false}));
-const lock=()=>document.documentElement.classList.toggle("lk",!!document.querySelector("dialog[open]"));
-document.querySelectorAll("dialog").forEach(d=>new MutationObserver(lock).observe(d,{attributes:true,attributeFilter:["open"]}));
-/* vente en cours de saisie : le navigateur demande confirmation avant de quitter ou recharger la page */
-addEventListener("beforeunload",e=>{if(!$("dg").open&&(busy||total()||$("pre").value.trim()||$("nom").value.trim())){e.preventDefault();e.returnValue=""}});
-/* écran maintenu allumé tant que la page caisse est affichée (si le navigateur le permet) */
-let wl=null;const eveil=async()=>{try{if("wakeLock" in navigator&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}catch(_){}};
-document.addEventListener("visibilitychange",eveil);addEventListener("pointerdown",eveil,{once:true});eveil();reseau();
-upd();
-if(CARTE)$("bm").textContent="Une carte a été débitée de "+eur(CARTE.c)+(CARTE.code?" (transaction "+CARTE.code+")":"")+" sans que la vente soit enregistrée : ressaisissez le même ticket en « Carte », puis touchez « Enregistrer la vente ». La carte ne sera pas redébitée.";
-/* horloge de la caisse (heure de Paris), mise à jour chaque seconde */
-(()=>{const c=$("clk"),f=()=>{const d=new Date();c.textContent=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Paris"});c.dateTime=d.toISOString()};f();setInterval(f,1000);document.addEventListener("visibilitychange",f)})();
+const post=(url,obj,ms=25000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);
+ return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj),signal:c.signal})
+  .then(async r=>{let d={};try{d=await r.json()}catch(_){}return{s:r.status,ok:r.ok,d}}).finally(()=>clearTimeout(t))};
+function toast(m,k){const e=document.createElement("div");e.className="toast"+(k?" "+k:"");e.textContent=m;$("toasts").append(e);setTimeout(()=>e.remove(),4200)}
+function confirmer(titre,texte,oui,danger){return new Promise(res=>{const d=$("dCf");$("cfT").textContent=titre;$("cfP").textContent=texte||"";$("cfY").textContent=oui||"Confirmer";$("cfY").className="b "+(danger?"b-ko":"b-p");
+ const fin=v=>{d.close();res(v)};$("cfY").onclick=()=>fin(true);$("cfN").onclick=()=>fin(false);d.oncancel=e=>{e.preventDefault();fin(false)};d.showModal();$("cfY").focus()})}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-close]");if(c)c.closest("dialog").close()});
 
-/* ---- Historique des ventes en caisse (navigateur) ---- */
-const VK="caisse-ventes";
-const vget=()=>{try{const v=JSON.parse(localStorage.getItem(VK)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}};
-const vset=v=>{try{localStorage.setItem(VK,JSON.stringify(v))}catch(_){}};
-function vadd(ref,b,ct){const lab=l=>{const p=PR.find(x=>x.id===l.id&&x.j===l.jour);return l.qte+" × "+(p?nomLong(p):l.id)};
- const v=vget();v.unshift({ref:ref||"",t:Date.now(),n:b.prenom+" "+b.nom,mail:b.mail,m:b.paiement,c:total(),r:b.paiement==="especes"?remis():0,e:b.paiement==="especes"?{...E}:undefined,g:b.paiement==="especes"&&remis()>total()?(rendreMap(remis()-total())||undefined):undefined,l:b.lignes.map(lab),tx:ct?(ct.code||"carte acceptée"):undefined});vset(v)}
-/* période affichée : la journée en cours (heure de Paris) ou tout l’historique de l’appareil */
-let VPER="jour";const jourDe=t=>new Date(t).toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});
-/* ---- Monnaie à rendre : quoi donner, en tenant compte de ce qui reste dans le tiroir ----
-   Tiroir estimé = fond compté à l’ouverture (Clôture › Fond du matin) + espèces reçues − monnaie rendue (ventes du jour sur cet iPad). */
-function tiroir(){try{const j=jourDe(Date.now()),o=(JSON.parse(localStorage.getItem("caisse-cloture")||"{}")||{})[j];
- if(!o||!o.fq||!Object.values(o.fq).some(n=>n>0))return null;const t={};DEN.forEach(v=>t[v]=o.fq[v]||0);
- vget().filter(x=>jourDe(x.t)===j&&x.m==="especes").forEach(x=>{Object.entries(x.e||{}).forEach(([v,n])=>t[v]=(t[v]||0)+n);Object.entries(x.g||{}).forEach(([v,n])=>t[v]=(t[v]||0)-n)});
- DEN.forEach(v=>t[v]=Math.max(0,t[v]||0));return t}catch(_){return null}}
-/* le moins de billets et pièces possible, sans dépasser ce qui est disponible */
+/* ==========================================================================
+   Données (gardées sur cet appareil)
+   caisse-session  : {jour, code, qui, t}
+   caisse-ventes   : [{ref,t,n,mail,m,c,r,e,g,l,tx,qui}]
+   caisse-cloture  : {jour:{fq,q,f,l,p1,p2,ferme}}
+   caisse-retraits : [{c,ref,n,t,d,r,rd,par}]
+   caisse-carte    : paiement carte accepté, vente pas encore enregistrée
+   ========================================================================== */
+let SES=lget("caisse-session",null);
+const code=()=>SES&&SES.code||"";
+const ventes=()=>{const v=lget("caisse-ventes",[]);return Array.isArray(v)?v:[]};
+const ventesJour=j=>ventes().filter(x=>jourDe(x.t)===(j||auj()));
+const clo=()=>lget("caisse-cloture",{})||{};
+const cloJ=j=>{const a=clo();return a[j||auj()]||{q:{},fq:{},f:0,l:0,p1:"",p2:""}};
+const cloSet=(o,j)=>{const a=clo();a[j||auj()]=o;lset("caisse-cloture",a)};
+const totQ=q=>sum(DEN.map(v=>v*((q||{})[v]||0)));
+
+/* ==========================================================================
+   Navigation entre les écrans
+   ========================================================================== */
+let ECRAN="";
+function ecran(n){ECRAN=n;document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("on",s.id==="s-"+n));
+ $("cWho").hidden=!SES||n==="ouv";$("cWhoT").textContent=SES?SES.qui:"";
+ if(n==="acc")accueil();window.scrollTo(0,0)}
+function aller(n){if(n==="vente")venteNouvelle();else if(n==="commande")commande();else if(n==="cloture")cloture();else ecran("acc")}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)aller(g.dataset.go);if(e.target.closest("[data-home]"))ecran("acc")});
+$("toHome").onclick=async()=>{if(ECRAN==="ouv")return;if(ECRAN==="ven"&&V.etape!=="fin"&&!(await quitterVente()))return;ecran("acc")};
+
+/* horloge, réseau */
+(()=>{const f=()=>{$("clock").textContent=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Paris"})};f();setInterval(f,1000)})();
+const reseau=()=>{const on=navigator.onLine!==false;$("cNet").className="chip "+(on?"ok":"ko");$("cNet").querySelector("span").textContent=on?"En ligne":"Hors ligne";$("offline").hidden=on};
+addEventListener("online",reseau);addEventListener("offline",reseau);reseau();
+/* écran maintenu allumé */
+let wl=null;const eveil=async()=>{try{if("wakeLock" in navigator&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}catch(_){}};
+document.addEventListener("visibilitychange",eveil);addEventListener("pointerdown",eveil,{once:true});
+
+/* ==========================================================================
+   Compteur de billets et pièces (fond de caisse, clôture)
+   ========================================================================== */
+function compteur(el,q,change){
+ const ligne=v=>`<div class="cr" data-v="${v}"><b>${DL(v)}</b><button type="button" data-m="${v}" aria-label="Retirer">−</button><input type="text" inputmode="numeric" data-i="${v}" value="${q[v]||""}" placeholder="0" aria-label="Nombre de ${DL(v)}"><button type="button" data-p="${v}" aria-label="Ajouter">+</button><output class="num"></output></div>`;
+ el.innerHTML=`<div class="cpt"><div><h4>Billets</h4>${BIL.map(ligne).join("")}</div><div><h4>Pièces</h4>${PIE.map(ligne).join("")}</div></div><div class="cpt-t"><span>Total compté</span><b class="num" data-t></b></div>`;
+ const maj=()=>{el.querySelectorAll(".cr").forEach(r=>{const v=+r.dataset.v,n=q[v]||0;r.classList.toggle("on",!!n);r.querySelector("output").textContent=n?eur(n*v):""});el.querySelector("[data-t]").textContent=eur(totQ(q));change&&change(q)};
+ const set=(v,n)=>{n=Math.max(0,Math.min(9999,n|0));if(n)q[v]=n;else delete q[v]};
+ el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.p||b.dataset.m;if(!v)return;set(v,(q[v]||0)+(b.dataset.p?1:-1));el.querySelector(`[data-i="${v}"]`).value=q[v]||"";maj()};
+ el.oninput=e=>{const i=e.target.dataset.i;if(!i)return;e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);set(i,parseInt(e.target.value,10)||0);maj()};
+ el.onfocusin=e=>{if(e.target.dataset.i)e.target.select()};
+ el.onkeydown=e=>{const i=e.target.dataset.i;if(!i||e.metaKey||e.ctrlKey||(e.key!=="ArrowDown"&&e.key!=="ArrowUp"&&e.key!=="Enter"))return;e.preventDefault();e.stopPropagation();const a=[...el.querySelectorAll("[data-i]")],k=a.indexOf(e.target)+(e.key==="ArrowUp"?-1:1);if(a[k])a[k].focus();else e.target.blur()};
+ maj()}
+
+/* ==========================================================================
+   1. Ouverture : code, personne à la caisse, fond
+   ========================================================================== */
+let OUV={k:1,code:"",qui:"",fq:{}};
+function ouverture(){OUV={k:1,code:"",qui:"",fq:{...(cloJ().fq||{})}};
+ $("ouvDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Paris"});
+ $("oCode").value="";$("oCodeE").textContent="";ouvEtape(1);ecran("ouv")}
+function ouvEtape(k){OUV.k=k;["o1","o2","o3"].forEach((id,i)=>$(id).hidden=i+1!==k);
+ document.querySelectorAll("#ouvSteps li").forEach(li=>{const n=+li.dataset.k;li.className=n===k?"cur":n<k?"done":""});
+ if(k===1)setTimeout(()=>$("oCode").focus(),30);
+ if(k===2){const prev=lget("caisse-caissiers",[]);$("oNames").innerHTML=prev.map(n=>`<button type="button" data-n="${esc(n)}">${esc(n)}</button>`).join("");$("oWho").value=OUV.qui;$("oWhoE").textContent="";setTimeout(()=>$("oWho").focus(),30)}
+ if(k===3){compteur($("oFond"),OUV.fq);setTimeout(()=>{const i=$("oFond").querySelector("[data-i]");i&&i.focus()},30)}}
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>ouvEtape(+b.dataset.back));
+$("o1").onsubmit=async e=>{e.preventDefault();const c=$("oCode").value.trim();if(!c)return $("oCodeE").textContent="Saisissez le code.";
+ $("oCodeB").disabled=true;$("oCodeB").innerHTML='<span class="spin"></span> Vérification…';$("oCodeE").textContent="";
+ let ok=null;try{const r=await post(API_URL,{code:c},20000);ok=r.s===403?false:true}catch(_){ok=null}
+ $("oCodeB").disabled=false;$("oCodeB").innerHTML="Continuer <kbd>↩</kbd>";
+ if(ok===false){$("oCode").classList.add("bad");$("oCodeE").textContent="Code incorrect.";$("oCode").select();return}
+ $("oCode").classList.remove("bad");if(ok===null)toast("Code non vérifié (pas de réponse du serveur)","ko");
+ OUV.code=c;ouvEtape(2)};
+$("oNames").onclick=e=>{const b=e.target.closest("[data-n]");if(b){$("oWho").value=b.dataset.n;$("o2").requestSubmit()}};
+$("o2").onsubmit=e=>{e.preventDefault();const q=propre($("oWho").value);if(q.length<2)return $("oWhoE").textContent="Indiquez votre nom.";OUV.qui=q;ouvEtape(3)};
+const ouvrir=async avec=>{const o=cloJ();o.fq=avec?{...OUV.fq}:{};delete o.ferme;cloSet(o);
+ const prev=lget("caisse-caissiers",[]).filter(n=>n!==OUV.qui);prev.unshift(OUV.qui);lset("caisse-caissiers",prev.slice(0,6));
+ SES={jour:auj(),code:OUV.code,qui:OUV.qui,t:Date.now()};lset("caisse-session",SES);
+ toast("Caisse ouverte"+(avec&&totQ(OUV.fq)?" · fond de "+eur(totQ(OUV.fq)):""),"ok");ecran("acc");termEtat()};
+$("o3").onsubmit=e=>{e.preventDefault();ouvrir(true)};
+$("oSans").onclick=()=>ouvrir(false);
+
+/* ==========================================================================
+   2. Accueil
+   ========================================================================== */
+function accueil(){const v=ventesJour(),T=sum(v.map(x=>x.c)),by=m=>v.filter(x=>x.m===m);
+ $("aDate").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"});
+ $("aHello").textContent=SES?`Caisse ouverte · ${SES.qui}`:"Caisse ouverte";
+ $("aTot").textContent=eur(T);$("aNb").textContent=v.length?`${v.length} vente${v.length>1?"s":""} sur place`:"Aucune vente pour l’instant";
+ $("aKpi").innerHTML=[["especes","Espèces"],["cb","Carte"],["cheque","Chèques"]].map(([k,n])=>`<div class="kpi"><small>${n} · ${by(k).length}</small><b class="num">${eur(sum(by(k).map(x=>x.c)))}</b></div>`).join("");
+ $("aLast").innerHTML=v.length?v.slice(0,6).map(x=>`<li><time class="num">${heure(x.t)}</time><span class="who">${esc(x.n)}<small>${esc((x.l||[]).join(", "))}</small></span><span class="amt num">${eur(x.c)}<small>${esc(ML[x.m]||"")}</small></span></li>`).join(""):`<li class="empty" style="display:block">Les ventes de la journée apparaîtront ici.</li>`}
+$("aJour").onclick=()=>journal();
+
+/* journal des ventes */
+function journal(){const v=ventes().map((x,i)=>({...x,i})).filter(x=>jourDe(x.t)===auj());
+ $("jEmpty").hidden=!!v.length;$("jCsv").disabled=!v.length;
+ $("jBody").innerHTML=v.map(x=>`<tr><td class="num">${heure(x.t)}</td><td><b>${esc(x.n)}</b><br><small>${esc(x.mail||"")}</small></td><td>${esc((x.l||[]).join(", "))}<br><small>${esc(x.ref)}${x.tx?" · carte "+esc(x.tx):""}</small></td><td><span class="tag ${x.m}">${esc(ML[x.m]||x.m)}</span>${x.m==="especes"&&x.r?`<br><small>reçu ${eur(x.r)} · rendu ${eur(x.r-x.c)}</small>`:""}</td><td class="r num">${eur(x.c)}</td><td><button type="button" data-del="${x.i}" title="Retirer du journal">×</button></td></tr>`).join("");
+ if(!$("dJour").open)$("dJour").showModal()}
+$("jBody").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;
+ if(!(await confirmer("Retirer cette vente du journal ?","Elle reste dans la boîte mail du Téléthon. Utile seulement pour une vente de test ou en double.","Retirer",true)))return;
+ const v=ventes();v.splice(+b.dataset.del,1);lset("caisse-ventes",v);journal();accueil()};
+$("jCsv").onclick=()=>{const q=x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"',ce=c=>(c/100).toFixed(2).replace(".",",");
+ const L=[["Référence","Date","Heure","Acheteur","E-mail","Paiement","Total (€)","Reçu (€)","Rendu (€)","Transaction SumUp","Caisse tenue par","Articles"].map(q).join(";")]
+  .concat(ventesJour().map(x=>[x.ref,new Date(x.t).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"}),heure(x.t),x.n,x.mail,ML[x.m]||x.m,ce(x.c),x.m==="especes"?ce(x.r):"",x.m==="especes"?ce(x.r-x.c):"",x.tx||"",x.qui||"",(x.l||[]).join(" ; ")].map(q).join(";")));
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="caisse-telethon-"+auj()+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+
+/* ==========================================================================
+   3. Vente sur place : Panier › Acheteur › Règlement › (Terminé)
+   ========================================================================== */
+const ETAPES=[["panier","Panier"],["client","Acheteur"],["reglement","Règlement"]];
+let V=null;
+let CARTE=lget("caisse-carte",null);  /* carte débitée, vente pas encore enregistrée */
+const carteSet=c=>{CARTE=c;lset("caisse-carte",c)};
+const vTot=()=>sum(PR.map(p=>p.p*100*(V.q[p.k]||0)));
+const vNb=()=>sum(Object.values(V.q));
+const vRemis=()=>sum(Object.entries(V.e).map(([v,n])=>v*n));
+function venteNouvelle(){V={etape:"panier",q:{},e:{},m:"",pre:"",nom:"",mail:"",note:"",chk:{},tp:null,busy:false};
+ $("vGrid").hidden=false;$("vFin").hidden=true;$("vSteps").hidden=false;$("vQuit").hidden=false;ecran("ven");vRendu();
+ if(CARTE)toast("Une carte de "+eur(CARTE.c)+" a été débitée sans que la vente soit enregistrée : refaites le même panier, réglez en carte, puis enregistrez.","ko")}
+const fige=()=>!!CARTE&&V.m==="cb"&&vTot()===CARTE.c;
+async function quitterVente(){if(!V||V.busy)return false;if(V.etape==="fin"||(!vNb()&&!V.pre&&!V.nom))return true;
+ return confirmer("Abandonner cette vente ?","Le panier et l’acheteur saisis seront effacés.","Abandonner",true)}
+$("vQuit").onclick=async()=>{if(await quitterVente())ecran("acc")};
+$("vClear").onclick=async()=>{if(V.busy||fige())return;if(vNb()&&!(await confirmer("Vider le panier ?","","Vider",true)))return;V.q={};V.e={};vRendu()};
+
+/* conditions pour atteindre une étape */
+function bloque(et){const i=ETAPES.findIndex(x=>x[0]===et);
+ if(i>=1&&!vTot())return["panier","Ajoutez au moins un article."];
+ if(i>=2){const a=propre(V.pre),b=propre(V.nom);if(!nomOK(a)||!nomOK(b))return["client","Indiquez le prénom et le nom de l’acheteur (lettres uniquement)."];if(V.mail.trim()&&!mailOK(V.mail.trim()))return["client","L’adresse e-mail n’est pas valide."]}
+ return null}
+function vAller(et){if(V.busy)return;const b=bloque(et);if(b){V.etape=b[0];vRendu();$("vMsg").textContent=b[1];return}V.etape=et;vRendu()}
+function vRendu(){const i=ETAPES.findIndex(x=>x[0]===V.etape);
+ $("vSteps").innerHTML=ETAPES.map(([k,n],j)=>`${j?'<span class="sep"></span>':""}<button type="button" class="st ${j===i?"cur":j<i?"done":""}" data-et="${k}" ${j>i&&bloque(k)?"disabled":""}><span class="n">${j<i?"✓":j+1}</span><span>${n}</span></button>`).join("");
+ $("vMsg").textContent="";$("vBack").hidden=i===0;
+ const nx=$("vNext");nx.className="b b-lg "+(V.etape==="reglement"?"b-a":"b-p");nx.disabled=false;
+ if(V.etape==="panier"){$("vBody").innerHTML=panierHTML();nx.innerHTML="Continuer <kbd>↩</kbd>"}
+ else if(V.etape==="client"){$("vBody").innerHTML=clientHTML();nx.innerHTML="Continuer <kbd>↩</kbd>";clientLier()}
+ else{$("vBody").innerHTML=reglementHTML();reglementLier()}
+ recap();bouton()}
+function recap(){const L=PR.filter(p=>V.q[p.k]);
+ $("vLines").innerHTML=L.length?L.map(p=>`<li><b>${V.q[p.k]} × ${esc(p.n)}</b><span class="p num">${eur(p.p*100*V.q[p.k])}</span><small>${esc(p.d)} · ${eur(p.p*100)}${p.u?" / "+p.u:""}</small></li>`).join(""):`<li class="empty" style="display:block;margin-top:6px">Panier vide</li>`;
+ const nm=(propre(V.pre)+" "+propre(V.nom)).trim();
+ $("vInfo").innerHTML=(nm?`<div><span>Acheteur</span><b>${esc(nm)}</b></div>`:"")+(V.mail.trim()?`<div><span>E-mail</span>${esc(V.mail.trim())}</div>`:"")+(V.m?`<div><span>Paiement</span><b>${esc(ML[V.m])}</b></div>`:"");
+ $("vInfo").hidden=!$("vInfo").innerHTML;$("vTot").textContent=eur(vTot());$("vClear").hidden=!vNb()}
+function bouton(){if(V.etape!=="reglement")return;const nx=$("vNext"),T=vTot();
+ nx.disabled=V.busy||!V.m||(V.m==="especes"&&vRemis()<T)||(V.m==="cheque"&&!(V.chk.a&&V.chk.b));
+ nx.innerHTML=fige()?"Enregistrer la vente <kbd>⌘↩</kbd>":!V.m?"Choisissez un moyen de paiement":V.m==="cb"&&SUMUP_URL?`Envoyer ${eur(T)} au terminal <kbd>⌘↩</kbd>`:`Encaisser ${eur(T)} <kbd>⌘↩</kbd>`;
+ if(V.busy)nx.innerHTML='<span class="spin"></span> En cours…'}
+$("vSteps").onclick=e=>{const b=e.target.closest("[data-et]");if(b&&!b.disabled&&!fige())vAller(b.dataset.et)};
+$("vBack").onclick=()=>{if(V.busy)return;const i=ETAPES.findIndex(x=>x[0]===V.etape);if(i>0)vAller(ETAPES[i-1][0])};
+$("vNext").onclick=()=>{if(V.etape==="panier")vAller("client");else if(V.etape==="client")vAller("reglement");else encaisser()};
+
+/* --- panier --- */
+function panierHTML(){return `<h2 class="h1">Que prend le client ?</h2><p class="lead">Cliquez sur une ligne ou tapez son numéro pour ajouter un article.</p><div style="height:22px"></div>`+
+ Object.keys(GRP).map(g=>`<section class="grp" style="--g:var(--g-${g})"><h3><i></i>${GRP[g][0]}<small>${GRP[g][1]}</small></h3><div class="rows">${PR.filter(p=>p.g===g).map(p=>{const n=V.q[p.k]||0;
+  return `<div class="row${n?" on":""}" data-add="${p.k}"><span class="k">${p.key}</span><span class="nm"><b>${esc(p.n)}</b><small>${esc(p.d)}</small></span><span class="pu num">${eur(p.p*100)}${p.u?`<small>/ ${p.u}</small>`:""}</span><span class="qty"><button type="button" data-q="${p.k}|-1" ${n?"":"disabled"} aria-label="Retirer : ${esc(p.n)}">−</button><output class="num">${n}</output><button type="button" data-q="${p.k}|1" ${n>=99?"disabled":""} aria-label="Ajouter : ${esc(p.n)}">+</button></span><span class="lt num">${n?eur(n*p.p*100):""}</span></div>`}).join("")}</div></section>`).join("")}
+function ajoute(k,d){if(fige()){$("vMsg").textContent="La carte est déjà débitée : enregistrez la vente avant de modifier le panier.";return}
+ V.q[k]=Math.max(0,Math.min(99,(V.q[k]||0)+d));if(!V.q[k])delete V.q[k];
+ if(V.etape==="panier"){const p=PR.find(x=>x.k===k),r=$("vBody").querySelector(`[data-add="${k}"]`),n=V.q[k]||0;
+  r.classList.toggle("on",!!n);r.querySelector("output").textContent=n;r.querySelector(".lt").textContent=n?eur(n*p.p*100):"";
+  r.querySelector(`[data-q="${k}|-1"]`).disabled=!n;r.querySelector(`[data-q="${k}|1"]`).disabled=n>=99}
+ $("vMsg").textContent="";recap()}
+$("vBody").addEventListener("click",e=>{if(V.busy)return;const q=e.target.closest("[data-q]");if(q){const[k,d]=q.dataset.q.split("|");ajoute(k,+d);return}
+ const r=e.target.closest("[data-add]");if(r)ajoute(r.dataset.add,1)});
+
+/* --- acheteur --- */
+function clientHTML(){return `<div class="frm"><h2 class="h1">Qui paie ?</h2><p class="lead">Le mail de confirmation est envoyé à l’acheteur s’il donne son adresse ; sinon, seule la boîte du Téléthon le reçoit.</p><div style="height:26px"></div>
+ <div class="two"><label class="f"><span>Prénom</span><input class="in" id="cPre" autocomplete="off" autocapitalize="words" value="${esc(V.pre)}"></label><label class="f"><span>Nom</span><input class="in" id="cNom" autocomplete="off" autocapitalize="words" value="${esc(V.nom)}"></label></div>
+ <label class="f"><span>E-mail <small>· facultatif</small></span><input class="in" id="cMail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(V.mail)}"></label>
+ <details ${V.note?"open":""}><summary>Ajouter une note</summary><textarea class="in" id="cNote" maxlength="900" placeholder="Par exemple : gratuité famille, remarque sur le paiement…">${esc(V.note)}</textarea></details></div>`}
+function clientLier(){const m={cPre:"pre",cNom:"nom",cMail:"mail",cNote:"note"};Object.keys(m).forEach(id=>$(id).oninput=e=>{V[m[id]]=e.target.value;$("vMsg").textContent="";recap()});
+ $(["cPre","cNom"].find(i=>!$(i).value.trim())||"cMail").focus()}
+
+/* --- règlement --- */
+const IC={cb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>',
+ especes:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>',
+ cheque:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M6 14.5c1.5-2 2.5 1 4-1s2 1 3.5 0M15 10h3"/></svg>'};
+function reglementHTML(){const T=vTot();
+ return `<h2 class="h1">Règlement</h2><p class="lead">Choisissez le moyen de paiement (touches 1, 2, 3).</p><div style="height:22px"></div>
+ <div class="meth" id="rMeth">${[["cb","Carte"],["especes","Espèces"],["cheque","Chèque"]].map(([k,n],i)=>`<button type="button" data-m="${k}" class="${V.m===k?"on":""}" ${fige()&&k!=="cb"?"disabled":""}>${IC[k]}${n}<kbd>${i+1}</kbd></button>`).join("")}</div>
+ <div class="pay">${V.m?`<div class="due"><span>À encaisser · ${esc(ML[V.m])}</span><b class="num">${eur(T)}</b></div>`:""}<div id="rPanel">${panneau()}</div></div>`}
+function panneau(){const T=vTot();
+ if(V.m==="especes"){const R=vRemis();
+  return `<div class="cash"><div class="cash-s"><div class="ln"><span>Reçu du client</span><b class="num" id="eR">${eur(R)}</b></div><div id="eRes"></div><div class="cash-a"><button class="b" type="button" id="eJuste">Compte juste</button><button class="b b-g" type="button" id="eRaz" ${R?"":"hidden"}>Effacer</button></div></div>
+  <div><div class="dens">${BIL.slice().reverse().map(v=>`<button type="button" class="dn${V.e[v]?" on":""}" data-e="${v}">${DL(v)}<em>${V.e[v]?"×"+V.e[v]:""}</em></button>`).join("")}</div><div class="dens pcs">${PIE.map(v=>`<button type="button" class="dn pc${V.e[v]?" on":""}" data-e="${v}">${DL(v)}<em>${V.e[v]?"×"+V.e[v]:""}</em></button>`).join("")}</div></div></div>`}
+ if(V.m==="cheque")return `<div class="chk"><label><input type="checkbox" data-c="a" ${V.chk.a?"checked":""}> Le montant du chèque est bien de <b>&nbsp;${eur(T)}</b></label><label><input type="checkbox" data-c="b" ${V.chk.b?"checked":""}> Le chèque est daté et signé</label></div>`;
+ if(V.m==="cb")return termHTML();
+ return ""}
+function reglementLier(){bouton();if(V.m==="especes")especesMaj()}
+$("vBody").addEventListener("click",e=>{if(V.etape!=="reglement"||V.busy)return;
+ const m=e.target.closest("[data-m]");if(m&&!m.disabled){choisir(m.dataset.m);return}
+ const d=e.target.closest("[data-e]");if(d){V.e[d.dataset.e]=Math.min(999,(V.e[d.dataset.e]||0)+1);especesMaj();return}
+ if(e.target.id==="eJuste"){V.e={};let c=vTot();DEN.forEach(v=>{const n=Math.floor(c/v);if(n){V.e[v]=n;c-=n*v}});especesMaj();return}
+ if(e.target.id==="eRaz"){V.e={};especesMaj();return}
+ const t=e.target.closest("[data-t]");if(t)termAction(t.dataset.t)});
+$("vBody").addEventListener("change",e=>{const c=e.target.dataset.c;if(c){V.chk[c]=e.target.checked;bouton()}});
+function choisir(m){if(fige()&&m!=="cb")return;V.m=m;if(m!=="especes")V.e={};$("vMsg").textContent="";$("vBody").innerHTML=reglementHTML();reglementLier();recap();if(m==="cb")termEtat()}
+function especesMaj(){const T=vTot(),R=vRemis();
+ document.querySelectorAll("#rPanel [data-e]").forEach(b=>{const n=V.e[b.dataset.e]||0;b.classList.toggle("on",!!n);b.querySelector("em").textContent=n?"×"+n:""});
+ $("eR").textContent=eur(R);$("eRaz").hidden=!R;
+ $("eRes").innerHTML=!R?`<p class="hint">Cliquez sur les billets et les pièces que le client vous donne.</p>`
+  :R<T?`<div class="ln short"><span>Il manque</span><b class="num">${eur(T-R)}</b></div>`
+  :R===T?`<div class="ln give"><span>Compte juste</span><b>✓</b></div>`
+  :`<div class="ln give"><span>À rendre</span><b class="num">${eur(R-T)}</b></div>${rendreHTML(R-T)}`;
+ bouton()}
+
+/* monnaie à rendre : le moins de billets et pièces possible, d'après le tiroir estimé
+   (fond compté à l'ouverture + espèces reçues − monnaie rendue dans la journée) */
+function tiroir(){const o=cloJ();if(!totQ(o.fq))return null;const t={};DEN.forEach(v=>t[v]=(o.fq||{})[v]||0);
+ ventesJour().filter(x=>x.m==="especes").forEach(x=>{Object.entries(x.e||{}).forEach(([v,n])=>t[v]=(t[v]||0)+n);Object.entries(x.g||{}).forEach(([v,n])=>t[v]=(t[v]||0)-n)});
+ DEN.forEach(v=>t[v]=Math.max(0,t[v]||0));return t}
 function monnaie(c,dispo){let best=null,it=0;
- const go=(i,r,acc,n)=>{if(++it>50000||best&&n>=best.n)return;if(!r){best={m:{...acc},n};return}if(i>=DEN.length)return;
+ const go=(i,r,acc,n)=>{if(++it>60000||best&&n>=best.n)return;if(!r){best={m:{...acc},n};return}if(i>=DEN.length)return;
   const v=DEN[i],max=Math.min(Math.floor(r/v),dispo?dispo[v]||0:1e9);for(let k=max;k>=0;k--){if(k)acc[v]=k;else delete acc[v];go(i+1,r-k*v,acc,n+k)}delete acc[v]};
  go(0,c,{},0);return best&&best.m}
-function dispoRendu(){const t=tiroir();if(!t)return null;const d={...t};Object.entries(E).forEach(([v,n])=>d[v]=(d[v]||0)+n);return d}
-function rendreMap(c){const d=dispoRendu();return(d&&monnaie(c,d))||monnaie(c,null)}
-const puces=m=>DEN.filter(v=>m&&m[v]).map(v=>`<span class="ch${v<500?" pc":""}">${m[v]>1?`<i>${m[v]} ×</i>`:""}${DL[v]}</span>`).join("");
-function aRendre(c){const d=dispoRendu(),m=d?monnaie(c,d):null,ok=!d||!!m,mm=m||monnaie(c,null);
- return puces(mm)+(!ok?`<p class="rbw">D’après le comptage du matin, le tiroir n’a pas assez de petite monnaie pour rendre exactement : demandez l’appoint ou de la monnaie à la caisse voisine.</p>`
-  :d?`<p class="rbs">Selon le tiroir estimé (fond du matin + ventes en espèces)</p>`:"")}
-const vsel=()=>{const v=vget().map((x,i)=>({...x,i}));if(VPER==="tout")return v;const j=jourDe(Date.now());return v.filter(x=>jourDe(x.t)===j)};
-function vrender(){const v=vsel(),S=sum(v.map(x=>x.c)),by=k=>sum(v.filter(x=>x.m===k).map(x=>x.c));
- document.querySelectorAll("#vper button").forEach(b=>b.classList.toggle("on",b.dataset.per===VPER));
- const art={};v.forEach(x=>(x.l||[]).forEach(t=>{const m=/^(\d+) × (.*)$/.exec(t);if(m)art[m[2]]=(art[m[2]]||0)+ +m[1]}));
- $("vs").innerHTML=v.length?`<div class="vsum"><p><b>${v.length} vente${v.length>1?"s":""} · ${eur(S)}</b><br>Espèces ${eur(by("especes"))} · Carte ${eur(by("cb"))} · Chèque ${eur(by("cheque"))}</p><p style="margin:8px 0 0;font-weight:600;color:var(--ink)">Articles vendus</p><ul>${Object.entries(art).map(([n,q])=>`<li>${q} × ${esc(n)}</li>`).join("")}</ul></div>`:`<p>Aucune vente ${VPER==="jour"?"aujourd’hui ":""}sur cet appareil.</p>`;
- $("vcsv").hidden=!v.length;
- $("vall").hidden=!v.length;
- $("vl").innerHTML=v.map(x=>`<li style="align-items:flex-start"><div style="flex:1"><b>${esc(x.ref)}</b> ${esc(x.n)} · ${eur(x.c)} · ${esc(ML[x.m]||"")}${x.m==="especes"&&x.r?` (remis ${eur(x.r)}, rendu ${eur(x.r-x.c)})`:""}${x.tx?` · terminal ${esc(x.tx)}`:""}<br><small>${new Date(x.t).toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${esc(x.l.join(", "))}</small></div><button class="x" type="button" data-vx="${x.i}" aria-label="Supprimer la vente ${esc(x.ref)}">×</button></li>`).join("")}
-$("vh0").onclick=()=>{vrender();$("vh").showModal()};$("vx").onclick=()=>$("vh").close();
-$("vh").addEventListener("click",e=>{const pe=e.target.closest("[data-per]");if(pe){VPER=pe.dataset.per;return vrender()}const x=e.target.closest("[data-vx]");
- if(x){if(!confirm("Supprimer cette vente de l’historique de l’appareil ?"))return;const v=vget();v.splice(+x.dataset.vx,1);vset(v);vrender()}
- else if(e.target.id==="vall"&&confirm("Supprimer tout l’historique des ventes ?")){vset([]);vrender()}});
-/* export CSV (Excel) des ventes affichées : pour le bilan ou la clôture de caisse */
-$("vcsv").onclick=()=>{const v=vsel(),q=x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"',ce=c=>(c/100).toFixed(2).replace(".",",");
- const L=[["Référence","Date","Heure","Acheteur","E-mail","Paiement","Total (€)","Remis (€)","Rendu (€)","Transaction SumUp","Articles"].map(q).join(";")]
-  .concat(v.map(x=>{const d=new Date(x.t);return[x.ref,d.toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"}),d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}),x.n,x.mail,ML[x.m]||x.m,ce(x.c),x.m==="especes"?ce(x.r):"",x.m==="especes"?ce(x.r-x.c):"",x.tx||"",(x.l||[]).join(" ; ")].map(q).join(";")}));
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));
- a.download="caisse-telethon-"+(VPER==="jour"?jourDe(Date.now()):"historique")+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
-/* ---- Clôture de caisse : comptage du tiroir, écart avec les ventes en espèces, récap imprimable (tout reste sur l’iPad) ---- */
-(()=>{const CK="caisse-cloture",DENS=BIL.slice().reverse().concat(PIE);
- const cget=()=>{try{return JSON.parse(localStorage.getItem(CK)||"{}")||{}}catch(_){return{}}},cset=v=>{try{localStorage.setItem(CK,JSON.stringify(v))}catch(_){}};
- const cts=t=>{const n=parseFloat(String(t||"").replace(/\s|€/g,"").replace(",","."));return isNaN(n)?0:Math.round(n*100)};
- const ent=c=>c?(c/100).toFixed(2).replace(".",",").replace(/,00$/,""):"";
- const jl=j=>new Date(j+"T12:00:00+01:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"});
- let J=jourDe(Date.now()),MO="fin";
- const G=o=>MO==="fond"?(o.fq||(o.fq={})):o.q,tot=q=>sum(DENS.map(d=>d[0]*((q||{})[d[0]]||0))),fond=o=>tot(o.fq)||o.f;
- const st=()=>{const a=cget();return a[J]||(a[J]={q:{},f:0,l:0,p1:"",p2:""})};
- const sav=o=>{const a=cget();a[J]=o;cset(a)};
- function jours(){const s=new Set(vget().map(x=>jourDe(x.t)));s.add(jourDe(Date.now()));Object.keys(cget()).forEach(k=>s.add(k));return[...s].sort().slice(-4)}
- function calc(){const o=st(),v=vget().filter(x=>jourDe(x.t)===J),by=k=>v.filter(x=>x.m===k),somme=a=>sum(a.map(x=>x.c));
-  const compte=sum(DENS.map(d=>d[0]*(o.q[d[0]]||0))),esp=somme(by("especes")),att=fond(o)+esp,ecart=compte-att;
-  const art={};v.forEach(x=>(x.l||[]).forEach(t=>{const m=/^(\d+) × (.*)$/.exec(t);if(m)art[m[2]]=(art[m[2]]||0)+ +m[1]}));
-  return{o,v,by,somme,compte,esp,att,ecart,art,touche:Object.values(o.q).some(n=>n>0)}}
- function rend(){const R=calc(),o=R.o;
-  $("clj").style.gridTemplateColumns=`repeat(${jours().length},1fr)`;
-  $("clj").innerHTML=jours().map(j=>`<button type="button" data-cj="${j}" class="${j===J?"on":""}">${jl(j).replace(/ \d{4}$/,"")}</button>`).join("");
-  document.querySelectorAll("#clmo button").forEach(b=>b.classList.toggle("on",b.dataset.mo===MO));
-  $("clhint").textContent=MO==="fond"?"Comptez la monnaie mise dans le tiroir à l’ouverture : la caisse saura alors quoi rendre à chaque vente.":"Comptez tout le tiroir à la fermeture.";$("clct").textContent=MO==="fond"?"Total du fond":"Total compté";
-  $("clq").innerHTML=DENS.map(d=>{const n=G(o)[d[0]]||0;return`<div class="clr${n?" on":""}"><span>${d[1]}</span><button type="button" data-cm="${d[0]}" aria-label="Retirer un ${d[1]}">−</button><input type="text" inputmode="numeric" data-cq="${d[0]}" value="${n||""}" placeholder="0" aria-label="Nombre de ${d[1]}"><button type="button" data-cp="${d[0]}" aria-label="Ajouter un ${d[1]}">+</button><output>${n?eur(n*d[0]):""}</output></div>`}).join("");
-  const fc=tot(o.fq);$("clf").readOnly=!!fc;if(document.activeElement!==$("clf")||fc)$("clf").value=ent(fond(o));if(document.activeElement!==$("cll"))$("cll").value=ent(o.l);
-  $("clp1").value=o.p1||"";$("clp2").value=o.p2||"";maj()}
- function maj(){const R=calc(),o=R.o;
-  const fc=tot(o.fq);$("clf").readOnly=!!fc;if(fc)$("clf").value=ent(fc);
-  document.querySelectorAll("#clq .clr").forEach((r,i)=>{const d=DENS[i],n=G(o)[d[0]]||0;r.classList.toggle("on",!!n);r.querySelector("output").textContent=n?eur(n*d[0]):""});
-  $("clc").textContent=eur(MO==="fond"?tot(o.fq):R.compte);$("cle0").textContent=eur(R.esp);$("cla").textContent=eur(R.att);
-  const e=$("cle");e.className="cle"+(!R.touche?" vide":R.ecart?" ko":"");
-  e.innerHTML=!R.touche?"Comptez les espèces pour voir l’écart":!R.ecart?"Caisse juste ✓":`${R.ecart<0?"Il manque":"Il y a"} ${eur(Math.abs(R.ecart))}${R.ecart>0?" de trop":""}<small>Recomptez, puis vérifiez les ventes en espèces dans l’Historique</small>`;
-  $("clrem").textContent=eur(Math.max(0,R.compte-o.l));$("clz").textContent=MO==="fond"?"Remettre le fond à zéro":"Remettre le comptage à zéro";
-  const ch=R.by("cheque");
-  $("clv").innerHTML=R.v.length?`<div class="cll"><span>${R.v.length} vente${R.v.length>1?"s":""}</span><b>${eur(R.somme(R.v))}</b></div>`+
-   [["especes","Espèces"],["cb","Carte bancaire"],["cheque","Chèques"]].map(([k,n])=>`<div class="cll"><span>${n} (${R.by(k).length})</span><b>${eur(R.somme(R.by(k)))}</b></div>`).join("")+
-   (ch.length?`<p style="margin:8px 0 0;font-weight:600;color:var(--ink)">Chèques à remettre</p><ul>${ch.map(x=>`<li>${esc(x.n)} · ${eur(x.c)} <small>(${esc(x.ref)})</small></li>`).join("")}</ul>`:"")+
-   `<p style="margin:8px 0 0;font-weight:600;color:var(--ink)">Articles vendus</p><ul>${Object.entries(R.art).map(([n,q])=>`<li>${q} × ${esc(n)}</li>`).join("")}</ul>`
-   :"<p>Aucune vente ce jour-là sur cet iPad.</p>"}
- const setQ=(d,n)=>{const o=st(),q=G(o);n=Math.max(0,Math.min(9999,n|0));if(n)q[d]=n;else delete q[d];sav(o)};
- $("cl0").onclick=()=>{J=jourDe(Date.now());const o=st();MO=!tot(o.fq)&&!tot(o.q)&&!vget().some(x=>jourDe(x.t)===J)?"fond":"fin";rend();$("cl").showModal()};$("clx").onclick=()=>$("cl").close();
- $("cl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.cj){J=d.cj;rend()}
-  else if(d.mo){MO=d.mo;rend()}
-  else if(d.cp||d.cm){const k=d.cp||d.cm,o=st();setQ(k,(G(o)[k]||0)+(d.cp?1:-1));const i=document.querySelector(`[data-cq="${k}"]`);i.value=G(st())[k]||"";maj()}
-  else if(b.id==="clz"&&confirm(MO==="fond"?"Remettre à zéro le comptage du fond ?":"Remettre à zéro le comptage de fin de journée ?")){const o=st();if(MO==="fond")o.fq={};else o.q={};sav(o);rend()}});
- $("cl").addEventListener("input",e=>{const t=e.target,o=st();
-  if(t.dataset.cq){setQ(t.dataset.cq,parseInt(t.value.replace(/\D/g,""),10)||0)}
-  else if(t.id==="clf"){o.f=cts(t.value);sav(o)}else if(t.id==="cll"){o.l=cts(t.value);sav(o)}
-  else if(t.id==="clp1"||t.id==="clp2"){o[t.id.slice(2)]=t.value;sav(o)}maj()});
- $("cl").addEventListener("focusin",e=>{if(e.target.matches("input[data-cq],#clf,#cll"))e.target.select()});
- $("clpr").onclick=()=>{const R=calc(),o=R.o,ligne=(a,b)=>`<tr><td>${a}</td><td class="n">${b}</td></tr>`;
-  $("clprint").innerHTML=`<h1>Téléthon 2026 à Luynes · Clôture de caisse</h1><p>Caisse centrale · ${esc(jl(J))} · imprimé le ${new Date().toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short",timeZone:"Europe/Paris"})}</p>
-  <h2>Comptage des espèces</h2><table><tr><th>Valeur</th><th class="n">Nombre</th><th class="n">Montant</th></tr>${DENS.filter(d=>o.q[d[0]]).map(d=>`<tr><td>${d[1]}</td><td class="n">${o.q[d[0]]}</td><td class="n">${eur(o.q[d[0]]*d[0])}</td></tr>`).join("")}<tr><th colspan="2">Total compté</th><th class="n">${eur(R.compte)}</th></tr></table>
-  <h2>Contrôle</h2><table>${ligne("Fond de caisse au départ",eur(fond(o)))}${ligne("Ventes en espèces",eur(R.esp))}${ligne("Attendu dans le tiroir",eur(R.att))}${ligne("Compté",eur(R.compte))}${ligne("<b>Écart</b>","<b>"+(R.ecart>0?"+":"")+eur(R.ecart)+"</b>")}${ligne("Fond laissé pour le lendemain",eur(o.l))}${ligne("<b>Espèces remises au trésorier</b>","<b>"+eur(Math.max(0,R.compte-o.l))+"</b>")}</table>
-  <h2>Ventes de la journée</h2><table>${ligne(R.v.length+" vente"+(R.v.length>1?"s":""),eur(R.somme(R.v)))}${[["especes","Espèces"],["cb","Carte bancaire"],["cheque","Chèques"]].map(([k,n])=>ligne(n+" ("+R.by(k).length+")",eur(R.somme(R.by(k))))).join("")}</table>
-  ${R.by("cheque").length?`<h2>Chèques</h2><table>${R.by("cheque").map(x=>ligne(esc(x.n)+" · "+esc(x.ref),eur(x.c))).join("")}</table>`:""}
-  <h2>Articles vendus</h2><table>${Object.entries(R.art).map(([n,q])=>ligne(esc(n),q)).join("")||ligne("Aucun","")}</table>
-  <div class="sig"><div>Compté par : ${esc(o.p1||"")}</div><div>Vérifié par : ${esc(o.p2||"")}</div></div>`;
-  window.print()};
-})();
-/* ---- Retrouver une commande en ligne : le flux cherche le mail de confirmation dans la boîte partagée ---- */
-const API_CMD="https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/07/workflows/9cd451be8db54573bfd8199d474255f2/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=bKay8rC9da6iQXNhUXjylN9sOkI-9PxD0ikvq8_hjjs";
-const HK="caisse-retraits";
-const hget=()=>{try{const v=JSON.parse(localStorage.getItem(HK)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}};
-const hset=v=>{try{localStorage.setItem(HK,JSON.stringify(v))}catch(_){}};
-function hrender(){const h=hget();$("hn").textContent=h.length?h.length+" commande"+(h.length>1?"s":"")+" remise"+(h.length>1?"s":"")+" (retrouvée"+(h.length>1?"s":"")+" ici)":"Aucune commande retrouvée pour l’instant";$("hall").hidden=!h.length;
- $("hl").innerHTML=h.map((x,i)=>`<li><button class="o" type="button" data-hs="${i}"><b>${esc(x.c)}</b>${esc(x.n||"")}<small> ${esc(x.t||"")}${x.r?" · ✓ remise":""} · ${new Date(x.d).toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}</small></button><button class="x" type="button" data-hx="${i}" aria-label="Supprimer">×</button></li>`).join("")}
-function hadd(c,doc){let n="",t="";try{const hs=[...doc.querySelectorAll("h3")].find(e=>/Qui a pay/i.test(e.textContent));n=hs&&hs.nextElementSibling?hs.nextElementSibling.textContent.trim():"";const m=/Total pay[ée]\s*:\s*([^\n]*?€)/.exec(doc.body.textContent);t=m?m[1].trim():""}catch(_){}
- const h=hget().filter(x=>x.c!==c);h.unshift({c,n,t,d:Date.now()});hset(h);hrender()}
-let R=[];
+function rendreMap(c){const t=tiroir();if(t)Object.entries(V.e).forEach(([v,n])=>t[v]=(t[v]||0)+n);return{m:(t&&monnaie(c,t))||monnaie(c,null),manque:!!t&&!monnaie(c,t),tiroir:!!t}}
+const pieces=m=>DEN.filter(v=>m&&m[v]).map(v=>`<span class="coin${v<500?" pc":""}">${m[v]>1?`<i>${m[v]} ×</i>`:""}${DL(v)}</span>`).join("");
+function rendreHTML(c){const r=rendreMap(c);return `<div class="chg">${pieces(r.m)}</div>${r.manque?`<p class="hint w">D’après le fond compté le matin, le tiroir n’a pas assez de petite monnaie pour rendre exactement : demandez l’appoint.</p>`:r.tiroir?`<p class="hint">Calculé d’après le contenu estimé du tiroir.</p>`:""}`}
+
+/* --- terminal SumUp --- */
+let TERM={status:"",state:"",bat:null,ok:null};
+function termHTML(){const T=vTot(),p=V.tp;
+ if(fige())return `<div class="alert ok"><span>✓</span><div>Carte déjà débitée de ${eur(CARTE.c)}${CARTE.code?` · transaction ${esc(CARTE.code)}`:""}<p>Cliquez sur « Enregistrer la vente » : la carte ne sera pas redébitée.</p></div></div>`;
+ if(!SUMUP_URL)return `<div class="term"><div><h3>Terminal de paiement</h3><p>Faites payer ${eur(T)} sur le terminal, puis encaissez.</p></div></div>`;
+ const st=!p?"pret":p.st;
+ const sig=TERM.ok===false?`<span class="sig ko"><i></i>Terminal injoignable</span>`:TERM.status==="OFFLINE"?`<span class="sig ko"><i></i>Terminal hors ligne</span>`:TERM.status==="ONLINE"?`<span class="sig ok"><i></i>Terminal prêt${TERM.bat!=null?` · batterie ${TERM.bat} %`:""}</span>`:`<span class="sig"><i></i>État du terminal…</span>`;
+ const etapes=[["Montant envoyé",["envoi"],["attente","annul","ok"]],["Carte du client",["attente","annul"],["ok"]],["Paiement accepté",[],["ok"]]];
+ const trk=st==="pret"?"":`<div class="trk">${etapes.map(([n,cur,done])=>`<div class="${done.includes(st)?"done":cur.includes(st)?"cur":st==="ko"&&n!=="Montant envoyé"?"bad":""}">${cur.includes(st)?'<span class="spin"></span> ':""}${n}</div>`).join("")}</div>`;
+ const txt={pret:["Paiement par carte",`Cliquez sur « Envoyer ${eur(T)} au terminal » : le client paie sur le terminal SumUp.`],
+  envoi:["Envoi au terminal…","Le montant part sur le terminal."],
+  attente:["Le client présente sa carte","Le paiement se suit ici automatiquement. Ne repassez pas la carte."],
+  annul:["Annulation en cours…","Possible tant que le client n’a pas validé sa carte."],
+  ok:["Paiement accepté","Enregistrement de la vente…"],
+  ko:[p&&p.titre||"Paiement non abouti",p&&p.detail||"Rien n’a été débité."]}[st];
+ const btn=st==="attente"?`<button class="b b-ko" type="button" data-t="annuler">Annuler le paiement</button>`:st==="ko"?`<button class="b" type="button" data-t="manuel">Payé sans le terminal…</button>`:"";
+ return `<div class="term"><div><h3>${txt[0]}</h3><p>${esc(txt[1])}</p>${st==="pret"||st==="ko"?sig:""}</div><div>${btn}</div>${trk}</div>`}
+function termRedessine(){if(V&&V.etape==="reglement"&&V.m==="cb")$("rPanel").innerHTML=termHTML();if(V)bouton()}
+async function termEtat(){if(!SUMUP_URL||!code()||document.visibilityState!=="visible")return;
+ try{const r=await post(SUMUP_URL,{code:code(),action:"etat"}),d=(r.d&&r.d.data)||{};
+  TERM={ok:r.s!==403&&!!r.d.ok,status:d.status||"",state:d.state||"",bat:d.battery_level!=null?Math.round(d.battery_level):null}}
+ catch(_){TERM={ok:false}}
+ const c=$("cTerm"),on=TERM.ok&&TERM.status==="ONLINE";c.hidden=false;
+ c.className="chip "+(!on?"ko":TERM.bat!=null&&TERM.bat<25?"wa":"ok");
+ $("cTermT").textContent=!TERM.ok?"Terminal ?":!on?"Terminal hors ligne":TERM.state&&TERM.state!=="IDLE"?"Terminal occupé":"Terminal prêt"+(TERM.bat!=null&&TERM.bat<25?" · "+TERM.bat+" %":"");
+ if(V&&V.etape==="reglement"&&V.m==="cb"&&(!V.tp||V.tp.st==="ko"))termRedessine()}
+$("cTerm").onclick=termEtat;setInterval(termEtat,120000);document.addEventListener("visibilitychange",termEtat);
+async function termAction(a){
+ if(a==="annuler"){const p=V.tp;if(!p||p.st!=="attente")return;if(!(await confirmer("Annuler le paiement sur le terminal ?","Possible tant que le client n’a pas validé sa carte.","Annuler le paiement",true)))return;
+  p.annule=true;p.st="annul";termRedessine();try{await post(SUMUP_URL,{code:code(),action:"annuler"})}catch(_){}}
+ if(a==="manuel"){if(!(await confirmer("Paiement fait sans ce terminal ?",`Le client a vraiment payé ${eur(vTot())} par carte autrement. La vente sera enregistrée en « Carte bancaire » sans numéro de transaction.`,"Oui, enregistrer")))return;enregistrer()}}
+async function payerCarte(){const T=vTot(),ref="TL"+new Date().toLocaleString("sv-SE",{timeZone:"Europe/Paris"}).replace(/\D/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6);
+ const p=V.tp={st:"envoi",ref,c:T};V.busy=true;termRedessine();
+ const ko=(t,d)=>{p.st="ko";p.titre=t;p.detail=d;V.busy=false;termRedessine()};
+ let r;try{r=await post(SUMUP_URL,{code:code(),action:"payer",montant:T,ref})}catch(_){return ko("Pas de réponse","Vérifiez la connexion internet, puis relancez. Rien n’a été débité.")}
+ if(r.s===403)return ko("Code de la caisse refusé","Fermez puis rouvrez la caisse avec le bon code.");
+ if(!r.d.ok){const h=r.d.http;return ko(h===422||h===400?"Le terminal n’a pas pris le paiement":"Demande refusée par SumUp"+(h?" ("+h+")":""),(h===422||h===400?"Terminal éteint, hors réseau ou occupé par un autre paiement (attendre une minute). ":"")+"Rien n’a été débité.")}
+ p.ctid=r.d.ctid||"";p.chk=r.d.checkout||"";p.st="attente";termRedessine();
+ let ok0=0,rat=0;
+ while(V.tp===p){await dodo(2500);if(V.tp!==p)return;
+  let s;try{s=await post(SUMUP_URL,{code:code(),action:"suivre",checkout:p.chk,ctid:p.ctid});rat=0}catch(_){if(++rat===3)toast("Connexion instable : on continue de suivre le paiement. Ne repassez pas la carte.","ko");continue}
+  const d=s.d||{},ck=(d.checkout||"").toLowerCase(),tr=(d.transaction||"").toUpperCase();
+  if(ck==="successful"||tr==="SUCCESSFUL"){
+   if(!d.code){if(!ok0){ok0=Date.now();continue}if(Date.now()-ok0<8000)continue}
+   const c={c:p.c,code:d.code||"",carte:d.carte||"",ref:p.ref};carteSet(c);
+   if(d.montant!=null&&Math.round(d.montant*100)!==p.c)return ko("Montant débité différent du panier !",`Le terminal a débité ${eur(Math.round(d.montant*100))} au lieu de ${eur(p.c)}. Prévenez le comité avant d’aller plus loin.`);
+   p.st="ok";termRedessine();await dodo(700);V.busy=false;return enregistrer()}
+  if(["failed","cancelled"].includes(ck)||["FAILED","CANCELLED"].includes(tr))return ko(p.annule?"Paiement annulé":"Paiement refusé ou abandonné","Rien n’a été débité. Relancez, ou choisissez un autre moyen de paiement.")}}
+
+/* --- encaisser --- */
+async function encaisser(){if(V.busy)return;const b=bloque("reglement");if(b)return vAller(b[0]);
+ if(!V.m)return $("vMsg").textContent="Choisissez le moyen de paiement.";
+ if(CARTE&&!fige())return $("vMsg").textContent=`Une carte a déjà été débitée de ${eur(CARTE.c)} : le panier doit faire exactement ce montant, réglé en carte.`;
+ if(V.m==="especes"&&vRemis()<vTot())return $("vMsg").textContent="Le montant reçu est inférieur au total.";
+ if(V.m==="cheque"&&!(V.chk.a&&V.chk.b))return $("vMsg").textContent="Cochez les vérifications du chèque.";
+ if(V.m==="cb"&&SUMUP_URL&&!CARTE)return payerCarte();
+ enregistrer()}
+async function enregistrer(){const ct=CARTE&&fige()?CARTE:null,T=vTot();
+ const tx=ct?["Payé par carte sur le terminal SumUp",ct.code?"transaction "+ct.code:"",ct.carte?"carte se terminant par "+ct.carte:""].filter(Boolean).join(", ")+".":"";
+ const nt=V.note.trim(),note=tx?(nt?nt+"\n"+tx:tx):nt;
+ const body={code:code(),prenom:propre(V.pre),nom:propre(V.nom),mail:V.mail.trim(),note,paiement:V.m,
+  lignes:PR.filter(p=>V.q[p.k]).map(p=>({id:p.id,jour:p.j,qte:V.q[p.k]})),
+  especes:V.m==="especes"?Object.entries(V.e).filter(x=>x[1]).map(([v,n])=>({v:+v,qte:n})):[]};
+ const deja=ct?" La carte est déjà débitée : cliquez sur « Enregistrer la vente » pour réessayer, sans repasser la carte.":"";
+ V.busy=true;bouton();$("vMsg").textContent="";
+ let r;try{r=await post(API_URL,body)}catch(_){r=null}
+ V.busy=false;
+ if(!r){$("vMsg").textContent="Pas de réponse du serveur. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja;return termRedessine()}
+ if(r.s===403){$("vMsg").textContent="Code de la caisse refusé."+deja;return termRedessine()}
+ if(r.s===400){$("vMsg").textContent="Vente refusée par le serveur : vérifiez les quantités, l’e-mail et les espèces."+deja;return termRedessine()}
+ if(r.s===502){$("vMsg").textContent="Le mail n’a pas pu partir : la vente n’est pas enregistrée."+(deja||" Réessayez, ou notez-la sur papier et prévenez le comité.");return termRedessine()}
+ if(!r.ok||!r.d.envoye){$("vMsg").textContent="Réponse inattendue. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja;return termRedessine()}
+ /* vente enregistrée */
+ const R=vRemis(),rend=V.m==="especes"&&R>T?rendreMap(R-T).m:null;
+ const lab=l=>{const p=PR.find(x=>x.id===l.id&&x.j===l.jour);return l.qte+" × "+(p?nomLong(p):l.id)};
+ const v=ventes();v.unshift({ref:r.d.ref||"",t:Date.now(),n:body.prenom+" "+body.nom,mail:body.mail,m:V.m,c:T,r:V.m==="especes"?R:0,e:V.m==="especes"?{...V.e}:undefined,g:rend||undefined,l:body.lignes.map(lab),tx:ct?(ct.code||"carte acceptée"):undefined,qui:SES&&SES.qui});lset("caisse-ventes",v);
+ carteSet(null);finVente({ref:r.d.ref,T,R,rend,ct,mail:body.mail,m:V.m})}
+
+/* --- vente terminée --- */
+function finVente(f){V.etape="fin";$("vGrid").hidden=true;$("vSteps").hidden=true;$("vQuit").hidden=true;const el=$("vFin");el.hidden=false;
+ el.innerHTML=`<div class="fin"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+ <h2 class="h1">Vente enregistrée</h2><p class="lead">${esc(ML[f.m])} · <b class="num">${eur(f.T)}</b></p>${f.ref?`<span class="ref">${esc(f.ref)}</span>`:""}
+ ${f.m==="especes"&&f.R>f.T?`<div class="rendre"><span>À rendre au client</span><b class="num">${eur(f.R-f.T)}</b><div class="chg">${pieces(f.rend)}</div></div>`:""}
+ <ul>${f.ct?`<li><i>💳</i><span>Carte débitée sur le terminal${f.ct.code?` · transaction <b>${esc(f.ct.code)}</b>`:""}${f.ct.carte?` · •••• ${esc(f.ct.carte)}`:""}</span></li>`:""}
+ <li><i>✉️</i><span>${f.mail?`Confirmation envoyée à <b>${esc(f.mail)}</b>, avec copie à la boîte du Téléthon.`:"Sans e-mail : la confirmation est partie dans la boîte du Téléthon uniquement."}</span></li>
+ ${f.ct&&f.ct.code&&f.mail?`<li id="fRecu"><i><span class="spin"></span></i><span>Envoi du reçu de carte bancaire à <b>${esc(f.mail)}</b>…</span></li>`:""}</ul>
+ <div class="act2"><button class="b b-g b-lg" type="button" data-home>Accueil <kbd>Échap</kbd></button><button class="b b-p b-lg" type="button" id="fNew">Nouvelle vente <kbd>↩</kbd></button></div></div>`;
+ $("fNew").onclick=venteNouvelle;$("fNew").focus();
+ if(f.ct&&f.ct.code&&f.mail)recuCB(f.ct,f.mail,f.ref)}
+async function recuCB(ct,mail,ref){const z=(i,t)=>{const e=$("fRecu");if(e)e.innerHTML=`<i>${i}</i><span>${t}</span>`};
+ try{const r=await post(SUMUP_URL,{code:code(),action:"recu",tx:ct.code,mail,ref:ref||ct.ref},100000);
+  r.d&&r.d.ok?z("🧾",`Reçu de carte bancaire envoyé à <b>${esc(mail)}</b>.`):z("⚠️",`Le reçu de carte n’a pas pu partir. Le paiement et la vente sont bien enregistrés (transaction ${esc(ct.code)}).`)}
+ catch(_){z("⚠️",`Pas de réponse pour l’envoi du reçu de carte. Le paiement et la vente sont bien enregistrés.`)}}
+
+/* ==========================================================================
+   4. Commande en ligne (HelloAsso)
+   ========================================================================== */
+let KR=[];
+const kHist=()=>lget("caisse-retraits",[])||[];
+function commande(){ecran("cmd");$("kIn").value="";$("kErr").textContent="";$("kRes").innerHTML="";kHistRendu();setTimeout(()=>$("kIn").focus(),30)}
+function kHistRendu(){const h=kHist().filter(x=>jourDe(x.d)===auj());$("kClr").hidden=!h.length;
+ $("kHist").innerHTML=h.length?h.map(x=>`<li style="cursor:pointer" data-kc="${esc(x.c)}"><time class="num">${heure(x.d)}</time><span class="who">${esc(x.n||"")}<small>n° …${esc(x.c)}${x.ref?" · "+esc(x.ref):""}</small></span><span class="amt">${x.r?'<span class="tag especes">Remise</span>':'<span class="tag">À remettre</span>'}</span></li>`).join(""):`<li class="empty" style="display:block">Aucune commande retrouvée aujourd’hui.</li>`}
+$("kHist").onclick=e=>{const l=e.target.closest("[data-kc]");if(l){$("kIn").value=l.dataset.kc;chercher(l.dataset.kc)}};
+$("kClr").onclick=async()=>{if(await confirmer("Effacer la liste ?","Seule la liste de cet appareil est effacée.","Effacer",true)){lset("caisse-retraits",kHist().filter(x=>jourDe(x.d)!==auj()));kHistRendu()}};
+$("kIn").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4);$("kErr").textContent="";if(e.target.value.length===4)chercher(e.target.value)};
+$("kForm").onsubmit=e=>{e.preventDefault();chercher($("kIn").value)};
 const dec=s=>{try{const m=/<!--TD:([A-Za-z0-9+\/=]+)-->/.exec(s||"");if(!m)return null;return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0))))}catch(_){return null}};
-const ex=n=>n&&n.charAt?n:"";
-function norm(dt){if(dt.pers)return dt;const P=dt.personnes||[],Ls=dt.lignes||[];
- return{...dt,pers:P.map((x,k)=>({n:x.n,age:ex(x.age),role:x.role,notes:[],l:Ls.filter(l=>l.p===k).map(l=>({qte:l.qte,nom:l.nom,jour:l.jour,free:l.gratuit===true}))}))}}
-/* lecture directe du mail (anciens mails ou bloc de données absent) */
-function parseMail(html,sujet){try{const d=new DOMParser().parseFromString(html||"","text/html"),T=d.body.textContent.replace(/\s+/g," ");
+const tx0=n=>n&&n.charAt?n:"";
+function normCmd(dt){if(dt.pers)return dt;const P=dt.personnes||[],Ls=dt.lignes||[];
+ return{...dt,pers:P.map((x,k)=>({n:x.n,age:tx0(x.age),role:x.role,notes:[],l:Ls.filter(l=>l.p===k).map(l=>({qte:l.qte,nom:l.nom,jour:l.jour,free:l.gratuit===true}))}))}}
+/* lecture du mail quand le bloc de données est absent (anciens mails) */
+function lireMail(html,sujet){try{const d=new DOMParser().parseFromString(html||"","text/html"),T=d.body.textContent.replace(/\s+/g," ");
  const ref=((/n°\s*(\d+)/.exec(sujet||"")||[])[1])||((/commande n°\s*(\d+)/.exec(T)||[])[1])||"";
  const hq=[...d.querySelectorAll("h3")].find(e=>/Qui a pay/i.test(e.textContent));let payeur="",mail="",tel="";
  if(hq&&hq.nextElementSibling){payeur=hq.nextElementSibling.textContent.trim();const r=(hq.nextElementSibling.nextSibling&&hq.nextElementSibling.nextSibling.textContent||"").split("·").map(s=>s.trim());mail=r[1]||"";tel=r[2]||""}
@@ -687,40 +899,106 @@ function parseMail(html,sujet){try{const d=new DOMParser().parseFromString(html|
    else if(e.textContent.trim())o.notes.push(e.textContent.trim());e=e.nextElementSibling}
   pers.push(o)});
  const tt=/Total pay[ée]\s*:\s*([\d.,\s]+)\s*€/.exec(T);
- if(!pers.length)return null;return{ref,payeur,mail,tel,total:tt?tt[1].trim():"",date:"",pers}}catch(_){return null}}
-function card(dt,i){dt=norm(dt);const done=R[i]&&R[i].r;
- const pers=dt.pers.filter(o=>o.role==="participant"||o.l.length).map(o=>`<div class="pp"><b>${esc(o.n)}</b> <small style="display:inline;margin:0;padding:0;background:none">${esc(o.age)}</small>${o.notes.filter(t=>/Mineur/.test(t)).map(t=>`<div style="color:var(--muted);font-size:.9rem">${esc(t)}</div>`).join("")}<ul>${o.l.length?o.l.map(l=>`<li><b>${esc(l.qte)} ×</b> ${esc(l.nom)}${l.jour?` (${esc(l.jour)})`:""}${l.free?" · offert":""}</li>`).join(""):"<li>Aucun achat nominatif</li>"}</ul></div>`).join("");
- return `<div class="cm" data-i="${i}"><h4>Commande n° ${esc(dt.ref)}</h4><p style="margin:6px 0 0"><b>Payeur : ${esc(dt.payeur)}</b>${dt.mail||dt.tel?`<br><small style="display:inline;margin:0;padding:0;background:none">${esc(dt.mail||"")} ${dt.tel?"· "+esc(dt.tel):""}</small>`:""}</p>${pers}<div class="tot2">Total payé : ${esc(dt.total)} €</div>
-  ${done?`<p class="ok">✓ Déjà marquée comme remise (${new Date(done.rd).toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})}${done.par?`, par ${esc(done.par)}`:""})</p>`:`<label>Retirée par<input type="text" data-par="${i}" value="${esc(dt.payeur)}" autocomplete="off" /></label><button class="btn btn-p" type="button" data-ret="${i}">Commande remise : prévenir par e-mail</button>`}</div>`}
-function hadd2(c,dt){const o=hget().find(x=>x.c===c&&x.ref===dt.ref);const h=hget().filter(x=>!(x.c===c&&x.ref===dt.ref));h.unshift({...(o||{}),c,ref:dt.ref,n:dt.payeur,t:dt.total+" €",d:Date.now()});hset(h);hrender()}
-async function retirer(i,btn){const o=R[i],par=propre(document.querySelector(`[data-par="${i}"]`).value)||o.dt.payeur,code=($("code").value||"").trim();btn.disabled=true;btn.textContent="Envoi…";
- try{const r=await poste(API_CMD,{action:"retire",code,chiffres:o.c,ref:String(o.dt.ref),par,payeur:o.dt.payeur,total:String(o.dt.total)});
-  if(r.status===400||r.status===403)throw 1;if(!r.ok)throw 0;const h=hget(),e=h.find(x=>x.c===o.c&&x.ref===o.dt.ref);if(e){e.r=true;e.rd=Date.now();e.par=par;hset(h)}
-  o.r=e||{rd:Date.now(),par};$("rcr").querySelector(`[data-i="${i}"]`).outerHTML=card(o.dt,i);hrender()}
- catch(z){btn.disabled=false;btn.textContent="Commande remise : prévenir par e-mail";$("rcm").textContent=z===1?"Le flux HelloAsso n’est pas à jour (ou code caisse incorrect) : réimportez flux-telethon.zip dans Power Automate.":"L’e-mail n’est pas parti. Réessayez ou prévenez le comité."}}
-async function chercher(c){const m=t=>$("rcm").textContent=t;m("");$("rcr").innerHTML="";
- if(!/^\d{4}$/.test(c))return m("Tapez exactement 4 chiffres.");
- const code=($("code").value||"").trim();if(!code)return m("Saisissez d’abord le code caisse dans la page (mot de passe de la caisse).");
- $("rcb").disabled=true;$("rcb").textContent="Recherche…";
- try{const r=await poste(API_CMD,{action:"retrouver",code,chiffres:c});
-  if(r.status===403)m("Code caisse incorrect.");else if(!r.ok)m("Erreur du serveur. Réessayez dans un instant.");
-  else{const d=await r.json(),L=d.trouves||[];if(!L.length)m("Aucune commande finissant par "+c+". Vérifiez les chiffres (ou demandez le mail ou le PDF au client).");
-   else{R=[];L.forEach((x,i)=>{const dt=dec(x.html)||parseMail(x.html,x.sujet);if(dt){R.push({c,dt,r:hget().find(y=>y.c===c&&y.ref===dt.ref&&y.r)});$("rcr").insertAdjacentHTML("beforeend",card(dt,R.length-1))}
-     else{const w=document.createElement("div");w.className="rr";w.innerHTML=`<small>${esc(x.sujet||"")} (lecture du mail impossible : mail complet)</small>`;const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.srcdoc=x.html||"";f.onload=()=>{try{f.style.height=f.contentDocument.documentElement.scrollHeight+20+"px"}catch(_){}};w.appendChild(f);$("rcr").appendChild(w)}});
-    if(L.length>1)m("Attention : "+L.length+" commandes finissent par ces chiffres. Vérifiez le nom du payeur.");
-    const d0=dec(L[0].html)||parseMail(L[0].html,L[0].sujet);if(d0)hadd2(c,d0);else hadd(c,new DOMParser().parseFromString(L[0].html||"","text/html"))}}}
- catch(_){m("Pas de réponse du serveur (internet ?). Utilisez le mail ou le PDF du client.")}
- $("rcb").disabled=false;$("rcb").textContent="Chercher"}
-$("rc0").onclick=()=>{$("rcm").textContent="";$("rcr").innerHTML="";$("rci").value="";hrender();$("rc").showModal();$("rci").focus()};
-$("rcx").onclick=()=>$("rc").close();
-$("rcfm").onsubmit=e=>{e.preventDefault();chercher($("rci").value.trim())};
-$("rci").oninput=e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4)};
-$("rc").addEventListener("click",e=>{const o=e.target.closest("[data-hs]"),x=e.target.closest("[data-hx]");
- const rt=e.target.closest("[data-ret]");if(rt)return retirer(+rt.dataset.ret,rt);
- if(o){const c=hget()[+o.dataset.hs].c;$("rci").value=c;chercher(c)}
- else if(x){const h=hget();h.splice(+x.dataset.hx,1);hset(h);hrender()}
- else if(e.target.id==="hall"&&confirm("Supprimer tout l’historique des commandes retrouvées ?")){hset([]);hrender()}});
+ if(!pers.length)return null;return{ref,payeur,mail,tel,total:tt?tt[1].trim():"",pers}}catch(_){return null}}
+function cmdHTML(o,i){const dt=normCmd(o.dt),done=o.r;
+ const pers=dt.pers.filter(x=>x.role==="participant"||x.l.length).map(x=>`<div class="pp"><div class="pp-h"><b>${esc(x.n)}</b><small>${esc(x.age)}</small></div>${x.notes.filter(t=>/Mineur/.test(t)).map(t=>`<small style="color:var(--mut)">${esc(t)}</small>`).join("")}<ul>${x.l.length?x.l.map(l=>`<li><b>${esc(l.qte)} ×</b> ${esc(l.nom)}${l.jour?` · ${esc(l.jour)}`:""}${l.free?" · offert":""}</li>`).join(""):"<li>Aucun achat nominatif</li>"}</ul></div>`).join("");
+ return `<article class="card oc" data-k="${i}"><div class="oc-h"><div><h2>Commande n° ${esc(dt.ref)}</h2><p>Payée par <b>${esc(dt.payeur)}</b>${dt.mail?" · "+esc(dt.mail):""}${dt.tel?" · "+esc(dt.tel):""}</p></div><div class="tt"><b class="num">${esc(dt.total)} €</b><small>payé en ligne</small></div></div>${pers}
+ ${done?`<div class="done-b">✓ Remise ${done.rd?"à "+heure(done.rd):""}${done.par?" à "+esc(done.par):""}</div>`:`<div class="oc-f"><label class="f"><span>Retirée par</span><input class="in" data-par="${i}" value="${esc(dt.payeur)}" autocomplete="off"></label><button class="b b-ok b-lg" type="button" data-ret="${i}">Marquer comme remise</button></div>`}</article>`}
+function kAjoute(c,dt){const h=kHist(),o=h.find(x=>x.c===c&&x.ref===dt.ref),reste=h.filter(x=>!(x.c===c&&x.ref===dt.ref));reste.unshift({...(o||{}),c,ref:dt.ref,n:dt.payeur,t:dt.total+" €",d:Date.now()});lset("caisse-retraits",reste.slice(0,200));kHistRendu()}
+async function chercher(c){$("kErr").textContent="";if(!/^\d{4}$/.test(c))return $("kErr").textContent="Tapez exactement 4 chiffres.";
+ $("kBtn").disabled=true;$("kBtn").innerHTML='<span class="spin"></span>';$("kRes").innerHTML="";
+ try{const r=await post(API_CMD,{action:"retrouver",code:code(),chiffres:c});
+  if(r.s===403)$("kErr").textContent="Code de la caisse refusé.";
+  else if(!r.ok)$("kErr").textContent="Erreur du serveur. Réessayez dans un instant.";
+  else{const L=r.d.trouves||[];KR=[];
+   if(!L.length)$("kErr").textContent=`Aucune commande finissant par ${c}. Vérifiez les chiffres, ou demandez au client son mail ou son PDF.`;
+   L.forEach(x=>{const dt=dec(x.html)||lireMail(x.html,x.sujet);
+    if(dt){const i=KR.length;KR.push({c,dt,r:kHist().find(y=>y.c===c&&y.ref===dt.ref&&y.r)});$("kRes").insertAdjacentHTML("beforeend",cmdHTML(KR[i],i));kAjoute(c,dt)}
+    else{const w=document.createElement("div");w.className="card oc raw";w.innerHTML=`<p class="lead">${esc(x.sujet||"")} · mail complet</p>`;const f=document.createElement("iframe");f.setAttribute("sandbox","allow-same-origin");f.srcdoc=x.html||"";f.onload=()=>{try{f.style.height=f.contentDocument.documentElement.scrollHeight+20+"px"}catch(_){}};w.append(f);$("kRes").append(w)}});
+   if(L.length>1)$("kErr").textContent=`${L.length} commandes finissent par ces chiffres : vérifiez le nom du payeur.`}}
+ catch(_){$("kErr").textContent="Pas de réponse du serveur. Utilisez le mail ou le PDF du client."}
+ $("kBtn").disabled=false;$("kBtn").textContent="Rechercher"}
+$("kRes").onclick=async e=>{const b=e.target.closest("[data-ret]");if(!b)return;const i=+b.dataset.ret,o=KR[i],par=propre(document.querySelector(`[data-par="${i}"]`).value)||o.dt.payeur;
+ b.disabled=true;b.innerHTML='<span class="spin"></span> Envoi…';
+ try{const r=await post(API_CMD,{action:"retire",code:code(),chiffres:o.c,ref:String(o.dt.ref),par,payeur:o.dt.payeur,total:String(o.dt.total)});
+  if(r.s===400||r.s===403)throw 1;if(!r.ok)throw 0;
+  const h=kHist(),x=h.find(y=>y.c===o.c&&y.ref===o.dt.ref);const rr={r:true,rd:Date.now(),par};if(x)Object.assign(x,rr);lset("caisse-retraits",h);
+  o.r=rr;b.closest("article").outerHTML=cmdHTML(o,i);kHistRendu();toast("Commande remise · le client est prévenu par e-mail","ok")}
+ catch(z){b.disabled=false;b.textContent="Marquer comme remise";$("kErr").textContent=z===1?"Le flux HelloAsso a refusé la demande (code de la caisse ?).":"L’e-mail n’est pas parti. Réessayez ou prévenez le comité."}};
+
+/* ==========================================================================
+   5. Clôture : Bilan › Comptage › Remise
+   ========================================================================== */
+const ZET=[["bilan","Bilan du jour"],["comptage","Comptage du tiroir"],["remise","Remise"]];
+let Z={et:"bilan"};
+function cloture(){Z={et:"bilan"};ecran("clo");zRendu()}
+function zCalc(){const o=cloJ(),v=ventesJour(),by=m=>v.filter(x=>x.m===m),som=a=>sum(a.map(x=>x.c));
+ const fond=totQ(o.fq)||o.f||0,esp=som(by("especes")),att=fond+esp,compte=totQ(o.q),ecart=compte-att;
+ const art={};v.forEach(x=>(x.l||[]).forEach(t=>{const m=/^(\d+) × (.*)$/.exec(t);if(m)art[m[2]]=(art[m[2]]||0)+ +m[1]}));
+ return{o,v,by,som,fond,esp,att,compte,ecart,art,compteFait:Object.values(o.q||{}).some(n=>n>0)}}
+function zRendu(){const i=ZET.findIndex(x=>x[0]===Z.et),R=zCalc();
+ $("zSteps").innerHTML=ZET.map(([k,n],j)=>`${j?'<span class="sep"></span>':""}<button type="button" class="st ${j===i?"cur":j<i?"done":""}" data-z="${k}"><span class="n">${j<i?"✓":j+1}</span><span>${n}</span></button>`).join("");
+ const nav=(prev,next,lib)=>`<div style="display:flex;gap:12px;margin-top:28px">${prev?`<button class="b b-g b-lg" type="button" data-z="${prev}">← Retour</button>`:""}<span style="flex:1"></span>${next?`<button class="b b-p b-lg" type="button" data-z="${next}">${lib} <kbd>↩</kbd></button>`:""}</div>`;
+ const B=$("zBody");
+ if(Z.et==="bilan"){const ch=R.by("cheque"),cb=R.by("cb");
+  B.innerHTML=`<h2 class="h1">Bilan du ${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",timeZone:"Europe/Paris"})}</h2><p class="lead">Ventes sur place enregistrées sur cet appareil.</p><div style="height:22px"></div>
+  <div class="grid2"><div class="card box"><h3>Par moyen de paiement</h3><table class="tb">${[["especes","Espèces"],["cb","Carte bancaire"],["cheque","Chèques"]].map(([k,n])=>`<tr><td>${n} <small style="color:var(--mut)">· ${R.by(k).length}</small></td><td class="r num">${eur(R.som(R.by(k)))}</td></tr>`).join("")}<tr class="t"><td>Total · ${R.v.length} vente${R.v.length>1?"s":""}</td><td class="r num">${eur(R.som(R.v))}</td></tr></table></div>
+  <div class="card box"><h3>Articles vendus</h3><table class="tb">${Object.entries(R.art).map(([n,q])=>`<tr><td>${esc(n)}</td><td class="r num">${q}</td></tr>`).join("")||`<tr><td style="color:var(--mut)">Aucun</td></tr>`}</table></div></div>
+  ${ch.length?`<div class="card box" style="margin-top:20px"><h3>Chèques à remettre · ${ch.length}</h3><table class="tb">${ch.map(x=>`<tr><td>${esc(x.n)} <small style="color:var(--mut)">· ${esc(x.ref)}</small></td><td class="r num">${eur(x.c)}</td></tr>`).join("")}</table></div>`:""}
+  ${cb.length?`<div class="card box" style="margin-top:20px"><h3>Paiements par carte · ${cb.length} <small style="color:var(--mut);font-weight:500">à rapprocher du relevé SumUp</small></h3><table class="tb">${cb.map(x=>`<tr><td>${heure(x.t)} · ${esc(x.n)} <small style="color:var(--mut)">· ${esc(x.tx||"sans terminal")}</small></td><td class="r num">${eur(x.c)}</td></tr>`).join("")}</table></div>`:""}
+  ${nav("",  "comptage","Compter le tiroir")}`}
+ else if(Z.et==="comptage"){B.innerHTML=`<h2 class="h1">Comptage du tiroir</h2><p class="lead">Comptez tout ce qu’il y a dans le tiroir, fond de caisse compris. Entrée ou ↓ passe à la ligne suivante, ⌘↩ affiche le résultat.</p><div style="height:22px"></div><div class="card box"><div id="zCpt"></div></div>${nav("bilan","remise","Voir le résultat")}`;
+  const o=cloJ();o.q=o.q||{};compteur($("zCpt"),o.q,q=>{const x=cloJ();x.q=q;cloSet(x)});setTimeout(()=>{const f=$("zCpt").querySelector("[data-i]");f&&f.focus()},30)}
+ else{const o=R.o,rem=Math.max(0,R.compte-(o.l||0));
+  B.innerHTML=`<h2 class="h1">Résultat et remise</h2><p class="lead">Contrôle du tiroir et espèces à remettre au trésorier.</p><div style="height:22px"></div>
+  <div class="grid2"><div>
+   ${!R.compteFait?`<div class="res ko"><div><b>Tiroir non compté</b><p>Revenez à l’étape « Comptage du tiroir ».</p></div></div>`:!R.ecart?`<div class="res ok"><div><b>Caisse juste ✓</b><p>Le tiroir correspond aux ventes en espèces.</p></div></div>`:`<div class="res ko"><div><b class="num">${R.ecart<0?"Il manque ":"Excédent de "}${eur(Math.abs(R.ecart))}</b><p>Recomptez, puis vérifiez les ventes en espèces dans le journal.</p></div></div>`}
+   <div class="card box" style="margin-top:16px"><table class="tb"><tr><td>Fond de caisse à l’ouverture</td><td class="r num">${eur(R.fond)}</td></tr><tr><td>Ventes en espèces</td><td class="r num">+ ${eur(R.esp)}</td></tr><tr><td>Attendu dans le tiroir</td><td class="r num">${eur(R.att)}</td></tr><tr class="t"><td>Compté</td><td class="r num">${eur(R.compte)}</td></tr></table></div></div>
+  <div><div class="card box"><label class="f"><span>Fond laissé pour le lendemain</span><input class="in num" id="zL" inputmode="decimal" placeholder="0" value="${o.l?(o.l/100).toFixed(2).replace(".",",").replace(/,00$/,""):""}"></label>
+   <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><label class="f"><span>Compté par</span><input class="in" id="zP1" value="${esc(o.p1||(SES&&SES.qui)||"")}"></label><label class="f"><span>Vérifié par</span><input class="in" id="zP2" value="${esc(o.p2||"")}"></label></div></div>
+   <div class="rem"><span>À remettre au trésorier</span><b class="num" id="zRem">${eur(rem)}</b></div></div></div>
+  <div style="display:flex;gap:12px;margin-top:28px"><button class="b b-g b-lg" type="button" data-z="comptage">← Retour</button><span style="flex:1"></span><button class="b b-lg" type="button" id="zPr">Imprimer le rapport</button><button class="b b-a b-lg" type="button" id="zFerme">Fermer la caisse</button></div>`;
+  const sv=()=>{const x=cloJ(),n=parseFloat(($("zL").value||"").replace(/\s|€/g,"").replace(",","."));x.l=isNaN(n)?0:Math.round(n*100);x.p1=$("zP1").value;x.p2=$("zP2").value;cloSet(x);$("zRem").textContent=eur(Math.max(0,totQ(x.q)-x.l))};
+  ["zL","zP1","zP2"].forEach(id=>$(id).oninput=sv);$("zPr").onclick=imprimer;
+  $("zFerme").onclick=async()=>{if(!(await confirmer("Fermer la caisse ?","Pensez à imprimer le rapport avant. Le prochain accès demandera une nouvelle ouverture (code, personne, fond).","Fermer la caisse")))return;
+   const x=cloJ();x.ferme=Date.now();cloSet(x);SES=null;lset("caisse-session",null);toast("Caisse fermée","ok");ouverture()}}}
+$("zSteps").onclick=e=>{const b=e.target.closest("[data-z]");if(b){Z.et=b.dataset.z;zRendu()}};
+$("zBody").addEventListener("click",e=>{const b=e.target.closest("[data-z]");if(b){Z.et=b.dataset.z;zRendu()}});
+function imprimer(){const R=zCalc(),o=R.o,L=(a,b)=>`<tr><td>${a}</td><td class="r">${b}</td></tr>`,D=DEN.filter(v=>(o.q||{})[v]);
+ $("print").innerHTML=`<h1>Téléthon 2026 à Luynes · Clôture de caisse</h1><p>Caisse centrale · ${new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long",year:"numeric",timeZone:"Europe/Paris"})} · imprimé à ${heure(Date.now())}${SES?" · caisse tenue par "+esc(SES.qui):""}</p>
+ <h2>Contrôle du tiroir</h2><table>${L("Fond de caisse à l’ouverture",eur(R.fond))}${L("Ventes en espèces",eur(R.esp))}${L("Attendu dans le tiroir",eur(R.att))}${L("Compté",eur(R.compte))}${L("<b>Écart</b>","<b>"+(R.ecart>0?"+":"")+eur(R.ecart)+"</b>")}${L("Fond laissé pour le lendemain",eur(o.l||0))}${L("<b>Espèces remises au trésorier</b>","<b>"+eur(Math.max(0,R.compte-(o.l||0)))+"</b>")}</table>
+ <h2>Comptage des espèces</h2><table><tr><th>Valeur</th><th class="r">Nombre</th><th class="r">Montant</th></tr>${D.map(v=>`<tr><td>${DL(v)}</td><td class="r">${o.q[v]}</td><td class="r">${eur(o.q[v]*v)}</td></tr>`).join("")}<tr><th colspan="2">Total compté</th><th class="r">${eur(R.compte)}</th></tr></table>
+ <h2>Ventes de la journée</h2><table>${L(R.v.length+" vente"+(R.v.length>1?"s":""),eur(R.som(R.v)))}${[["especes","Espèces"],["cb","Carte bancaire"],["cheque","Chèques"]].map(([k,n])=>L(n+" ("+R.by(k).length+")",eur(R.som(R.by(k))))).join("")}</table>
+ ${R.by("cheque").length?`<h2>Chèques</h2><table>${R.by("cheque").map(x=>L(esc(x.n)+" · "+esc(x.ref),eur(x.c))).join("")}</table>`:""}
+ ${R.by("cb").length?`<h2>Paiements par carte</h2><table>${R.by("cb").map(x=>L(heure(x.t)+" · "+esc(x.n)+" · "+esc(x.tx||"sans terminal"),eur(x.c))).join("")}</table>`:""}
+ <h2>Articles vendus</h2><table>${Object.entries(R.art).map(([n,q])=>L(esc(n),q)).join("")||L("Aucun","")}</table>
+ <div class="sig"><div>Compté par : ${esc(o.p1||"")}</div><div>Vérifié par : ${esc(o.p2||"")}</div></div>`;window.print()}
+
+/* ==========================================================================
+   Clavier
+   ========================================================================== */
+addEventListener("keydown",async e=>{if(document.querySelector("dialog[open]"))return;const t=e.target,tag=t.tagName,saisie=tag==="INPUT"||tag==="TEXTAREA",mod=e.metaKey||e.ctrlKey;
+ if(ECRAN==="acc"&&!saisie&&!mod){const k=e.key.toLowerCase();if(k==="e"||k==="v"){e.preventDefault();aller("vente")}else if(k==="r"){e.preventDefault();aller("commande")}else if(k==="c"){e.preventDefault();aller("cloture")}else if(k==="j"){e.preventDefault();journal()}return}
+ if(ECRAN==="ouv"&&e.key==="Enter"&&mod&&OUV.k===3){e.preventDefault();$("o3").requestSubmit();return}
+ if(ECRAN==="cmd"||ECRAN==="clo"){if(e.key==="Escape"){e.preventDefault();ecran("acc");return}
+  if(ECRAN==="clo"&&e.key==="Enter"&&(mod||!saisie)&&tag!=="BUTTON"){const n=ZET.findIndex(x=>x[0]===Z.et);if(n<2){e.preventDefault();Z.et=ZET[n+1][0];zRendu()}}return}
+ if(ECRAN!=="ven"||!V)return;
+ if(V.etape==="fin"){if(e.key==="Enter"){e.preventDefault();venteNouvelle()}else if(e.key==="Escape"){e.preventDefault();ecran("acc")}return}
+ if(V.busy)return;
+ if(e.key==="Enter"&&mod){e.preventDefault();$("vNext").click();return}
+ if(e.key==="Escape"){e.preventDefault();const i=ETAPES.findIndex(x=>x[0]===V.etape);if(i>0)vAller(ETAPES[i-1][0]);else if(await quitterVente())ecran("acc");return}
+ if(V.etape==="panier"&&!saisie&&!mod&&/^[1-8]$/.test(e.key)){e.preventDefault();const p=PR[+e.key-1];if(p)ajoute(p.k,e.altKey?-1:1);return}
+ if(V.etape==="reglement"&&!saisie&&!mod&&/^[1-3]$/.test(e.key)){e.preventDefault();choisir(["cb","especes","cheque"][+e.key-1]);return}
+ if(e.key==="Enter"&&tag!=="TEXTAREA"&&!e.shiftKey){
+  if(V.etape==="client"&&tag==="INPUT"){e.preventDefault();const o=["cPre","cNom","cMail"],i=o.indexOf(t.id);if(i>-1&&i<2&&!$(o[i+1]).value.trim()){$(o[i+1]).focus();return}vAller("reglement");return}
+  if(V.etape==="panier"){e.preventDefault();if(tag==="BUTTON")t.blur();vAller("client");return}
+  if(V.etape==="reglement"&&tag==="BUTTON"&&t.closest("#vBody")){e.preventDefault();t.blur()}}});
+addEventListener("beforeunload",e=>{if(ECRAN==="ven"&&V&&V.etape!=="fin"&&(V.busy||vNb())){e.preventDefault();e.returnValue=""}});
+
+/* ==========================================================================
+   Démarrage : ouverture si la caisse n'est pas ouverte aujourd'hui
+   ========================================================================== */
+if(SES&&SES.jour===auj()&&SES.code){ecran("acc");termEtat()}else{SES=null;lset("caisse-session",null);ouverture()}
 </script>
-<div id="clprint" aria-hidden="true"></div>
 </body>
 </html>
