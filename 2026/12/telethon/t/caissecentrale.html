@@ -344,7 +344,7 @@ async function enregistrer(){const m=t=>$("bm").textContent=t,code=$("code").val
   else if(r.status===400)m("Achat refusé par le flux : vérifiez les quantités, l’e-mail et les espèces."+deja);
   else if(r.status===502)m("Le mail n’a pas pu partir, l’achat n’est pas enregistré dans la boîte. "+(CARTE?deja.trim()+" Si ça ne passe toujours pas, notez la vente sur papier avec le n° de transaction "+(CARTE.code||"")+" et prévenez le comité.":"Notez-le sur papier et prévenez le comité."));
   else if(!r.ok||!d.envoye)m("Réponse inattendue. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja);
-  else{const ct=CARTE;vadd(d.ref,body,ct);carteSet(null);fin("Achat enregistré",`<p><span class="ref">${esc(d.ref||"")}</span></p>${ct?`<p class="carte-ok">✔ Carte débitée sur le terminal${ct.code?` · transaction ${esc(ct.code)}`:""}${ct.carte?` · •••• ${esc(ct.carte)}`:""}</p>`:""}<p>${body.mail?`Confirmation envoyée à <b>${esc(body.mail)}</b>, avec copie à la boîte du Téléthon.`:"Pas d’e-mail pour l’acheteur : le mail est parti uniquement dans la boîte du Téléthon."}</p><p>${esc(ML[M])} · <b>${eur(total())}</b>${M==="especes"?` · remis ${eur(remis())}, à rendre <b>${eur(remis()-total())}</b>`:""}</p>${M==="especes"&&remis()>total()?`<div class="rb">${puces(vget()[0].g)}</div>`:""}`)}}
+  else{const ct=CARTE;vadd(d.ref,body,ct);carteSet(null);fin("Achat enregistré",`<p><span class="ref">${esc(d.ref||"")}</span></p>${ct?`<p class="carte-ok">✔ Carte débitée sur le terminal${ct.code?` · transaction ${esc(ct.code)}`:""}${ct.carte?` · •••• ${esc(ct.carte)}`:""}</p>`:""}${ct&&ct.code&&body.mail?`<p id="rcu">⏳ Envoi du reçu de carte bancaire à <b>${esc(body.mail)}</b>…</p>`:""}<p>${body.mail?`Confirmation envoyée à <b>${esc(body.mail)}</b>, avec copie à la boîte du Téléthon.`:"Pas d’e-mail pour l’acheteur : le mail est parti uniquement dans la boîte du Téléthon."}</p><p>${esc(ML[M])} · <b>${eur(total())}</b>${M==="especes"?` · remis ${eur(remis())}, à rendre <b>${eur(remis()-total())}</b>`:""}</p>${M==="especes"&&remis()>total()?`<div class="rb">${puces(vget()[0].g)}</div>`:""}`);if(ct&&ct.code&&body.mail)recuCB(ct,body.mail,d.ref)}}
  catch(_){m("Pas de réponse du serveur. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja)}
  busy=false;$("bn").disabled=false;upd()}
 
@@ -352,9 +352,14 @@ async function enregistrer(){const m=t=>$("bm").textContent=t,code=$("code").val
    1. payer : le montant part sur le terminal ; 2. suivre : la page demande le résultat toutes les 2,5 s ;
    3. carte acceptée : la vente part au flux de la caisse avec le n° de transaction dans la note.
    La vente n’est jamais considérée comme payée sans la réponse « acceptée » de SumUp. */
-const tpPoste=o=>poste(SUMUP_URL,{code:$("code").value.trim(),...o},25000).then(async r=>{let d={};try{d=await r.json()}catch(_){}return{s:r.status,d}});
+const tpPoste=(o,ms)=>poste(SUMUP_URL,{code:$("code").value.trim(),...o},ms||25000).then(async r=>{let d={};try{d=await r.json()}catch(_){}return{s:r.status,d}});
 const dodo=ms=>new Promise(r=>setTimeout(r,ms));
 let TP=null;
+/* reçu de carte bancaire SumUp envoyé par mail à l’acheteur (copie cachée à la boîte du Téléthon) */
+async function recuCB(ct,mail,ref){const z=t=>{const e=$("rcu");if(e)e.innerHTML=t};
+ try{const r=await tpPoste({action:"recu",tx:ct.code,mail,ref:ref||ct.ref},100000);
+  z(r.d&&r.d.ok?`✔ Reçu de carte bancaire envoyé à <b>${esc(mail)}</b>.`:`⚠️ Le reçu de carte bancaire n’a pas pu être envoyé. Le paiement et la vente sont bien enregistrés ; le client peut demander son reçu au comité (transaction ${esc(ct.code)}).`)}
+ catch(_){z(`⚠️ Pas de réponse pour l’envoi du reçu de carte bancaire. Le paiement et la vente sont bien enregistrés (transaction ${esc(ct.code)}).`)}}
 function tpVue(cls,txt,det,bt){const s=$("tps");s.className="tps"+(cls?" "+cls:"");s.innerHTML=(cls==="att"?`<span class="sp" aria-hidden="true"></span>`:"")+esc(txt);
  $("tpdt").textContent=det||"";bt=bt||{};$("tpx").hidden=!bt.x;$("tpf").hidden=!bt.f;$("tpr").hidden=!bt.r;$("tpman").hidden=!bt.man;$("tpx").disabled=false}
 async function carte(){const T=total();
