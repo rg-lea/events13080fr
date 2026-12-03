@@ -145,6 +145,31 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
 #tpman{display:block;margin:6px auto 0}
 .btn-k{background:#fff;color:var(--ko);border:2px solid var(--ko)}
 .carte-ok{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#e8f5e9;color:var(--ok);font-weight:700}
+/* ---------- Ordinateur (MacBook Air, souris ou trackpad) : articles | ticket et acheteur | paiement ---------- */
+@media(min-width:1180px) and (hover:hover) and (pointer:fine){
+ .pos{grid-template-columns:minmax(0,1fr) clamp(720px,53vw,900px)}
+ .cat{padding:16px 20px 24px}.cg{margin-bottom:16px}.cg h2{margin-bottom:8px}
+ .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+ .tile{min-height:104px;padding:16px 14px 12px;border-radius:18px;cursor:pointer}.tile b{font-size:1.08rem}.tile small{font-size:.8rem}.tile .px{font-size:.98rem}
+ .tile:hover{transform:translateY(-2px);box-shadow:inset 0 7px 0 var(--t),0 10px 24px rgba(63,40,16,.13)}.tile:active{transform:scale(.97)}
+ .tkb{display:grid;grid-template-columns:1fr 1fr;padding:0;overflow:hidden}
+ .tkc{min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px 18px}
+ .tkc2{border-left:1px solid var(--line);background:#fffdf9}.tkc2>h3:first-child{margin-top:4px}
+ .tk h3{margin:14px 0 8px}
+ .st button{width:36px;height:36px;font-size:1.2rem;cursor:pointer}.st button:hover{background:var(--brand-soft)}
+ .seg button{padding:10px 6px;cursor:pointer}.seg button:hover{border-color:var(--brand)}.seg button span{font-size:1.4rem}
+ .dn{min-height:48px;cursor:pointer}.dn.pc{min-height:44px}.dn:hover{border-color:var(--ok)}.dens{gap:7px}
+ .rendu{padding:12px 14px}.rendu>span:first-child{white-space:nowrap}#rl{text-align:right}
+ .tile b{padding-right:34px}.tile .qb{top:8px;right:8px;min-width:30px;height:30px;line-height:30px;font-size:.95rem}
+ .lines li{gap:8px;padding:8px 0}.ld small{font-size:.8rem}
+ .hb,.btn,.lnk,.ntd summary,.dn,.x{cursor:pointer}.hb:hover{background:var(--brand-soft)}.hb.tpok:hover{background:#d7eed9}
+ .btn-p:hover{filter:brightness(1.07)}.btn-s:hover{filter:brightness(.97)}
+ .tkf{padding:12px 20px}.tkf .btn{min-height:54px}
+ .kb{display:inline-block;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font:600 .85rem/1 system-ui,sans-serif}
+ .kb[hidden]{display:none}
+ :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+ .cat,.tkc,.pgb{scrollbar-width:thin;scrollbar-color:rgba(95,68,37,.25) transparent}
+}
 @media(max-width:860px){.clg{grid-template-columns:1fr}}
 @media(max-width:1000px){.hbx{display:none}.brand span{display:none}}
 /* ---------- Écrans étroits (iPad mini en portrait, téléphone) : un seul volet, pied du ticket fixé en bas ---------- */
@@ -193,6 +218,7 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
 
  <aside class="tk" aria-label="Ticket en cours">
   <div class="tkb">
+   <div class="tkc tkc1">
    <div class="tkh"><h2>Ticket</h2><span class="nart" id="nart"></span><button class="lnk" type="button" id="rz" hidden>Tout effacer</button></div>
    <ul class="lines" id="lines"></ul>
 
@@ -200,7 +226,8 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
    <div class="dbl"><label>Prénom<input id="pre" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label><label>Nom<input id="nom" type="text" autocomplete="off" autocapitalize="words" enterkeyhint="next" /></label></div>
    <label>E-mail <small>(facultatif : sans adresse, seule la boîte du Téléthon reçoit le mail)</small><input id="mel" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" /></label>
    <details class="ntd" id="ntd"><summary>Ajouter une note</summary><textarea id="nt" maxlength="1000" placeholder="Par exemple : gratuité famille, remarque sur le paiement…"></textarea></details>
-
+   </div>
+   <div class="tkc tkc2">
    <h3>Paiement</h3>
    <div class="seg" role="group" aria-label="Moyen de paiement" id="seg"><button type="button" data-m="cb" aria-pressed="false"><span aria-hidden="true">💳</span>Carte</button><button type="button" data-m="especes" aria-pressed="false"><span aria-hidden="true">💶</span>Espèces</button><button type="button" data-m="cheque" aria-pressed="false"><span aria-hidden="true">🧾</span>Chèque</button></div>
    <div class="esp" id="esp" hidden>
@@ -210,8 +237,9 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
     <div class="dens pcs" id="pie"></div>
     <div class="eact"><button class="hb" type="button" id="ejuste">Compte juste</button><button class="hb" type="button" id="eclr" hidden>Recommencer</button></div>
    </div>
+   </div>
   </div>
-  <div class="tkf" data-clarity-mask="True"><p id="bm" role="alert"></p><div class="tot">Total <b id="bt">0 €</b></div><button class="btn btn-p" type="button" id="bn">Encaisser</button></div>
+  <div class="tkf" data-clarity-mask="True"><p id="bm" role="alert"></p><div class="tot">Total <b id="bt">0 €</b></div><button class="btn btn-p" type="button" id="bn">Encaisser</button><kbd class="kb" id="kb" hidden aria-hidden="true">⌘ ↩</kbd></div>
  </aside>
 </main>
 
@@ -413,6 +441,10 @@ async function tpEtat(){if(!SUMUP_URL||!$("code").value.trim()||document.visibil
 if(SUMUP_URL){$("tp0").hidden=false;$("tp0").onclick=tpEtat;setInterval(tpEtat,120000);document.addEventListener("visibilitychange",tpEtat);setTimeout(tpEtat,500);
  $("seg").addEventListener("click",e=>{if(e.target.closest("[data-m='cb']"))tpEtat()});$("cdf").addEventListener("submit",()=>setTimeout(tpEtat,50))}
 try{$("code").value=sessionStorage.getItem("caisse-code")||""}catch(_){}
+/* ordinateur : ⌘ Entrée (Ctrl Entrée sur PC) encaisse, sauf quand une fenêtre est ouverte */
+const ORDI=matchMedia("(min-width:1180px) and (hover:hover) and (pointer:fine)");
+const kbMaj=()=>{$("kb").hidden=!ORDI.matches;$("kb").textContent=/Mac/.test(navigator.platform)?"⌘ ↩":"Ctrl ↩"};kbMaj();ORDI.addEventListener?.("change",kbMaj);
+addEventListener("keydown",e=>{if(e.key!=="Enter"||!(e.metaKey||e.ctrlKey)||busy||document.querySelector("dialog[open]"))return;e.preventDefault();$("bn").click()});
 /* code caisse : demandé à l’ouverture, modifiable depuis l’en-tête (pastille 🔒) */
 const codeEtat=()=>{const ok=!!$("code").value.trim();$("cdpt").textContent=ok?"Code saisi":"Code caisse";$("cdp").classList.toggle("warn",!ok)};
 function codeOuvre(){if(!$("cdlg").open)$("cdlg").showModal();setTimeout(()=>$("code").focus(),50)}
