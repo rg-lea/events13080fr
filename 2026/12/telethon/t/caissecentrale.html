@@ -134,6 +134,17 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
 .clb ul{margin:4px 0 0;padding-left:18px}.cln{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.cln input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;font:inherit}
 #clprint{display:none}
 @media print{body{background:#fff!important}body>*:not(#clprint){display:none!important}#clprint{display:block;color:#000;font:11pt/1.45 Outfit,Arial,sans-serif}#clprint h1{font-size:16pt;margin:0 0 2pt}#clprint h2{font-size:12pt;margin:12pt 0 4pt;border-bottom:1px solid #999}#clprint table{width:100%;border-collapse:collapse}#clprint td,#clprint th{padding:2pt 4pt;border-bottom:1px solid #ddd;text-align:left}#clprint td.n,#clprint th.n{text-align:right}#clprint .sig{display:grid;grid-template-columns:1fr 1fr;gap:20pt;margin-top:24pt}#clprint .sig div{border-top:1px solid #000;padding-top:3pt;min-height:40pt}@page{margin:14mm}}
+/* ---------- Terminal de paiement SumUp ---------- */
+.hb.tpok{background:#e8f5e9;border-color:#b9dcbb}.hb.tpko{background:#fdecea;border-color:#f3c2bd}
+.tpm{margin:0 0 14px;text-align:center;font-size:3rem;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.tps{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;margin:0 0 10px!important;padding:14px 16px;border-radius:18px;background:var(--brand-soft);color:var(--ink);font-size:1.25rem;font-weight:700;text-align:center}
+.tps.ok{background:var(--ok);color:#fff}.tps.ko{background:var(--ko);color:#fff}
+.tps .sp{flex:none;width:24px;height:24px;border:3px solid rgba(47,36,24,.25);border-top-color:var(--ink);border-radius:50%;animation:tpr 0.9s linear infinite}
+@keyframes tpr{to{transform:rotate(360deg)}}
+.tpdt{color:var(--muted);text-align:center}.tpdt:empty{display:none}
+#tpman{display:block;margin:6px auto 0}
+.btn-k{background:#fff;color:var(--ko);border:2px solid var(--ko)}
+.carte-ok{margin:0 0 10px;padding:10px 14px;border-radius:14px;background:#e8f5e9;color:var(--ok);font-weight:700}
 @media(max-width:860px){.clg{grid-template-columns:1fr}}
 @media(max-width:1000px){.hbx{display:none}.brand span{display:none}}
 /* ---------- Écrans étroits (iPad mini en portrait, téléphone) : un seul volet, pied du ticket fixé en bas ---------- */
@@ -173,7 +184,7 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
 <header><div class="hbar">
  <a class="brand" href="/2026/12/telethon"><img class="logo" src="/files/logos/favicon.png" alt="Logo Luynes en Fêtes" /><span>Caisse centrale</span></a>
  <time class="clk" id="clk" aria-label="Heure actuelle"></time>
- <nav class="hact" aria-label="Outils de la caisse"><button class="hb" type="button" id="rc0" aria-label="Retrouver une commande"><span aria-hidden="true">🔎</span><span class="hbt">Retrouver<span class="hbx"> une commande</span></span></button><button class="hb" type="button" id="vh0" aria-label="Historique des ventes"><span aria-hidden="true">🧾</span><span class="hbt">Historique</span></button><button class="hb" type="button" id="cl0" aria-label="Clôture de caisse"><span aria-hidden="true">🧮</span><span class="hbt">Clôture</span></button><button class="hb" type="button" id="cdp" aria-label="Code caisse"><span aria-hidden="true">🔒</span><span class="hbt" id="cdpt">Code caisse</span></button></nav>
+ <nav class="hact" aria-label="Outils de la caisse"><button class="hb" type="button" id="rc0" aria-label="Retrouver une commande"><span aria-hidden="true">🔎</span><span class="hbt">Retrouver<span class="hbx"> une commande</span></span></button><button class="hb" type="button" id="vh0" aria-label="Historique des ventes"><span aria-hidden="true">🧾</span><span class="hbt">Historique</span></button><button class="hb" type="button" id="cl0" aria-label="Clôture de caisse"><span aria-hidden="true">🧮</span><span class="hbt">Clôture</span></button><button class="hb" type="button" id="tp0" hidden aria-label="État du terminal de paiement"><span aria-hidden="true">💳</span><span class="hbt" id="tp0t">Terminal</span></button><button class="hb" type="button" id="cdp" aria-label="Code caisse"><span aria-hidden="true">🔒</span><span class="hbt" id="cdpt">Code caisse</span></button></nav>
 </div></header>
 <div class="off" id="off" hidden role="status">📡 <b>Pas de connexion internet.</b> Les ventes ne peuvent pas être enregistrées pour l’instant : notez-les sur papier, ou attendez le retour du réseau.</div>
 
@@ -206,6 +217,8 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
 
 <dialog class="pg" id="cdlg" aria-labelledby="cdt"><div class="pgh"><h3 id="cdt">Code caisse</h3></div><form class="pgb" id="cdf"><p>Le mot de passe de la caisse, donné par le comité. Il reste enregistré sur cet appareil jusqu’à la fermeture de l’onglet.</p><input id="code" type="password" autocomplete="off" enterkeyhint="done" aria-label="Code caisse" /><div class="pgf"><button class="btn btn-p" type="submit">Valider</button></div></form></dialog>
 
+<dialog class="pg" id="tp" aria-labelledby="tpt"><div class="pgh"><h3 id="tpt">Paiement par carte</h3></div><div class="pgb"><div class="tpm" id="tpm"></div><p class="tps" id="tps" role="status" aria-live="polite"></p><p class="tpdt" id="tpdt"></p><button class="lnk" type="button" id="tpman" hidden>Le client a payé autrement : enregistrer en carte sans le terminal</button></div><div class="pgf"><button class="btn btn-k" type="button" id="tpx">Annuler le paiement</button><button class="btn btn-s" type="button" id="tpf" hidden>Fermer</button><button class="btn btn-p" type="button" id="tpr" hidden>Relancer sur le terminal</button></div></dialog>
+
 <dialog class="pg" id="dg" data-clarity-mask="True" aria-labelledby="dgt"><div class="pgh"><h3 id="dgt"></h3></div><div class="pgb" id="dgb"></div><div class="pgf"><button class="btn btn-p" type="button" id="dgx">Nouvel achat</button></div></dialog>
 
 
@@ -236,6 +249,8 @@ dialog.cld{width:min(980px,calc(100% - 24px))}
 const $=i=>document.getElementById(i);
 /* Adresse du flux « Caisse centrale » : à coller ici après l’import dans Power Automate (déclencheur HTTP, URL complète). */
 const API_URL="https://default403611541d9141c3b14ddd403256e1.be.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/20/workflows/479b49d7b0264fcf8a5e57d787ea1ab8/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=9R3upH13uaE-hoYwTkGswvgtUGUqNEcE5vdwoBhky-Q";
+/* Adresse du flux « Terminal SumUp » (déclencheur HTTP, URL complète). Vide : la carte s’encaisse sans le terminal, comme avant. */
+const SUMUP_URL="";
 const PR=[
 {id:"jeton",j:"tous",g:"jeton",n:"Jetons",d:"1 jeton = 1 €. Cafés, ballons sculptés (1 jeton), porte-clés (5 jetons). Valables les deux jours.",p:1,u:""},
 {id:"pass",j:"sam",g:"pass",n:"Samedi 5 décembre",d:"",p:10,u:" par participant"},
@@ -256,6 +271,10 @@ const poste=(url,obj,ms=25000)=>{const c=new AbortController(),t=setTimeout(()=>
  return fetch(url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(obj),signal:c.signal}).finally(()=>clearTimeout(t))};
 const reseau=()=>{$("off").hidden=navigator.onLine!==false};addEventListener("online",reseau);addEventListener("offline",reseau);
 let Q={},E={},M="",busy=false;
+/* paiement carte accepté sur le terminal mais vente pas encore enregistrée : le ticket est figé jusqu’à l’enregistrement */
+let CARTE=null;try{CARTE=JSON.parse(sessionStorage.getItem("caisse-carte")||"null")}catch(_){}
+const fige=()=>!!CARTE&&M==="cb"&&total()===CARTE.c;
+const carteSet=c=>{CARTE=c;try{c?sessionStorage.setItem("caisse-carte",JSON.stringify(c)):sessionStorage.removeItem("caisse-carte")}catch(_){}};
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const eur=c=>(c/100).toLocaleString("fr-FR",c%100?{minimumFractionDigits:2,maximumFractionDigits:2}:{})+" €";
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -279,8 +298,9 @@ function upd(){const T=total(),R=remis(),L=PR.filter(p=>Q[K(p)]),nb=sum(L.map(p=
  $("esp").hidden=M!=="especes";$("remis").textContent=eur(R);const short=R<T;$("rendu").classList.toggle("ko",short&&R>0);$("rendu").classList.toggle("ok",!short&&T>0);
  $("rb").innerHTML=!short&&R-T>0?aRendre(R-T):"";$("eclr").hidden=!R;
  $("rl").innerHTML=!R?"Touchez les billets et pièces reçus":short?"Il manque <b>"+eur(T-R)+"</b>":R===T?"<b>Compte juste</b>":"À rendre <b>"+eur(R-T)+"</b>";
- $("bn").textContent=T?"Encaisser "+eur(T):"Encaisser"}
+ $("bn").textContent=fige()?"Enregistrer la vente (carte payée)":T?"Encaisser "+eur(T):"Encaisser"}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||busy)return;
+ if(fige()&&(b.dataset.add||b.dataset.e||b.dataset.k||b.dataset.m||b.id==="ejuste"||b.id==="eclr")){$("bm").textContent="La carte est déjà débitée de "+eur(CARTE.c)+" : enregistrez la vente avant de modifier le ticket.";return}
  if(b.dataset.add){Q[b.dataset.add]=Math.min(99,(Q[b.dataset.add]||0)+1);$("bm").textContent="";b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");upd()}
  else if(b.dataset.e){E[b.dataset.e]=Math.min(999,(E[b.dataset.e]||0)+1);$("bm").textContent="";upd()}
  else if(b.id==="ejuste"){E={};let c=total();DEN.forEach(v=>{const n=Math.floor(c/v);if(n){E[v]=n;c-=n*v}});upd()}
@@ -298,25 +318,95 @@ function err(){const a=propre($("pre").value),n=propre($("nom").value);
  if(M==="especes"&&remis()<total())return "Le montant remis ("+eur(remis())+") est inférieur au total ("+eur(total())+").";return ""}
 function fin(t,h){$("dgt").textContent=t;$("dgb").innerHTML=h;if(!$("dg").open)$("dg").showModal()}
 function raz(){Q={};E={};M="";["pre","nom","mel","nt"].forEach(i=>$(i).value="");$("ntd").open=false;$("bm").textContent="";upd()}
-$("rz").onclick=()=>{if(!busy&&confirm("Effacer la saisie en cours ?"))raz()};
+$("rz").onclick=()=>{if(busy)return;
+ if(CARTE){if(confirm("Attention : la carte a déjà été débitée de "+eur(CARTE.c)+" sur le terminal"+(CARTE.code?" (transaction "+CARTE.code+")":"")+", et la vente n’est pas enregistrée.\n\nEffacer quand même ? Il faudra prévenir le comité.")){carteSet(null);raz()}return}
+ if(confirm("Effacer la saisie en cours ?"))raz()};
 $("dgx").onclick=()=>{$("dg").close();raz();window.scrollTo(0,0);$("cat").scrollTop=0};
 $("dg").addEventListener("cancel",e=>e.preventDefault());
-$("bn").onclick=async()=>{const m=t=>$("bm").textContent=t,e=err();if(e)return m(e);m("");
+$("bn").onclick=()=>{const m=t=>$("bm").textContent=t,e=err();if(e)return m(e);m("");
  if(!API_URL)return m("Le flux de la caisse n’est pas encore branché (voir API_URL dans la page).");
- const code=$("code").value.trim();try{sessionStorage.setItem("caisse-code",code)}catch(_){}
- const body={code,prenom:propre($("pre").value),nom:propre($("nom").value),mail:$("mel").value.trim(),note:$("nt").value.trim(),paiement:M,
+ try{sessionStorage.setItem("caisse-code",$("code").value.trim())}catch(_){}
+ if(CARTE&&(M!=="cb"||CARTE.c!==total()))return m("Une carte a déjà été débitée de "+eur(CARTE.c)+(CARTE.code?" (transaction "+CARTE.code+")":"")+" : le ticket doit faire exactement ce montant, en paiement « Carte ».");
+ if(M==="cb"&&SUMUP_URL&&!CARTE)return carte();
+ enregistrer()};
+/* envoi de la vente au flux « Caisse centrale » (mail de confirmation) */
+async function enregistrer(){const m=t=>$("bm").textContent=t,code=$("code").value.trim();
+ const tx=CARTE?["Payé par carte sur le terminal SumUp",CARTE.code?"transaction "+CARTE.code:"",CARTE.carte?"carte se terminant par "+CARTE.carte:""].filter(Boolean).join(", ")+".":"";
+ const nt=$("nt").value.trim(),note=tx?(nt?nt+"\n"+tx:tx):nt;
+ const body={code,prenom:propre($("pre").value),nom:propre($("nom").value),mail:$("mel").value.trim(),note,paiement:M,
   lignes:PR.filter(p=>Q[p.id+":"+p.j]).map(p=>({id:p.id,jour:p.j,qte:Q[p.id+":"+p.j]})),
   especes:M==="especes"?Object.entries(E).filter(x=>x[1]).map(([v,n])=>({v:+v,qte:n})):[]};
+ const deja=CARTE?" La carte est déjà débitée : touchez « Enregistrer la vente » pour réessayer, sans repasser la carte.":"";
  busy=true;$("bn").disabled=true;$("bn").textContent="Envoi en cours…";
  try{const r=await poste(API_URL,body);
   let d={};try{d=await r.json()}catch(_){}
-  if(r.status===403)m("Code caisse incorrect.");
-  else if(r.status===400)m("Achat refusé par le flux : vérifiez les quantités, l’e-mail et les espèces.");
-  else if(r.status===502)m("Le mail n’a pas pu partir, l’achat n’est pas enregistré dans la boîte. Notez-le sur papier et prévenez le comité.");
-  else if(!r.ok||!d.envoye)m("Réponse inattendue. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé.");
-  else{vadd(d.ref,body);fin("Achat enregistré",`<p><span class="ref">${esc(d.ref||"")}</span></p><p>${body.mail?`Confirmation envoyée à <b>${esc(body.mail)}</b>, avec copie à la boîte du Téléthon.`:"Pas d’e-mail pour l’acheteur : le mail est parti uniquement dans la boîte du Téléthon."}</p><p>${esc(ML[M])} · <b>${eur(total())}</b>${M==="especes"?` · remis ${eur(remis())}, à rendre <b>${eur(remis()-total())}</b>`:""}</p>${M==="especes"&&remis()>total()?`<div class="rb">${puces(vget()[0].g)}</div>`:""}`)}}
- catch(_){m("Pas de réponse du serveur. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé.")}
- busy=false;$("bn").disabled=false;upd()};
+  if(r.status===403)m("Code caisse incorrect."+deja);
+  else if(r.status===400)m("Achat refusé par le flux : vérifiez les quantités, l’e-mail et les espèces."+deja);
+  else if(r.status===502)m("Le mail n’a pas pu partir, l’achat n’est pas enregistré dans la boîte. "+(CARTE?deja.trim()+" Si ça ne passe toujours pas, notez la vente sur papier avec le n° de transaction "+(CARTE.code||"")+" et prévenez le comité.":"Notez-le sur papier et prévenez le comité."));
+  else if(!r.ok||!d.envoye)m("Réponse inattendue. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja);
+  else{const ct=CARTE;vadd(d.ref,body,ct);carteSet(null);fin("Achat enregistré",`<p><span class="ref">${esc(d.ref||"")}</span></p>${ct?`<p class="carte-ok">✔ Carte débitée sur le terminal${ct.code?` · transaction ${esc(ct.code)}`:""}${ct.carte?` · •••• ${esc(ct.carte)}`:""}</p>`:""}<p>${body.mail?`Confirmation envoyée à <b>${esc(body.mail)}</b>, avec copie à la boîte du Téléthon.`:"Pas d’e-mail pour l’acheteur : le mail est parti uniquement dans la boîte du Téléthon."}</p><p>${esc(ML[M])} · <b>${eur(total())}</b>${M==="especes"?` · remis ${eur(remis())}, à rendre <b>${eur(remis()-total())}</b>`:""}</p>${M==="especes"&&remis()>total()?`<div class="rb">${puces(vget()[0].g)}</div>`:""}`)}}
+ catch(_){m("Pas de réponse du serveur. Avant de recommencer, vérifiez dans la boîte du Téléthon si le mail est arrivé."+deja)}
+ busy=false;$("bn").disabled=false;upd()}
+
+/* ---- Terminal de paiement SumUp Solo (via le flux « Terminal SumUp ») ----
+   1. payer : le montant part sur le terminal ; 2. suivre : la page demande le résultat toutes les 2,5 s ;
+   3. carte acceptée : la vente part au flux de la caisse avec le n° de transaction dans la note.
+   La vente n’est jamais considérée comme payée sans la réponse « acceptée » de SumUp. */
+const tpPoste=o=>poste(SUMUP_URL,{code:$("code").value.trim(),...o},25000).then(async r=>{let d={};try{d=await r.json()}catch(_){}return{s:r.status,d}});
+const dodo=ms=>new Promise(r=>setTimeout(r,ms));
+let TP=null;
+function tpVue(cls,txt,det,bt){const s=$("tps");s.className="tps"+(cls?" "+cls:"");s.innerHTML=(cls==="att"?`<span class="sp" aria-hidden="true"></span>`:"")+esc(txt);
+ $("tpdt").textContent=det||"";bt=bt||{};$("tpx").hidden=!bt.x;$("tpf").hidden=!bt.f;$("tpr").hidden=!bt.r;$("tpman").hidden=!bt.man;$("tpx").disabled=false}
+async function carte(){const T=total();
+ busy=true;$("bn").disabled=true;$("bn").textContent="Paiement sur le terminal…";
+ const ref="TL"+new Date().toLocaleString("sv-SE",{timeZone:"Europe/Paris"}).replace(/\D/g,"").slice(2)+"-"+Math.random().toString(36).slice(2,6);
+ TP={ref,c:T,stop:false,annule:false};const me=TP;
+ $("tpm").textContent=eur(T);if(!$("tp").open)$("tp").showModal();
+ tpVue("att","Envoi du montant au terminal…","",{});
+ let r;try{r=await tpPoste({action:"payer",montant:T,ref})}catch(_){return tpFin("ko","Pas de réponse du flux du terminal.","Vérifiez la connexion internet, puis relancez. Rien n’a été débité.",true)}
+ if(r.s===403)return tpFin("ko","Code caisse incorrect.","",false);
+ if(!r.d.ok){const h=r.d.http,det=r.d.detail&&(r.d.detail.detail||r.d.detail.title||(r.d.detail.errors&&JSON.stringify(r.d.detail.errors)))||"";
+  return tpFin("ko",h===422||h===400?"Le terminal n’a pas pris le paiement.":"SumUp a refusé la demande"+(h?" ("+h+")":"")+".",
+   (h===422||h===400?"Le terminal est peut-être éteint, hors réseau ou déjà occupé par un autre paiement (attendre une minute). ":"")+"Rien n’a été débité."+(det?" Détail : "+det:""),true)}
+ me.ctid=r.d.ctid||"";me.chk=r.d.checkout||"";
+ tpVue("att","Présentez la carte sur le terminal","Le client paie sur le terminal SumUp. Cette fenêtre se met à jour toute seule.",{x:true});
+ const t0=Date.now();let rat=0,ok=null;
+ while(!me.stop){await dodo(2500);if(me.stop)return;
+  let s;try{s=await tpPoste({action:"suivre",checkout:me.chk,ctid:me.ctid});rat=0}catch(_){if(++rat===3)$("tpdt").textContent="Connexion instable, on réessaie… Ne repassez pas la carte.";continue}
+  if(s.s===403)return tpFin("ko","Code caisse incorrect.","",false);
+  const d=s.d||{},ck=(d.checkout||"").toLowerCase(),tr=(d.transaction||"").toUpperCase();
+  if(ck==="successful"||tr==="SUCCESSFUL"){
+   if(!d.code&&!ok){ok=Date.now();continue} /* on attend le n° de transaction quelques secondes */
+   if(!d.code&&Date.now()-ok<8000)continue;
+   if(d.montant!=null&&Math.round(d.montant*100)!==me.c){carteSet({c:me.c,code:d.code||"",carte:d.carte||"",ref:me.ref});return tpFin("ko","Montant débité différent du ticket !","Le terminal a débité "+eur(Math.round(d.montant*100))+" au lieu de "+eur(me.c)+". Prévenez le comité avant d’aller plus loin.",false)}
+   carteSet({c:me.c,code:d.code||"",carte:d.carte||"",ref:me.ref});
+   tpVue("ok","✔ Paiement accepté"+(d.carte?" · •••• "+d.carte:""),"Enregistrement de la vente…",{});
+   await dodo(900);if($("tp").open)$("tp").close();TP=null;return enregistrer()}
+  if(["failed","cancelled"].includes(ck)||["FAILED","CANCELLED"].includes(tr))
+   return tpFin("ko",me.annule?"Paiement annulé.":"Paiement refusé ou abandonné.","Rien n’a été débité. Vous pouvez relancer sur le terminal ou choisir un autre moyen de paiement.",true);
+  const min=(Date.now()-t0)/60000;
+  if(min>3&&!me.lent){me.lent=1;tpVue("att","Toujours en attente du terminal…","Regardez l’écran du terminal. Si le paiement y est accepté, cette fenêtre le verra. Ne repassez pas la carte.",{x:true})}}}
+function tpFin(cls,txt,det,relance){busy=false;$("bn").disabled=false;upd();if(TP)TP.stop=true;
+ tpVue(cls,txt,det,{f:true,r:relance,man:relance});return false}
+$("tp").addEventListener("cancel",e=>e.preventDefault());
+$("tpf").onclick=()=>{$("tp").close();TP=null};
+$("tpr").onclick=()=>{$("tp").close();TP=null;carte()};
+$("tpman").onclick=()=>{if(!confirm("Le client a vraiment payé "+eur(total())+" par carte autrement (sans ce terminal) ?\n\nLa vente sera enregistrée en « Carte bancaire » sans n° de transaction."))return;$("tp").close();TP=null;enregistrer()};
+$("tpx").onclick=async()=>{const me=TP;if(!me)return;if(!confirm("Annuler le paiement en cours sur le terminal ?"))return;
+ me.annule=true;$("tpx").disabled=true;tpVue("att","Annulation en cours…","L’annulation n’est possible que tant que le client n’a pas validé sa carte. Si le terminal accepte quand même le paiement, la vente sera enregistrée.",{});
+ try{await tpPoste({action:"annuler"})}catch(_){}
+ setTimeout(()=>{if(TP===me&&!me.stop){me.annule=true;tpVue("att","Annulation demandée…","Le terminal n’a pas encore confirmé. Regardez son écran ; si le client a déjà payé, la vente sera enregistrée.",{})}},20000)};
+/* pastille « Terminal » dans l’en-tête : prêt, occupé, hors ligne, batterie */
+async function tpEtat(){if(!SUMUP_URL||!$("code").value.trim()||document.visibilityState!=="visible")return;const b=$("tp0"),t=$("tp0t");
+ try{const r=await tpPoste({action:"etat"}),d=(r.d&&r.d.data)||{},on=d.status==="ONLINE",bat=d.battery_level!=null?Math.round(d.battery_level):null;
+  if(r.s===403){t.textContent="Terminal : code ?";b.className="hb tpko";return}
+  const occ=on&&d.state&&d.state!=="IDLE";
+  t.textContent=!r.d.ok?"Terminal ?":!on?"Terminal hors ligne":occ?"Terminal occupé":"Terminal prêt"+(bat!=null&&bat<25?" · "+bat+" %":"");
+  b.className="hb "+(!r.d.ok||!on?"tpko":bat!=null&&bat<25?"warn":"tpok");
+  b.title=[d.connection_type?"Réseau : "+d.connection_type:"",bat!=null?"Batterie : "+bat+" %":"",d.last_activity?"Dernière activité : "+new Date(d.last_activity).toLocaleTimeString("fr-FR",{timeZone:"Europe/Paris"}):""].filter(Boolean).join(" · ")}
+ catch(_){t.textContent="Terminal ?";b.className="hb tpko"}}
+if(SUMUP_URL){$("tp0").hidden=false;$("tp0").onclick=tpEtat;setInterval(tpEtat,120000);document.addEventListener("visibilitychange",tpEtat);setTimeout(tpEtat,500);
+ $("seg").addEventListener("click",e=>{if(e.target.closest("[data-m='cb']"))tpEtat()});$("cdf").addEventListener("submit",()=>setTimeout(tpEtat,50))}
 try{$("code").value=sessionStorage.getItem("caisse-code")||""}catch(_){}
 /* code caisse : demandé à l’ouverture, modifiable depuis l’en-tête (pastille 🔒) */
 const codeEtat=()=>{const ok=!!$("code").value.trim();$("cdpt").textContent=ok?"Code saisi":"Code caisse";$("cdp").classList.toggle("warn",!ok)};
@@ -333,6 +423,7 @@ addEventListener("beforeunload",e=>{if(!$("dg").open&&(busy||total()||$("pre").v
 let wl=null;const eveil=async()=>{try{if("wakeLock" in navigator&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null})}}catch(_){}};
 document.addEventListener("visibilitychange",eveil);addEventListener("pointerdown",eveil,{once:true});eveil();reseau();
 upd();
+if(CARTE)$("bm").textContent="Une carte a été débitée de "+eur(CARTE.c)+(CARTE.code?" (transaction "+CARTE.code+")":"")+" sans que la vente soit enregistrée : ressaisissez le même ticket en « Carte », puis touchez « Enregistrer la vente ». La carte ne sera pas redébitée.";
 /* horloge de la caisse (heure de Paris), mise à jour chaque seconde */
 (()=>{const c=$("clk"),f=()=>{const d=new Date();c.textContent=d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Europe/Paris"});c.dateTime=d.toISOString()};f();setInterval(f,1000);document.addEventListener("visibilitychange",f)})();
 
@@ -340,8 +431,8 @@ upd();
 const VK="caisse-ventes";
 const vget=()=>{try{const v=JSON.parse(localStorage.getItem(VK)||"[]");return Array.isArray(v)?v:[]}catch(_){return[]}};
 const vset=v=>{try{localStorage.setItem(VK,JSON.stringify(v))}catch(_){}};
-function vadd(ref,b){const lab=l=>{const p=PR.find(x=>x.id===l.id&&x.j===l.jour);return l.qte+" × "+(p?nomLong(p):l.id)};
- const v=vget();v.unshift({ref:ref||"",t:Date.now(),n:b.prenom+" "+b.nom,mail:b.mail,m:b.paiement,c:total(),r:b.paiement==="especes"?remis():0,e:b.paiement==="especes"?{...E}:undefined,g:b.paiement==="especes"&&remis()>total()?(rendreMap(remis()-total())||undefined):undefined,l:b.lignes.map(lab)});vset(v)}
+function vadd(ref,b,ct){const lab=l=>{const p=PR.find(x=>x.id===l.id&&x.j===l.jour);return l.qte+" × "+(p?nomLong(p):l.id)};
+ const v=vget();v.unshift({ref:ref||"",t:Date.now(),n:b.prenom+" "+b.nom,mail:b.mail,m:b.paiement,c:total(),r:b.paiement==="especes"?remis():0,e:b.paiement==="especes"?{...E}:undefined,g:b.paiement==="especes"&&remis()>total()?(rendreMap(remis()-total())||undefined):undefined,l:b.lignes.map(lab),tx:ct?(ct.code||"carte acceptée"):undefined});vset(v)}
 /* période affichée : la journée en cours (heure de Paris) ou tout l’historique de l’appareil */
 let VPER="jour";const jourDe=t=>new Date(t).toLocaleDateString("fr-CA",{timeZone:"Europe/Paris"});
 /* ---- Monnaie à rendre : quoi donner, en tenant compte de ce qui reste dans le tiroir ----
@@ -368,15 +459,15 @@ function vrender(){const v=vsel(),S=sum(v.map(x=>x.c)),by=k=>sum(v.filter(x=>x.m
  $("vs").innerHTML=v.length?`<div class="vsum"><p><b>${v.length} vente${v.length>1?"s":""} · ${eur(S)}</b><br>Espèces ${eur(by("especes"))} · Carte ${eur(by("cb"))} · Chèque ${eur(by("cheque"))}</p><p style="margin:8px 0 0;font-weight:600;color:var(--ink)">Articles vendus</p><ul>${Object.entries(art).map(([n,q])=>`<li>${q} × ${esc(n)}</li>`).join("")}</ul></div>`:`<p>Aucune vente ${VPER==="jour"?"aujourd’hui ":""}sur cet appareil.</p>`;
  $("vcsv").hidden=!v.length;
  $("vall").hidden=!v.length;
- $("vl").innerHTML=v.map(x=>`<li style="align-items:flex-start"><div style="flex:1"><b>${esc(x.ref)}</b> ${esc(x.n)} · ${eur(x.c)} · ${esc(ML[x.m]||"")}${x.m==="especes"&&x.r?` (remis ${eur(x.r)}, rendu ${eur(x.r-x.c)})`:""}<br><small>${new Date(x.t).toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${esc(x.l.join(", "))}</small></div><button class="x" type="button" data-vx="${x.i}" aria-label="Supprimer la vente ${esc(x.ref)}">×</button></li>`).join("")}
+ $("vl").innerHTML=v.map(x=>`<li style="align-items:flex-start"><div style="flex:1"><b>${esc(x.ref)}</b> ${esc(x.n)} · ${eur(x.c)} · ${esc(ML[x.m]||"")}${x.m==="especes"&&x.r?` (remis ${eur(x.r)}, rendu ${eur(x.r-x.c)})`:""}${x.tx?` · terminal ${esc(x.tx)}`:""}<br><small>${new Date(x.t).toLocaleString("fr-FR",{weekday:"short",hour:"2-digit",minute:"2-digit"})} · ${esc(x.l.join(", "))}</small></div><button class="x" type="button" data-vx="${x.i}" aria-label="Supprimer la vente ${esc(x.ref)}">×</button></li>`).join("")}
 $("vh0").onclick=()=>{vrender();$("vh").showModal()};$("vx").onclick=()=>$("vh").close();
 $("vh").addEventListener("click",e=>{const pe=e.target.closest("[data-per]");if(pe){VPER=pe.dataset.per;return vrender()}const x=e.target.closest("[data-vx]");
  if(x){if(!confirm("Supprimer cette vente de l’historique de l’appareil ?"))return;const v=vget();v.splice(+x.dataset.vx,1);vset(v);vrender()}
  else if(e.target.id==="vall"&&confirm("Supprimer tout l’historique des ventes ?")){vset([]);vrender()}});
 /* export CSV (Excel) des ventes affichées : pour le bilan ou la clôture de caisse */
 $("vcsv").onclick=()=>{const v=vsel(),q=x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"',ce=c=>(c/100).toFixed(2).replace(".",",");
- const L=[["Référence","Date","Heure","Acheteur","E-mail","Paiement","Total (€)","Remis (€)","Rendu (€)","Articles"].map(q).join(";")]
-  .concat(v.map(x=>{const d=new Date(x.t);return[x.ref,d.toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"}),d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}),x.n,x.mail,ML[x.m]||x.m,ce(x.c),x.m==="especes"?ce(x.r):"",x.m==="especes"?ce(x.r-x.c):"",(x.l||[]).join(" ; ")].map(q).join(";")}));
+ const L=[["Référence","Date","Heure","Acheteur","E-mail","Paiement","Total (€)","Remis (€)","Rendu (€)","Transaction SumUp","Articles"].map(q).join(";")]
+  .concat(v.map(x=>{const d=new Date(x.t);return[x.ref,d.toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"}),d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}),x.n,x.mail,ML[x.m]||x.m,ce(x.c),x.m==="especes"?ce(x.r):"",x.m==="especes"?ce(x.r-x.c):"",x.tx||"",(x.l||[]).join(" ; ")].map(q).join(";")}));
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));
  a.download="caisse-telethon-"+(VPER==="jour"?jourDe(Date.now()):"historique")+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
 /* ---- Clôture de caisse : comptage du tiroir, écart avec les ventes en espèces, récap imprimable (tout reste sur l’iPad) ---- */
