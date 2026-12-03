@@ -39,7 +39,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px
 /* ---------- Barre du haut ---------- */
 .top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:18px;height:var(--top);padding:0 20px;background:var(--ink);color:#fff}
 .top .lg{display:flex;align-items:center;gap:12px;min-width:0;border:0;background:none;color:#fff;padding:0;text-align:left}
-.top .lg img{width:32px;height:32px;border-radius:8px;background:#fff}
+.top .lg img{width:40px;height:40px;border-radius:50%;background:#fff;object-fit:contain}
 .top .lg b{display:block;font-size:15px;letter-spacing:-.01em}.top .lg small{display:block;color:#a8a29e;font-size:12px}
 .top .sp{flex:1}
 .chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid #3a3532;border-radius:99px;background:#26221f;color:#e7e5e4;font-size:13px;font-weight:600;white-space:nowrap}
@@ -92,7 +92,7 @@ textarea.in{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-s
 /* ---------- Ouverture ---------- */
 .ouv{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);min-height:100%}
 .ouv-l{display:flex;flex-direction:column;padding:48px 44px;background:#26221f;color:#e7e5e4}
-.ouv-l img{width:64px;height:64px;border-radius:16px;background:#fff}
+.ouv-l img{width:112px;height:112px;border-radius:50%;background:#fff;object-fit:contain}
 .ouv-l h1{margin:24px 0 6px;color:#fff;font-size:34px;line-height:1.1;letter-spacing:-.03em}
 .ouv-l p{margin:0;color:#a8a29e}
 .ouv-l ol{list-style:none;margin:44px 0 0;padding:0}
@@ -386,7 +386,7 @@ dialog::backdrop{background:rgba(28,25,23,.5);backdrop-filter:blur(3px)}
 
 <!-- ======================= Barre du haut ======================= -->
 <header class="top">
- <button class="lg" type="button" id="toHome" title="Accueil de la caisse"><img src="/files/logos/favicon.png" alt=""><span><b>Caisse centrale</b><small>Téléthon 2026 · Luynes</small></span></button>
+ <button class="lg" type="button" id="toHome" title="Accueil de la caisse"><img src="/files/logos/lef.jpeg" alt="Luynes en Fêtes"><span><b>Caisse centrale</b><small>Téléthon 2026 · Luynes</small></span></button>
  <div class="sp"></div>
  <span class="chip" id="cNet" title="Connexion internet"><i></i><span class="l">En ligne</span></span>
  <button class="chip" type="button" id="cTerm" hidden title="Terminal de paiement SumUp (cliquer pour actualiser)"><i></i><span id="cTermT">Terminal</span></button>
@@ -399,7 +399,7 @@ dialog::backdrop{background:rgba(28,25,23,.5);backdrop-filter:blur(3px)}
 <section class="scr" id="s-ouv">
  <div class="ouv">
   <aside class="ouv-l">
-   <img src="/files/logos/favicon.png" alt="">
+   <img src="/files/logos/lef.jpeg" alt="Luynes en Fêtes">
    <h1>Ouverture de la caisse</h1>
    <p id="ouvDate"></p>
    <ol id="ouvSteps"><li data-k="1"><span class="n">1</span>Code de la caisse</li><li data-k="2"><span class="n">2</span>Personne à la caisse</li><li data-k="3"><span class="n">3</span>Fond de caisse</li></ol>
