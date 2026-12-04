@@ -44,7 +44,14 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px
 .top .sp{flex:1}
 .chip{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border:1px solid #3a3532;border-radius:99px;background:#26221f;color:#e7e5e4;font-size:13px;font-weight:600;white-space:nowrap}
 .chip i{width:8px;height:8px;border-radius:50%;background:#78716c}
-.chip.ok i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}.chip.ko i{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}.chip.wa i{background:#f59e0b}
+.chip.ok i{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.18)}.chip.ko i{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.2)}.chip.wa i{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.2)}
+/* pastille du terminal : couleur pleine selon l'état */
+#cTerm{transition:background .25s,border-color .25s,color .25s}
+#cTerm.ok{background:#14532d;border-color:#15803d;color:#dcfce7}
+#cTerm.wa{background:#78350f;border-color:#b45309;color:#fef3c7}
+#cTerm.ko{background:#7f1d1d;border-color:#b91c1c;color:#fee2e2}
+#cTerm.wa i,#cTerm.pay i{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
 button.chip:hover{background:#322d2a}
 .clock{font-size:20px;font-weight:700;letter-spacing:-.02em;min-width:92px;text-align:right}
 
@@ -247,7 +254,7 @@ textarea.in{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-s
 .term h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}.term p{margin:0;color:var(--mut)}
 .term .sig{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600;color:var(--ink2)}
 .term .sig i{width:10px;height:10px;border-radius:50%;background:var(--mut2)}
-.term .sig.ok i{background:#22c55e}.term .sig.ko i{background:#ef4444}
+.term .sig.ok i{background:#22c55e}.term .sig.wa i{background:#f59e0b}.term .sig.wa{color:var(--wa)}.term .sig.ko i{background:#ef4444}
 .trk{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px;grid-column:1/-1}
 .trk div{position:relative;padding:14px 0 0;border-top:4px solid var(--line);color:var(--mut);font-weight:600;font-size:14px}
 .trk div.cur{border-color:var(--a);color:var(--ink)}.trk div.done{border-color:var(--ok);color:var(--ok)}.trk div.bad{border-color:var(--ko);color:var(--ko)}
@@ -786,7 +793,7 @@ function termHTML(){const T=vTot(),p=V.tp;
  if(fige())return `<div class="alert ok"><span>✓</span><div>Carte déjà débitée de ${eur(CARTE.c)}${CARTE.code?` · transaction ${esc(CARTE.code)}`:""}<p>Cliquez sur « Enregistrer la vente » : la carte ne sera pas redébitée.</p></div></div>`;
  if(!SUMUP_URL)return `<div class="term"><div><h3>Terminal de paiement</h3><p>Faites payer ${eur(T)} sur le terminal, puis encaissez.</p></div></div>`;
  const st=!p?"pret":p.st;
- const sig=TERM.ok===false?`<span class="sig ko"><i></i>Terminal injoignable</span>`:TERM.status==="OFFLINE"?`<span class="sig ko"><i></i>Terminal hors ligne</span>`:TERM.status==="ONLINE"?`<span class="sig ok"><i></i>Terminal prêt${TERM.bat!=null?` · batterie ${TERM.bat} %`:""}</span>`:`<span class="sig"><i></i>État du terminal…</span>`;
+ const sig=TERM.ok===false?`<span class="sig ko"><i></i>Terminal injoignable</span>`:TERM.status==="OFFLINE"?`<span class="sig ko"><i></i>Terminal hors ligne</span>`:TERM.status==="ONLINE"?TERM.state&&TERM.state!=="IDLE"?`<span class="sig wa"><i></i>${ETATS[TERM.state]||"Terminal occupé"} : attendez qu’il revienne à l’accueil</span>`:`<span class="sig ok"><i></i>Terminal prêt${TERM.bat!=null?` · batterie ${TERM.bat} %`:""}</span>`:`<span class="sig"><i></i>État du terminal…</span>`;
  const etapes=[["Montant envoyé",["envoi"],["attente","annul","ok"]],["Carte du client",["attente","annul"],["ok"]],["Paiement accepté",[],["ok"]]];
  const trk=st==="pret"?"":`<div class="trk">${etapes.map(([n,cur,done])=>`<div class="${done.includes(st)?"done":cur.includes(st)?"cur":st==="ko"&&n!=="Montant envoyé"?"bad":""}">${cur.includes(st)?'<span class="spin"></span> ':""}${n}</div>`).join("")}</div>`;
  const txt={pret:["Paiement par carte",`Cliquez sur « Envoyer ${eur(T)} au terminal » : le client paie sur le terminal SumUp.`],
@@ -797,16 +804,30 @@ function termHTML(){const T=vTot(),p=V.tp;
   ko:[p&&p.titre||"Paiement non abouti",p&&p.detail||"Rien n’a été débité."]}[st];
  const btn=st==="attente"?`<button class="b b-ko" type="button" data-t="annuler">Annuler le paiement</button>`:st==="ko"?`<button class="b" type="button" data-t="manuel">Payé sans le terminal…</button>`:"";
  return `<div class="term"><div><h3>${txt[0]}</h3><p>${esc(txt[1])}</p>${st==="pret"||st==="ko"?sig:""}</div><div>${btn}</div>${trk}</div>`}
-function termRedessine(){if(V&&V.etape==="reglement"&&V.m==="cb")$("rPanel").innerHTML=termHTML();if(V)bouton()}
-async function termEtat(){if(!SUMUP_URL||!code()||document.visibilityState!=="visible")return;
- try{const r=await post(SUMUP_URL,{code:code(),action:"etat"}),d=(r.d&&r.d.data)||{};
-  TERM={ok:r.s!==403&&!!r.d.ok,status:d.status||"",state:d.state||"",bat:d.battery_level!=null?Math.round(d.battery_level):null}}
+function termRedessine(){if(V&&V.etape==="reglement"&&V.m==="cb")$("rPanel").innerHTML=termHTML();if(V)bouton();termPastille();
+ if(V&&V.tp&&(V.tp.st==="ko"||V.tp.st==="ok")&&!V.tp.relu){V.tp.relu=1;setTimeout(termEtat,1500)}}
+/* état du terminal : vert = prêt, orange = occupé ou batterie faible, rouge = hors ligne ou injoignable */
+const ETATS={WAITING_FOR_CARD:"Attente de la carte",WAITING_FOR_PIN:"Saisie du code",WAITING_FOR_SIGNATURE:"Signature",SELECTING_TIP:"Choix du pourboire",UPDATING_FIRMWARE:"Mise à jour du terminal"};
+let termEnCours=false;
+function termPastille(){const c=$("cTerm");if(!SUMUP_URL||!code()){c.hidden=true;return}c.hidden=false;
+ const p=V&&V.tp&&["envoi","attente","annul","ok"].includes(V.tp.st),on=TERM.ok&&TERM.status==="ONLINE",bas=TERM.bat!=null&&TERM.bat<25;
+ let k,t;
+ if(TERM.ok==null){k="";t="Terminal…"}
+ else if(p){k="wa pay";t=V.tp.st==="annul"?"Annulation…":V.tp.st==="ok"?"Paiement accepté":"Paiement en cours"}
+ else if(TERM.ok===false){k="ko";t=TERM.code403?"Terminal : code refusé":"Terminal injoignable"}
+ else if(!on){k="ko";t="Terminal hors ligne"}
+ else if(TERM.state&&TERM.state!=="IDLE"){k="wa";t=ETATS[TERM.state]||"Terminal occupé"}
+ else{k=bas?"wa":"ok";t="Terminal prêt"+(bas?" · batterie "+TERM.bat+" %":"")}
+ c.className="chip "+k;$("cTermT").textContent=t;
+ c.title=[TERM.bat!=null?"Batterie : "+TERM.bat+" %":"",TERM.conn?"Réseau : "+TERM.conn:"","Cliquer pour actualiser"].filter(Boolean).join(" · ")}
+async function termEtat(){if(!SUMUP_URL||!code()||document.visibilityState!=="visible"||termEnCours)return;termEnCours=true;
+ try{const r=await post(SUMUP_URL,{code:code(),action:"etat"},12000),d=(r.d&&r.d.data)||{};
+  TERM={ok:r.s!==403&&!!r.d.ok,code403:r.s===403,status:d.status||"",state:d.state||"",conn:d.connection_type||"",bat:d.battery_level!=null?Math.round(d.battery_level):null}}
  catch(_){TERM={ok:false}}
- const c=$("cTerm"),on=TERM.ok&&TERM.status==="ONLINE";c.hidden=false;
- c.className="chip "+(!on?"ko":TERM.bat!=null&&TERM.bat<25?"wa":"ok");
- $("cTermT").textContent=!TERM.ok?"Terminal ?":!on?"Terminal hors ligne":TERM.state&&TERM.state!=="IDLE"?"Terminal occupé":"Terminal prêt"+(TERM.bat!=null&&TERM.bat<25?" · "+TERM.bat+" %":"");
+ termEnCours=false;termPastille();
  if(V&&V.etape==="reglement"&&V.m==="cb"&&(!V.tp||V.tp.st==="ko"))termRedessine()}
-$("cTerm").onclick=termEtat;setInterval(termEtat,120000);document.addEventListener("visibilitychange",termEtat);
+/* actualisation : toutes les 10 secondes quand la page est affichée, et tout de suite après chaque événement (paiement, annulation, retour sur la page) */
+$("cTerm").onclick=termEtat;setInterval(termEtat,10000);document.addEventListener("visibilitychange",termEtat);addEventListener("focus",termEtat);
 async function termAction(a){
  if(a==="annuler"){const p=V.tp;if(!p||p.st!=="attente")return;if(!(await confirmer("Annuler le paiement sur le terminal ?","Possible tant que le client n’a pas validé sa carte.","Annuler le paiement",true)))return;
   p.annule=true;p.st="annul";termRedessine();try{await post(SUMUP_URL,{code:code(),action:"annuler"})}catch(_){}}
