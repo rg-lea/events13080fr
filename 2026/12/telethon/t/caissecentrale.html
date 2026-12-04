@@ -748,12 +748,14 @@ function panneau(){const T=vTot();
  if(V.m==="cb")return termHTML();
  return ""}
 function reglementLier(){bouton();if(V.m==="especes")especesMaj()}
-$("vBody").addEventListener("click",e=>{if(V.etape!=="reglement"||V.busy)return;
+$("vBody").addEventListener("click",e=>{if(V.etape!=="reglement")return;
+ /* les boutons du terminal (annuler, payé sans le terminal) restent actifs pendant un paiement en cours */
+ const t=e.target.closest("[data-t]");if(t){termAction(t.dataset.t);return}
+ if(V.busy)return;
  const m=e.target.closest("[data-m]");if(m&&!m.disabled){choisir(m.dataset.m);return}
  const d=e.target.closest("[data-e]");if(d){V.e[d.dataset.e]=Math.min(999,(V.e[d.dataset.e]||0)+1);especesMaj();return}
  if(e.target.id==="eJuste"){V.e={};let c=vTot();DEN.forEach(v=>{const n=Math.floor(c/v);if(n){V.e[v]=n;c-=n*v}});especesMaj();return}
- if(e.target.id==="eRaz"){V.e={};especesMaj();return}
- const t=e.target.closest("[data-t]");if(t)termAction(t.dataset.t)});
+ if(e.target.id==="eRaz"){V.e={};especesMaj()}});
 $("vBody").addEventListener("change",e=>{const c=e.target.dataset.c;if(c){V.chk[c]=e.target.checked;bouton()}});
 function choisir(m){if(fige()&&m!=="cb")return;V.m=m;if(m!=="especes")V.e={};$("vMsg").textContent="";$("vBody").innerHTML=reglementHTML();reglementLier();recap();if(m==="cb")termEtat()}
 function especesMaj(){const T=vTot(),R=vRemis();
