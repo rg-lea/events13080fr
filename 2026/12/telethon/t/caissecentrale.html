@@ -50,7 +50,7 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px
 #cTerm.ok{background:#14532d;border-color:#15803d;color:#dcfce7}
 #cTerm.wa{background:#78350f;border-color:#b45309;color:#fef3c7}
 #cTerm.ko{background:#7f1d1d;border-color:#b91c1c;color:#fee2e2}
-#cTerm.wa i,#cTerm.pay i{animation:pulse 1.2s ease-in-out infinite}
+#cTerm.wa i,#cTerm.encours i{animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.35}}
 button.chip:hover{background:#322d2a}
 .clock{font-size:20px;font-weight:700;letter-spacing:-.02em;min-width:92px;text-align:right}
@@ -813,7 +813,7 @@ function termPastille(){const c=$("cTerm");if(!SUMUP_URL||!code()){c.hidden=true
  const p=V&&V.tp&&["envoi","attente","annul","ok"].includes(V.tp.st),on=TERM.ok&&TERM.status==="ONLINE",bas=TERM.bat!=null&&TERM.bat<25;
  let k,t;
  if(TERM.ok==null){k="";t="Terminal…"}
- else if(p){k="wa pay";t=V.tp.st==="annul"?"Annulation…":V.tp.st==="ok"?"Paiement accepté":"Paiement en cours"}
+ else if(p){k="wa encours";t=V.tp.st==="annul"?"Annulation…":V.tp.st==="ok"?"Paiement accepté":"Paiement en cours"}
  else if(TERM.ok===false){k="ko";t=TERM.code403?"Terminal : code refusé":"Terminal injoignable"}
  else if(!on){k="ko";t="Terminal hors ligne"}
  else if(TERM.state&&TERM.state!=="IDLE"){k="wa";t=ETATS[TERM.state]||"Terminal occupé"}
