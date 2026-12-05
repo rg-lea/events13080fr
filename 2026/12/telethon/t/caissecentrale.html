@@ -215,6 +215,9 @@ textarea.in{height:auto;min-height:84px;padding:12px 16px;resize:vertical;font-s
 /* client */
 .frm{max-width:680px}
 .frm .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sug{margin:-6px 0 18px}.sug:empty{display:none}.sug>p{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--ink2)}
+.sug button{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:0 0 8px;padding:8px 14px;border:1px solid var(--line2);border-radius:12px;background:#fff;text-align:left;font:inherit;color:var(--ink)}
+.sug button:active{background:var(--bg)}.sug b{font-size:16px}.sug small{display:block;color:var(--mut);font-size:13px}.sug i{margin-left:auto;font-style:normal;color:var(--a-d);font-weight:700;font-size:14px;white-space:nowrap}
 .frm details summary{cursor:pointer;color:var(--a-d);font-weight:600;margin:4px 0 12px}
 
 /* règlement */
@@ -735,8 +738,24 @@ $("vBody").addEventListener("click",e=>{if(V.busy)return;const q=e.target.closes
 function clientHTML(){return `<div class="frm"><h2 class="h1">Qui paie ?</h2><p class="lead">Le mail de confirmation est envoyé à l’acheteur s’il donne son adresse ; sinon, seule la boîte du Téléthon le reçoit.</p><div style="height:26px"></div>
  <div class="two"><label class="f"><span>Prénom</span><input class="in" id="cPre" autocomplete="off" autocapitalize="words" value="${esc(V.pre)}"></label><label class="f"><span>Nom</span><input class="in" id="cNom" autocomplete="off" autocapitalize="words" value="${esc(V.nom)}"></label></div>
  <label class="f"><span>E-mail <small>· facultatif</small></span><input class="in" id="cMail" type="email" inputmode="email" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(V.mail)}"></label>
+ <div class="sug" id="cSug" aria-live="polite"></div>
  <details ${V.note?"open":""}><summary>Ajouter une note</summary><textarea class="in" id="cNote" maxlength="900" placeholder="Par exemple : gratuité famille, remarque sur le paiement…">${esc(V.note)}</textarea></details></div>`}
-function clientLier(){const m={cPre:"pre",cNom:"nom",cMail:"mail",cNote:"note"};Object.keys(m).forEach(id=>$(id).oninput=e=>{V[m[id]]=e.target.value;$("vMsg").textContent="";recap()});
+/* Acheteurs déjà passés à cette caisse (historique de cet iPad) : on tape quelques lettres du prénom, du nom ou de l’e-mail, on touche la bonne personne */
+const sansAcc=x=>String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+function clientsConnus(){const M=new Map();
+ ventes().forEach(v=>{let pre=v.p,nom=v.no;if(pre==null){const t=String(v.n||"").trim().split(/\s+/);pre=t.shift()||"";nom=t.join(" ")}
+  if(!pre&&!nom&&!v.mail)return;const k=v.mail?sansAcc(v.mail):sansAcc(pre+" "+nom),c=M.get(k);
+  if(c){c.nb++;if(!c.mail&&v.mail)c.mail=v.mail}else M.set(k,{pre,nom,mail:v.mail||"",nb:1,t:v.t})});
+ return[...M.values()].sort((a,b)=>b.t-a.t)}
+function clientSug(){const z=$("cSug");if(!z)return;const mots=sansAcc([V.pre,V.nom,V.mail].join(" ")).split(/[\s@.\-_']+/).filter(Boolean);
+ if(!mots.length||mots.join("").length<2){z.innerHTML="";return}
+ const L=clientsConnus().filter(c=>{const champs=sansAcc(c.pre+" "+c.nom+" "+c.mail).split(/[\s@.\-_']+/);return mots.every(m=>champs.some(w=>w.startsWith(m)))})
+  .filter(c=>!(sansAcc(c.pre)===sansAcc(V.pre)&&sansAcc(c.nom)===sansAcc(V.nom)&&sansAcc(c.mail)===sansAcc(V.mail))).slice(0,4);
+ const quand=t=>jourDe(t)===auj()?"à "+heure(t):new Date(t).toLocaleDateString("fr-FR",{weekday:"long",timeZone:"Europe/Paris"});
+ z.innerHTML=L.length?`<p>Déjà passé${L.length>1?"s":""} à la caisse :</p>`+L.map((c,i)=>`<button type="button" data-cl="${i}"><span><b>${esc((c.pre+" "+c.nom).trim()||c.mail)}</b><small>${esc(c.mail||"sans e-mail")} · ${c.nb} passage${c.nb>1?"s":""}, dernier ${quand(c.t)}</small></span><i>Reprendre</i></button>`).join(""):"";
+ z.onclick=e=>{const b=e.target.closest("[data-cl]");if(!b)return;const c=L[+b.dataset.cl];V.pre=c.pre;V.nom=c.nom;V.mail=c.mail;
+  $("cPre").value=c.pre;$("cNom").value=c.nom;$("cMail").value=c.mail;z.innerHTML="";$("vMsg").textContent="";recap()}}
+function clientLier(){const m={cPre:"pre",cNom:"nom",cMail:"mail",cNote:"note"};Object.keys(m).forEach(id=>$(id).oninput=e=>{V[m[id]]=e.target.value;$("vMsg").textContent="";recap();if(id!=="cNote")clientSug()});
  $(["cPre","cNom"].find(i=>!$(i).value.trim())||"cMail").focus()}
 
 /* --- règlement --- */
@@ -876,7 +895,7 @@ async function enregistrer(){const ct=CARTE&&fige()?CARTE:null,T=vTot();
  /* vente enregistrée */
  const R=vRemis(),rend=V.m==="especes"&&R>T?rendreMap(R-T).m:null;
  const lab=l=>{const p=PR.find(x=>x.id===l.id&&x.j===l.jour);return l.qte+" × "+(p?nomLong(p):l.id)};
- const v=ventes();v.unshift({ref:r.d.ref||"",t:Date.now(),n:body.prenom+" "+body.nom,mail:body.mail,m:V.m,c:T,r:V.m==="especes"?R:0,e:V.m==="especes"?{...V.e}:undefined,g:rend||undefined,l:body.lignes.map(lab),tx:ct?(ct.code||"carte acceptée"):undefined,qui:SES&&SES.qui});lset("caisse-ventes",v);
+ const v=ventes();v.unshift({ref:r.d.ref||"",t:Date.now(),n:body.prenom+" "+body.nom,p:body.prenom,no:body.nom,mail:body.mail,m:V.m,c:T,r:V.m==="especes"?R:0,e:V.m==="especes"?{...V.e}:undefined,g:rend||undefined,l:body.lignes.map(lab),tx:ct?(ct.code||"carte acceptée"):undefined,qui:SES&&SES.qui});lset("caisse-ventes",v);
  carteSet(null);finVente({ref:r.d.ref,T,R,rend,ct,mail:body.mail,m:V.m})}
 
 /* --- vente terminée --- */
