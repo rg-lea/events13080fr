@@ -406,7 +406,14 @@ fieldset.acc{border:0;padding:0;margin:0 0 12px;min-width:0}fieldset.acc legend{
 
 /* ---------- 15. Page de fin (à partir du dimanche 6 décembre, 19h) ---------- */
 .hero.merci{position:relative;top:auto!important}.merci[hidden]{display:none}
-html.fin main>section:not(#merci),html.fin .fab,html.fin .sw,html.fin nav,html.fin .burger,html.fin .live,html.fin .reprise,html.fin .ft .ftg>div:nth-child(2),html.fin .ft a[href$=".ics"]{display:none!important}
+html:not(.fin) #gagnants{display:none}
+.tkgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:0 0 26px;padding:0;list-style:none}
+.tkg{position:relative;display:flex;align-items:center;justify-content:center;height:76px;border-radius:12px;background:linear-gradient(180deg,#f19a8a 0 34%,#e8432f 34%);color:#fff;box-shadow:0 8px 20px rgba(232,67,47,.22);-webkit-mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.tkg span{font-size:1.45rem;font-weight:800;letter-spacing:.12em;text-shadow:0 1px 2px rgba(0,0,0,.2)}.tkg.ok{outline:4px solid var(--brand);outline-offset:3px;animation:tkp .9s ease 2}
+@keyframes tkp{50%{transform:scale(1.06)}}
+.tkv{max-width:460px}.tkv label{display:block;margin:0 0 8px;font-weight:700;color:var(--ink)}.tkv div{display:flex;gap:10px}.tkv input{flex:1;min-width:0;height:50px;padding:0 16px;border:1px solid var(--line);border-radius:14px;font:inherit;font-size:1.15rem;letter-spacing:.08em}
+#tkr{min-height:1.4em;margin:10px 0 0;font-weight:700}#tkr.ok{color:#1f7a3a}#tkr.ko{color:var(--muted)}
+html.fin main>section:not(#merci):not(#gagnants):not(#organisations):not(#contact),html.fin .fab,html.fin .sw,html.fin nav,html.fin .burger,html.fin .live,html.fin .reprise,html.fin .ft .ftg>div:nth-child(2),html.fin .ft a[href$=".ics"]{display:none!important}
 
 /* ---------- 16. Responsive ---------- */
 @media(max-width:1000px){.logos{--n:4}.kgrid{grid-template-columns:repeat(2,1fr)}.kgrid3{grid-template-columns:1fr 1fr}.kgrid3 .kp:last-child{grid-column:1/-1}}
@@ -508,6 +515,12 @@ html.fin main>section:not(#merci),html.fin .fab,html.fin .sw,html.fin nav,html.f
  <div class="hcta"><a class="btn btn-p" href="https://mapage.telethon.fr/animation/13080-2026" target="_blank" rel="noopener noreferrer">Soutenir l’AFM-Téléthon</a><a class="btn btn-w" href="https://forms.13080.fr/diffusion/2021/05/newsletter/#luynois" target="_blank" rel="noopener noreferrer">S’inscrire à la newsletter</a></div>
 </div></section>
 
+<section class="sec" id="gagnants"><div class="container">
+ <h2>Tombola : les numéros gagnants</h2>
+ <p class="lead">Tirage du dimanche 6 décembre. Vous avez l’un de ces tickets ? Contactez le comité des fêtes, ticket en main, pour récupérer votre lot.</p>
+ <ul class="tkgs" id="tkgs"><li class="tkg"><span class="num">012473</span></li><li class="tkg"><span class="num">012486</span></li><li class="tkg"><span class="num">012699</span></li><li class="tkg"><span class="num">012713</span></li><li class="tkg"><span class="num">012727</span></li><li class="tkg"><span class="num">012741</span></li><li class="tkg"><span class="num">012780</span></li><li class="tkg"><span class="num">012802</span></li><li class="tkg"><span class="num">012811</span></li></ul>
+ <form class="tkv" id="tkv" autocomplete="off"><label for="tkn">Vérifier mon ticket</label><div><input id="tkn" inputmode="numeric" maxlength="6" placeholder="Ex. 012345"><button class="btn btn-p" type="submit">Vérifier</button></div><p id="tkr" role="status"></p></form>
+</div></section>
 <section class="sec" id="programme"><div class="container">
  <h2>Le programme</h2>
  <p class="lead">Deux jours d’animations à l’Espace Ughetti. Touchez un jour pour voir toutes ses activités.</p>
@@ -644,8 +657,8 @@ html.fin main>section:not(#merci),html.fin .fab,html.fin .sw,html.fin nav,html.f
 </div></section>
 
 <section class="sec" id="organisations"><div class="container">
- <h2>Organisations</h2>
- <p class="lead">Elles se mobilisent pour le Téléthon, au profit de l’AFM-Téléthon.</p>
+ <h2 data-fin="Merci à nos partenaires">Organisations</h2>
+ <p class="lead" data-fin="Organisateurs, associations et partenaires : merci à toutes celles et ceux qui se sont mobilisés pour ce Téléthon, au profit de l’AFM-Téléthon.">Elles se mobilisent pour le Téléthon, au profit de l’AFM-Téléthon.</p>
  <div class="orgs">
   <a class="org org-1" href="https://www.luynesenfetes.fr" target="_blank" rel="noopener noreferrer"><small>Organisateur</small><img src="/files/logos/lef.jpeg" alt="Logo Luynes en Fêtes" /><b>Luynes en Fêtes</b></a>
   <a class="org" href="https://aixenprovence.fr" target="_blank" rel="noopener noreferrer"><small>Soutien institutionnel</small><img src="https://www.aixenprovence.fr/local/cache-vignettes/L1199xH630/f39fc0207b50495515902f20e30b1b-15bea.png" alt="Logo Ville d’Aix-en-Provence" /><b>Ville d’Aix-en-Provence</b></a>
@@ -682,7 +695,7 @@ html.fin main>section:not(#merci),html.fin .fab,html.fin .sw,html.fin nav,html.f
 
 <section class="sec" id="contact"><div class="container">
  <div class="contact">
-  <div><h2>Une question ?</h2><p>Écrivez au comité des fêtes pour un renseignement ou pour donner un coup de main.</p></div>
+  <div><h2 data-fin="Un ticket gagnant ?">Une question ?</h2><p data-fin="Écrivez ou appelez le comité des fêtes pour récupérer votre lot.">Écrivez au comité des fêtes pour un renseignement ou pour donner un coup de main.</p></div>
   <div class="cbtns"><button class="btn btn-p" type="button" id="wr">Écrire au comité</button><button class="btn btn-s" type="button" id="sh">Afficher l’adresse e-mail</button><a class="btn btn-s" id="tel" href="tel:+33670761026">Appeler le 06 70 76 10 26</a><div id="msg" role="status"></div></div>
  </div>
 </div></section>
@@ -1062,7 +1075,7 @@ function live(){const n=now();if(n<DEB||n>=FINP){W.hidden=true;return}
  o+=`<div class="lva">${pd?`<button type="button" data-lvday="${pd}">Programme du ${JN[pd].split(" ")[0]}</button>`:""}</div>`;
  W.innerHTML=o;W.hidden=false}
 W.addEventListener("click",e=>{const b=e.target.closest("[data-lvday]");if(b)openDay(b.dataset.lvday)});
-function fin(){if(now()<FINP)return false;if(!document.documentElement.classList.contains("fin")){document.documentElement.classList.add("fin");$("merci").hidden=false;if(bw.open)bw.close();if(dlg.open)dlg.close();scrollTo(0,0)}return true}
+function fin(){if(now()<FINP)return false;if(!document.documentElement.classList.contains("fin")){document.documentElement.classList.add("fin");$("merci").hidden=false;document.querySelectorAll("[data-fin]").forEach(e=>e.textContent=e.dataset.fin);if(bw.open)bw.close();if(dlg.open)dlg.close();scrollTo(0,0)}return true}
 if(!fin()){live();meteo()}
 setInterval(()=>{if(!document.documentElement.classList.contains("fin"))meteo()},30*60000);
 const it=setInterval(()=>{if(fin())clearInterval(it);else live()},30000);
@@ -1275,6 +1288,14 @@ document.querySelectorAll("dialog").forEach(d=>new MutationObserver(lock).observ
   f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;li.replaceChildren(f);cur={li,btn:b};
   try{window.clarity&&window.clarity("event","video_lecture")}catch(_){}}));
 })();
+</script>
+<script>
+/* Tombola : vérifier un numéro gagnant */
+(()=>{const f=document.getElementById("tkv");if(!f)return;const L=[...document.querySelectorAll("#tkgs .tkg")],r=document.getElementById("tkr");
+ f.addEventListener("submit",e=>{e.preventDefault();const v=document.getElementById("tkn").value.replace(/\D/g,"");L.forEach(x=>x.classList.remove("ok"));
+  if(!v){r.textContent="";return}const n=v.padStart(6,"0"),t=L.find(x=>x.textContent.trim()===n);
+  if(t){t.classList.add("ok");r.className="ok";r.textContent="Bravo, le ticket "+n+" est gagnant ! Contactez le comité des fêtes pour récupérer votre lot."}
+  else{r.className="ko";r.textContent="Le ticket "+n+" ne fait pas partie des numéros tirés. Merci pour votre participation !"}})})();
 </script>
 </body>
 </html>
