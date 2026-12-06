@@ -510,7 +510,7 @@ dialog::backdrop{background:rgba(28,25,23,.5);backdrop-filter:blur(3px)}
 
 <!-- ======================= Fenêtres ======================= -->
 <dialog class="dl" id="dJour" aria-labelledby="dJourT">
- <div class="dl-h"><h2 id="dJourT">Journal des ventes</h2><div><button class="b" type="button" id="jCsv">Exporter (CSV)</button> <button class="b b-g" type="button" data-close>Fermer</button></div></div>
+ <div class="dl-h"><h2 id="dJourT">Journal des ventes</h2><div><button class="b" type="button" id="jImp">Importer une sauvegarde</button> <button class="b" type="button" id="jCsv">Sauvegarder (CSV)</button> <button class="b b-g" type="button" data-close>Fermer</button><input type="file" id="jFile" accept=".csv,text/csv,text/plain" hidden></div></div>
  <div class="dl-b" data-clarity-mask="True"><table class="jt"><thead><tr><th>Heure</th><th>Acheteur</th><th>Articles</th><th>Paiement</th><th class="r">Montant</th><th></th></tr></thead><tbody id="jBody"></tbody></table><p class="empty" id="jEmpty">Aucune vente aujourd’hui sur cet appareil.</p></div>
 </dialog>
 <dialog class="cf" id="dCf"><h2 id="cfT"></h2><p id="cfP"></p><div class="act"><button class="b" type="button" id="cfN">Annuler</button><button class="b b-p" type="button" id="cfY">Confirmer</button></div></dialog>
@@ -664,16 +664,44 @@ $("aJour").onclick=()=>journal();
 
 /* journal des ventes */
 function journal(){const v=ventes().map((x,i)=>({...x,i})).filter(x=>jourDe(x.t)===auj());
- $("jEmpty").hidden=!!v.length;$("jCsv").disabled=!v.length;
+ $("jEmpty").hidden=!!v.length;$("jCsv").disabled=!ventes().length;
  $("jBody").innerHTML=v.map(x=>`<tr><td class="num">${heure(x.t)}</td><td><b>${esc(x.n)}</b><br><small>${esc(x.mail||"")}</small></td><td>${esc((x.l||[]).join(", "))}<br><small>${esc(x.ref)}${x.tx?" · carte "+esc(x.tx):""}</small></td><td><span class="tag ${x.m}">${esc(ML[x.m]||x.m)}</span>${x.m==="especes"&&x.r?`<br><small>reçu ${eur(x.r)} · rendu ${eur(x.r-x.c)}</small>`:""}</td><td class="r num">${eur(x.c)}</td><td><button type="button" data-del="${x.i}" title="Retirer du journal">×</button></td></tr>`).join("");
  if(!$("dJour").open)$("dJour").showModal()}
 $("jBody").onclick=async e=>{const b=e.target.closest("[data-del]");if(!b)return;
  if(!(await confirmer("Retirer cette vente du journal ?","Elle reste dans la boîte mail du Téléthon. Utile seulement pour une vente de test ou en double.","Retirer",true)))return;
  const v=ventes();v.splice(+b.dataset.del,1);lset("caisse-ventes",v);journal();accueil()};
+/* Sauvegarde CSV : toutes les ventes de cet appareil (tous les jours). Les dernières colonnes servent à la réimporter sur un autre appareil. */
+const ENT=["Référence","Date","Heure","Acheteur","E-mail","Paiement","Total (€)","Reçu (€)","Rendu (€)","Transaction SumUp","Caisse tenue par","Articles","Prénom","Nom","Horodatage","Espèces reçues","Monnaie rendue"];
+const detTxt=o=>o?Object.entries(o).filter(([,n])=>n>0).map(([v,n])=>v+"x"+n).join(" "):"",detLit=t=>{const o={};String(t||"").split(/\s+/).forEach(x=>{const m=/^(\d+)x(\d+)$/.exec(x);if(m)o[m[1]]=+m[2]});return Object.keys(o).length?o:undefined};
 $("jCsv").onclick=()=>{const q=x=>'"'+String(x==null?"":x).replace(/"/g,'""')+'"',ce=c=>(c/100).toFixed(2).replace(".",",");
- const L=[["Référence","Date","Heure","Acheteur","E-mail","Paiement","Total (€)","Reçu (€)","Rendu (€)","Transaction SumUp","Caisse tenue par","Articles"].map(q).join(";")]
-  .concat(ventesJour().map(x=>[x.ref,new Date(x.t).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"}),heure(x.t),x.n,x.mail,ML[x.m]||x.m,ce(x.c),x.m==="especes"?ce(x.r):"",x.m==="especes"?ce(x.r-x.c):"",x.tx||"",x.qui||"",(x.l||[]).join(" ; ")].map(q).join(";")));
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="caisse-telethon-"+auj()+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+ const L=[ENT.map(q).join(";")].concat(ventes().slice().reverse().map(x=>{const t=String(x.n||"").trim().split(/\s+/),pre=x.p!=null?x.p:t[0]||"",nom=x.no!=null?x.no:t.slice(1).join(" ");
+  return[x.ref,new Date(x.t).toLocaleDateString("fr-FR",{timeZone:"Europe/Paris"}),heure(x.t),x.n,x.mail,ML[x.m]||x.m,ce(x.c),x.m==="especes"?ce(x.r):"",x.m==="especes"?ce(x.r-x.c):"",x.tx||"",x.qui||"",(x.l||[]).join(" ; "),pre,nom,new Date(x.t).toISOString(),detTxt(x.e),detTxt(x.g)].map(q).join(";")}));
+ const h=new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Paris"}).replace(":","h");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download="caisse-telethon-sauvegarde-"+auj()+"-"+h+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+/* Import d’une sauvegarde (ou d’un ancien export du journal) : les ventes déjà présentes ne sont pas dupliquées */
+function csvLignes(t){const R=[];let row=[],c="",q=false;t=t.replace(/^﻿/,"");const sep=(t.split(/\r?\n/)[0].match(/;/g)||[]).length>=(t.split(/\r?\n/)[0].match(/,/g)||[]).length?";":",";
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===sep){row.push(c);c=""}else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&t[i+1]==="\n")i++;row.push(c);c="";if(row.some(x=>x!==""))R.push(row);row=[]}else c+=ch}
+ row.push(c);if(row.some(x=>x!==""))R.push(row);return R}
+function csvVentes(t){const R=csvLignes(t);if(R.length<2)return[];const H=R[0].map(h=>h.trim()),col=n=>H.indexOf(n);
+ if(col("Total (€)")<0||col("Paiement")<0)throw new Error("format");
+ const MI=Object.fromEntries(Object.entries(ML).map(([k,v])=>[v,k])),cts=x=>Math.round(parseFloat(String(x||"0").replace(/\s/g,"").replace(",","."))*100)||0;
+ return R.slice(1).map(r=>{const g=n=>{const i=col(n);return i<0?"":(r[i]||"").trim()};
+  let t=Date.parse(g("Horodatage"));if(isNaN(t)){const d=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(g("Date")),h=/^(\d{1,2})[:h](\d{2})/.exec(g("Heure"));
+   t=d?Date.parse(`${d[3]}-${d[2].padStart(2,"0")}-${d[1].padStart(2,"0")}T${h?h[1].padStart(2,"0")+":"+h[2]:"12:00"}:00+01:00`):NaN}
+  if(isNaN(t))return null;const m=MI[g("Paiement")]||g("Paiement"),c=cts(g("Total (€)")),n=g("Acheteur")||(g("Prénom")+" "+g("Nom")).trim();
+  const v={ref:g("Référence"),t,n,mail:g("E-mail"),m,c,r:m==="especes"?(cts(g("Reçu (€)"))||c):0,l:g("Articles")?g("Articles").split(" ; "):[]};
+  if(g("Prénom")||g("Nom")){v.p=g("Prénom");v.no=g("Nom")}if(g("Transaction SumUp"))v.tx=g("Transaction SumUp");if(g("Caisse tenue par"))v.qui=g("Caisse tenue par");
+  const e=detLit(g("Espèces reçues")),gg=detLit(g("Monnaie rendue"));if(e)v.e=e;if(gg)v.g=gg;return v}).filter(Boolean)}
+$("jImp").onclick=()=>{$("jFile").value="";$("jFile").click()};
+$("jFile").onchange=async()=>{const f=$("jFile").files[0];if(!f)return;let L;
+ try{L=csvVentes(await f.text())}catch(_){L=null}
+ if(!L||!L.length)return toast("Fichier non reconnu : choisissez une sauvegarde CSV de la caisse","ko");
+ const cle=x=>x.ref?"r:"+x.ref:"t:"+x.t+"|"+x.c+"|"+sansAcc(x.n),deja=new Set(ventes().map(cle)),nv=L.filter(x=>!deja.has(cle(x)));
+ if(!nv.length)return toast(`Rien à importer : les ${L.length} ventes du fichier sont déjà sur cet appareil`);
+ const jours=[...new Set(nv.map(x=>jourDe(x.t)))].sort().map(j=>new Date(j+"T12:00:00+01:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})).join(", ");
+ if(!(await confirmer(`Importer ${nv.length} vente${nv.length>1?"s":""} ?`,`${jours} · ${eur(sum(nv.map(x=>x.c)))} au total.`+(L.length>nv.length?` ${L.length-nv.length} vente${L.length-nv.length>1?"s":""} déjà présente${L.length-nv.length>1?"s":""} ne ser${L.length-nv.length>1?"ont":"a"} pas dupliquée${L.length-nv.length>1?"s":""}.`:"")+" Elles servent au journal, à la clôture et à retrouver les acheteurs ; rien n’est renvoyé au serveur.","Importer")))return;
+ lset("caisse-ventes",ventes().concat(nv).sort((a,b)=>b.t-a.t));journal();accueil();toast(`${nv.length} vente${nv.length>1?"s":""} importée${nv.length>1?"s":""}`,"ok")};
 
 /* ==========================================================================
    3. Vente sur place : Panier › Acheteur › Règlement › (Terminé)
