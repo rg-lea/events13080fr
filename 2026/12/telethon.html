@@ -414,7 +414,7 @@ html:not(.fin) #bilan{display:none}
 .bc p{margin:2px 0 0;color:var(--muted)}.bc .btn{align-self:flex-start;margin-top:12px}
 .bt{padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700}.bt.fin{background:#eef2ec;color:#3d6b3a}.bt.on{background:#fdeee0;color:var(--brand-dark)}
 .btot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:24px 28px;border-radius:22px;background:var(--brand-dark);color:#fff}
-.btot span{font-size:1.1rem;font-weight:600;opacity:.9}.btot b{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;letter-spacing:-.02em}
+.btot span{font-size:1.1rem;font-weight:600;opacity:.9}.btot b{font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;letter-spacing:-.02em}.bil+.bmerci,.bmerci{margin:22px 0 0;font-size:1.12rem;line-height:1.55;color:var(--ink);max-width:62ch}#bilan .btot{margin:0 0 16px}#bilan .bil{margin:0}
 @media(max-width:820px){.bil{grid-template-columns:1fr}}
 html.fin main>section:not(#merci):not(#bilan):not(#organisations):not(#contact),html.fin .fab,html.fin .sw,html.fin nav,html.fin .burger,html.fin .live,html.fin .reprise,html.fin .ft .ftg>div:nth-child(2),html.fin .ft a[href$=".ics"]{display:none!important}
 
@@ -519,14 +519,15 @@ html.fin main>section:not(#merci):not(#bilan):not(#organisations):not(#contact),
 </div></section>
 
 <section class="sec" id="bilan"><div class="container">
- <h2>Bilan provisoire de la collecte</h2>
- <p class="lead">Au profit de l’AFM-Téléthon · point arrêté le mardi 8 décembre 2026 au soir.</p>
+ <h2>Bilan de la collecte</h2>
+ <p class="lead">Au profit de l’AFM-Téléthon · bilan définitif.</p>
+ <div class="btot"><span>Montant remis à l’AFM-Téléthon</span><b class="num">3 646,50 €</b></div>
  <div class="bil">
-  <div class="bc"><small>Sur place <span class="bt fin">terminé</span></small><b class="num">2 896,50 €</b></div>
-  <div class="bc"><small>En ligne et via nos partenaires</small><b class="num">750 €</b></div>
-  <div class="bc bc-on"><small>En ligne <span class="bt on">toujours en cours</span></small><b>La collecte continue</b><p>Il est encore temps de donner sur notre page de collecte.</p><a class="btn btn-p" href="https://mapage.telethon.fr/animation/13080-2026" target="_blank" rel="noopener noreferrer">Faire un don en ligne</a></div>
+  <div class="bc"><small>Pour l’équipe organisatrice</small><b>Record battu</b><p>La plus belle collecte réalisée à ce jour.</p></div>
+  <div class="bc"><small>Sur le week-end</small><b class="num">400 personnes</b><p>venues partager ces deux journées, selon notre estimation.</p></div>
+  <div class="bc"><small>Le détail</small><b class="num">2 896,50 €</b><p>sur place, et 750 € en ligne et grâce à nos partenaires.</p></div>
  </div>
- <div class="btot"><span>Soit, à cette heure, un montant global de</span><b class="num">3 646,50 €</b></div>
+ <p class="bmerci">Merci à toutes et à tous : donateurs, participants, bénévoles, associations et partenaires. C’est grâce à l’engagement de chacun que ce Téléthon a été une si belle réussite.</p>
 </div></section>
 <section class="sec" id="programme"><div class="container">
  <h2>Le programme</h2>
