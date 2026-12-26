@@ -80,6 +80,8 @@ h3{margin:0;color:var(--ink);font-size:1.3rem;letter-spacing:-.02em;line-height:
 .leg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:0;padding:22px 24px;list-style:none}.leg li{display:grid;grid-template-columns:34px 1fr;gap:12px;line-height:1.35}.leg i{width:34px;height:34px;font-style:normal}.leg b{display:block;color:var(--ink)}.leg small{color:var(--muted);font-size:.95rem}
 .fin{margin:16px 0 0;color:var(--muted);font-size:.97rem}.fin a{color:var(--rouge2);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.leg{grid-template-columns:1fr 1fr}}@media(max-width:560px){.leg{grid-template-columns:1fr;gap:14px;padding:18px}}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}.photos figure{margin:0}.cadre{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:24px;background:var(--jaune2);box-shadow:var(--shadow)}.cadre img{position:absolute;left:var(--x);top:var(--y);width:var(--z);max-width:none;height:auto}.photos figcaption{margin-top:10px;color:var(--muted)}
+@media(max-width:640px){.photos{grid-template-columns:1fr}}
 /* 6. Organisateurs et contact */
 .orgas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .orga{display:flex;flex-direction:column;overflow:hidden;transition:transform .2s}.orga:hover{transform:translateY(-3px)}
@@ -174,8 +176,13 @@ form .btn,#merci .btn{width:100%}.etat{margin:0 0 16px;padding:12px 16px;border-
 </div></section>
 
 <section class="sec" id="photos"><div class="container">
- <h2>Photos</h2>
- <p class="lead" style="margin:0">Cette rubrique sera complétée ultérieurement.</p>
+ <h2>La nouvelle piste cyclable en images</h2>
+ <p class="lead">D’autres photos seront ajoutées ultérieurement.</p>
+ <!-- Photos appelées par leur lien lynx, sans copie. Le cadrage se règle avec --z (zoom), --x et --y (décalages). -->
+ <div class="photos">
+  <figure><div class="cadre" style="--z:122%;--x:0%;--y:-22%"><img src="https://lynx.13080.fr/upload/2026/11/15/20261115162222-c0ec6c94.webp" alt="La nouvelle piste au revêtement ocre, séparée de la route, avec les marquages pour les vélos et les piétons" loading="lazy" width="1600" height="1200"></div><figcaption>Avenue Fortuné Ferrini, novembre 2026</figcaption></figure>
+  <figure><div class="cadre" style="--z:196%;--x:-96%;--y:-78%"><img src="https://lynx.13080.fr/upload/2026/11/22/20261122200126-7d763c1f.webp" alt="La nouvelle piste de nuit, sous l’éclairage public" loading="lazy" width="4032" height="3024"></div><figcaption>La piste de nuit, novembre 2026</figcaption></figure>
+ </div>
 </div></section>
 
 <section class="sec" id="organisateurs"><div class="container">
