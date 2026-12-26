@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//events.13080.fr//Voie verte 2027//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:voieverte-20270131@events.13080.fr
+DTSTAMP:20261226T140000Z
+DTSTART:20270131T090000Z
+DTEND:20270131T120000Z
+SUMMARY:Inauguration citoyenne de la piste cyclable Luynes – Pont de l
+ ’Arc
+LOCATION:Mairie annexe de Luynes\, place de la Libération\, 13080 Aix-en
+ -Provence
+DESCRIPTION:Déambulation à pied ou à vélo\, puis collation sans alcoo
+ l.\nhttps://events.13080.fr/2027/01/voieverte
+URL:https://events.13080.fr/2027/01/voieverte
+END:VEVENT
+END:VCALENDAR
